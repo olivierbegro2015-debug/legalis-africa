@@ -1,3 +1,4 @@
+import { MissionExchange } from "@/components/mission-exchange";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -183,6 +184,7 @@ function TriageRow({ mission }: { mission: TriageMission }) {
         </summary>
         <p className="mt-2 whitespace-pre-wrap text-sm">{mission.description}</p>
       </details>
+      <MissionExchange missionId={mission.id} side="cabinet" />
       <div className="mt-4 flex flex-wrap gap-3">
         <Button
           onClick={() => confirmMutation.mutate()}

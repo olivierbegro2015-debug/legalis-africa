@@ -36,6 +36,20 @@
       "when": 1796597481565,
       "tag": "0004_mission_summaries_and_reviewers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796599100138,
+      "tag": "0005_mission_messages_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796599348169,
+      "tag": "0006_client_complete_or_cancel_mission",
+      "breakpoints": true
     }
   ]
 }

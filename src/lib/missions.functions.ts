@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { draftSummaryRecord } from "@/lib/mission-summary";
 import { summarizeMission } from "@/lib/mission-summary.server";
+import { CANCELLED, OPEN_FOR_CLIENT } from "@/lib/mission-rules";
 export const listMissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -45,4 +46,38 @@ export const createMission = createServerFn({ method: "POST" })
       console.error("mission summary failed", summaryFailure);
     }
     return mission;
+  });
+
+// The database only lets a client touch their own request while it is still "à qualifier";
+// an update that matches no row means the firm has already taken it in charge.
+export const completeMission = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    z.object({ mission_id: z.string().uuid(), description: z.string().trim().min(10).max(5000) }),
+  )
+  .handler(async ({ data, context }) => {
+    const { data: rows, error } = await context.supabase
+      .from("missions")
+      .update({ description: data.description })
+      .eq("id", data.mission_id)
+      .eq("user_id", context.userId)
+      .eq("status", OPEN_FOR_CLIENT)
+      .select("id");
+    if (error) throw new Error("Votre demande n’a pas pu être complétée.");
+    return { ok: Boolean(rows?.length) };
+  });
+
+export const cancelMission = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ mission_id: z.string().uuid() }))
+  .handler(async ({ data, context }) => {
+    const { data: rows, error } = await context.supabase
+      .from("missions")
+      .update({ status: CANCELLED })
+      .eq("id", data.mission_id)
+      .eq("user_id", context.userId)
+      .eq("status", OPEN_FOR_CLIENT)
+      .select("id");
+    if (error) throw new Error("Votre demande n’a pas pu être annulée.");
+    return { ok: Boolean(rows?.length) };
   });

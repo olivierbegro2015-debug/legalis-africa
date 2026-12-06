@@ -11,12 +11,14 @@ import {
   UserRound,
   ListChecks,
 } from "lucide-react";
+import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { missionOptions } from "@/lib/mission-queries";
 import { profileOptions } from "@/lib/profile-queries";
 import { reviewerAccessOptions } from "@/lib/triage-queries";
-import { pageHead } from "@/lib/catalog";
+import { formatPrice, pageHead, services } from "@/lib/catalog";
+import { MissionActions } from "@/components/mission-actions";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
   loader: async ({ context }) => {
@@ -125,16 +127,16 @@ function Portal() {
               missions.map((m) => (
                 <article className="mission-row" key={m.id}>
                   <div>
-                    <h3>{t(m.title)}</h3>
+                    <h3>{m.title}</h3>
                     <p>
-                      {t(m.reference)} · {t(m.company)} ·{t(" ")}
+                      {m.reference} · {m.company} ·{" "}
                       {new Intl.DateTimeFormat(localeOf(lang)).format(new Date(m.created_at))}
                     </p>
-                    <p className="mt-2">{t(m.description)}</p>
+                    <p className="mt-2">{m.description}</p>
                     <div className="mt-3 space-y-2">
                       {m.mission_events.map((event) => (
                         <p key={event.id} className="text-xs text-muted-foreground">
-                          {t(event.label)} ·{t(" ")}
+                          {t(event.label)} ·{" "}
                           {new Intl.DateTimeFormat(localeOf(lang), {
                             dateStyle: "short",
                             timeStyle: "short",
@@ -142,11 +144,24 @@ function Portal() {
                         </p>
                       ))}
                     </div>
+                    <MissionActions mission={m} />
+                    <MissionExchange missionId={m.id} side="client" />
                   </div>
                   <span className="status-tag">{t(m.status)}</span>
                 </article>
               ))
             )}
+            <div className="section-heading mt-10">
+              <h2 className="text-xl">{t("Commander une prestation")}</h2>
+            </div>
+            <div className="portal-services">
+              {services.map((s) => (
+                <Link key={s.slug} to="/contact" search={{ service: s.slug }}>
+                  <strong>{t(s.title)}</strong>
+                  <small>{formatPrice(s.price, lang)}</small>
+                </Link>
+              ))}
+            </div>
             <p className="price-note">
               {t("Une demande n’engage pas la mission. Le cabinet doit qualifier le besoin et confirmer ses conditions.")}</p>
           </div>

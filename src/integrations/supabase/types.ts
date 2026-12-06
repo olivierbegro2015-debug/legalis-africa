@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      mission_documents: {
+        Row: {
+          content_type: string
+          created_at: string
+          file_name: string
+          id: string
+          mission_id: string
+          size_bytes: number
+          storage_path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_type: string
+          created_at?: string
+          file_name: string
+          id?: string
+          mission_id: string
+          size_bytes: number
+          storage_path: string
+          user_id?: string
+        }
+        Update: {
+          content_type?: string
+          created_at?: string
+          file_name?: string
+          id?: string
+          mission_id?: string
+          size_bytes?: number
+          storage_path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_documents_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mission_events: {
         Row: {
           created_at: string
@@ -43,6 +85,42 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "mission_events_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mission_messages: {
+        Row: {
+          author_id: string
+          author_role: string
+          body: string
+          created_at: string
+          id: string
+          mission_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          author_role: string
+          body: string
+          created_at?: string
+          id?: string
+          mission_id: string
+        }
+        Update: {
+          author_id?: string
+          author_role?: string
+          body?: string
+          created_at?: string
+          id?: string
+          mission_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_messages_mission_id_fkey"
             columns: ["mission_id"]
             isOneToOne: false
             referencedRelation: "missions"

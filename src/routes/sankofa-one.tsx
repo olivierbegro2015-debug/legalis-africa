@@ -48,7 +48,7 @@ function Sankofa() {
               <p className="mt-3 mb-0">
                 {t(data.available
                   ? "L’interface de SANKOFA ONE est joignable."
-                  : "La disponibilité de SANKOFA ONE n’a pas pu être confirmée.")}{t(" ")}
+                  : "La disponibilité de SANKOFA ONE n’a pas pu être confirmée.")}{" "}
                 {t("Aucun dossier n’est actuellement échangé avec LEGALIS AFRICA.")}</p>
             </div>
             <div className="prose">

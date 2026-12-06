@@ -32,4 +32,6 @@
 - [x] Référencement Google : une adresse par page et par langue, plan du site, fiche du cabinet ; vérifié en local.
 - [x] Site installable sur téléphone (icône et nom LEGALIS AFRICA) ; à essayer sur le site publié.
 - [ ] Assistant en ligne qui oriente vers la bonne prestation, sans avis juridique.
-- [ ] Espace client plus autonome « en toute matière et service » : capacités à confirmer (dépôt de documents et messagerie par demande retenus par défaut).
+- [x] Espace client : messagerie par demande et dépôt de documents ; essayés avec un client de test, côté client et côté cabinet.
+- [x] Espace client : annuler ou compléter une demande tant qu’elle n’est pas prise en charge ; essayé avec un client de test.
+- [x] Espace client : les huit prestations du catalogue se commandent depuis l’espace client.

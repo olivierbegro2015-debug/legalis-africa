@@ -120,9 +120,9 @@ function Contact() {
                 <label className="flex items-start gap-2 text-xs text-muted-foreground">
                   <input required type="checkbox" className="mt-1" />
                   <span>
-                    {t("J’ai pris connaissance des")}{t(" ")}
+                    {t("J’ai pris connaissance des")}{" "}
                     <Link to="/confidentialite" className="underline">
-                      {t("informations de confidentialité")}</Link>{t(" ")}
+                      {t("informations de confidentialité")}</Link>{" "}
                     {t("et souhaite que le cabinet examine ma demande.")}</span>
                 </label>
                 {needsAuth && (

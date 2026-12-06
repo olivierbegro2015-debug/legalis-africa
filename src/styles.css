@@ -1661,3 +1661,119 @@
 [dir="rtl"] .lucide-arrow-up-right {
   transform: scaleX(-1);
 }
+
+/* Messages and documents of a mission request */
+.mission-exchange {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.mission-exchange > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+.exchange-body {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.exchange-body h4 {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.exchange-note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.exchange-documents,
+.exchange-messages {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.exchange-documents li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.exchange-documents button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: start;
+  text-decoration: underline;
+  color: var(--primary);
+}
+.exchange-documents button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exchange-documents svg {
+  width: 15px;
+  flex-shrink: 0;
+}
+.exchange-messages li {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  max-width: 560px;
+}
+.exchange-messages li[data-mine="true"] {
+  background: var(--secondary);
+  justify-self: end;
+}
+.exchange-messages p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.exchange-form {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 560px;
+  justify-items: start;
+}
+
+/* Client actions on a request, and ordering a service from the client area */
+.mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.mission-actions-form {
+  margin-top: 12px;
+  max-width: 560px;
+}
+.portal-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0 30px;
+}
+.portal-services a {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--primary);
+}
+.portal-services a:hover,
+.portal-services a:focus-visible {
+  border-color: var(--primary);
+}
+.portal-services small {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
