@@ -33,6 +33,7 @@ import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
 import { Route as ApiPublicSankofaHealthRouteImport } from './routes/api/public/sankofa/health'
 import { Route as ApiPublicSankofaOpenapiRouteImport } from './routes/api/public/sankofa/openapi'
 import { Route as ApiPublicSankofaWebhookRouteImport } from './routes/api/public/sankofa/webhook'
@@ -157,6 +158,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
+  id: '/api/documents/$id',
+  path: '/api/documents/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSankofaHealthRoute = ApiPublicSankofaHealthRouteImport.update({
   id: '/api/public/sankofa/health',
   path: '/api/public/sankofa/health',
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -224,6 +231,7 @@ export interface FileRoutesByTo {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -284,6 +293,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
+    | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services'
+    | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -340,6 +351,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
+    | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -365,6 +377,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   PaysCiRoute: typeof PaysCiRoute
+  ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
   ApiPublicSankofaWebhookRoute: typeof ApiPublicSankofaWebhookRoute
@@ -540,6 +553,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/api/documents/$id': {
+      id: '/api/documents/$id'
+      path: '/api/documents/$id'
+      fullPath: '/api/documents/$id'
+      preLoaderRoute: typeof ApiDocumentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sankofa/health': {
       id: '/api/public/sankofa/health'
       path: '/api/public/sankofa/health'
@@ -613,6 +633,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   PaysCiRoute: PaysCiRoute,
+  ApiDocumentsIdRoute: ApiDocumentsIdRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,
   ApiPublicSankofaWebhookRoute: ApiPublicSankofaWebhookRoute,

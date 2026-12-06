@@ -10,11 +10,7 @@ import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 import { DOCUMENT_BUCKET, documentPath, documentRefusal } from "@/lib/mission-exchange";
 import { exchangeOptions } from "@/lib/mission-exchange-queries";
-import {
-  getMissionDocumentLink,
-  recordMissionDocument,
-  sendMissionMessage,
-} from "@/lib/mission-exchange.functions";
+import { recordMissionDocument, sendMissionMessage } from "@/lib/mission-exchange.functions";
 
 /** Messages and documents of one request. `side` is who is looking: the client or the firm. */
 export function MissionExchange({
@@ -34,7 +30,6 @@ export function MissionExchange({
   const refresh = () => qc.invalidateQueries({ queryKey: ["mission-exchange", missionId] });
   const send = useServerFn(sendMissionMessage);
   const record = useServerFn(recordMissionDocument);
-  const link = useServerFn(getMissionDocumentLink);
 
   const sendMutation = useMutation({
     mutationFn: () => send({ data: { mission_id: missionId, body } }),
@@ -73,10 +68,45 @@ export function MissionExchange({
       toast.error(t(e instanceof Error ? e.message : "Le document n’a pas pu être déposé.")),
   });
   const openMutation = useMutation({
-    mutationFn: (documentId: string) => link({ data: { document_id: documentId } }),
-    onSuccess: ({ url }) => window.open(url, "_blank", "noopener"),
-    onError: () => toast.error(t("Le document n’a pas pu être ouvert.")),
+    // The file is fetched with the session itself, so there is no link that works without being signed in.
+    mutationFn: async ({ id, tab }: { id: string; name: string; tab: Window | null }) => {
+      try {
+        const { data: auth } = await supabase.auth.getSession();
+        const token = auth.session?.access_token;
+        if (!token) throw new Error("Votre session a expiré. Reconnectez-vous.");
+        const response = await fetch(`/api/documents/${id}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!response.ok) throw new Error("Le document n’a pas pu être ouvert.");
+        return await response.blob();
+      } catch (e) {
+        tab?.close();
+        throw e;
+      }
+    },
+    onSuccess: (blob, { name, tab }) => {
+      const url = URL.createObjectURL(blob);
+      if (tab) {
+        tab.location.href = url;
+      } else {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    },
+    onError: (e) =>
+      toast.error(t(e instanceof Error ? e.message : "Le document n’a pas pu être ouvert.")),
   });
+  // PDFs and images open in a tab, opened during the click so the browser allows it; other files are saved.
+  const openDocument = (id: string, name: string) => {
+    const tab = /\.(pdf|png|jpe?g)$/i.test(name) ? window.open("", "_blank") : null;
+    if (tab) tab.opener = null;
+    openMutation.mutate({ id, name, tab });
+  };
 
   const when = (iso: string) =>
     new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "short", timeStyle: "short" }).format(
@@ -103,7 +133,7 @@ export function MissionExchange({
                 <li key={d.id}>
                   <button
                     type="button"
-                    onClick={() => openMutation.mutate(d.id)}
+                    onClick={() => openDocument(d.id, d.file_name)}
                     disabled={openMutation.isPending}
                   >
                     <FileText aria-hidden="true" />

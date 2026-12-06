@@ -1,11 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import {
-  ALLOWED_DOCUMENT_TYPES,
-  DOCUMENT_BUCKET,
-  MAX_DOCUMENT_BYTES,
-} from "@/lib/mission-exchange";
+import { ALLOWED_DOCUMENT_TYPES, MAX_DOCUMENT_BYTES } from "@/lib/mission-exchange";
 
 const missionInput = z.object({ mission_id: z.string().uuid() });
 
@@ -70,22 +66,4 @@ export const recordMissionDocument = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: context.userId });
     if (error) throw new Error("Le document n’a pas pu être enregistré.");
     return { ok: true };
-  });
-
-/** Short-lived private link to one document the caller is allowed to read. */
-export const getMissionDocumentLink = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ document_id: z.string().uuid() }))
-  .handler(async ({ data, context }) => {
-    const { data: doc } = await context.supabase
-      .from("mission_documents")
-      .select("storage_path")
-      .eq("id", data.document_id)
-      .maybeSingle();
-    if (!doc) throw new Error("Document introuvable.");
-    const { data: link, error } = await context.supabase.storage
-      .from(DOCUMENT_BUCKET)
-      .createSignedUrl(doc.storage_path, 60);
-    if (error || !link) throw new Error("Le document n’a pas pu être ouvert.");
-    return { url: link.signedUrl };
   });
