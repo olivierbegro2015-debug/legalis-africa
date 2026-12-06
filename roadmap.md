@@ -11,3 +11,6 @@
 - [ ] Activer la synchronisation : accès partenaire sécurisé, accords dirigeants et correspondance des identités manquants.
 - [ ] Parcours V1 complet (devis, documents, finance, back-office) et V2–V4 : règles commerciales, habilitations, prestataires et référentiels validés nécessaires.
 - [ ] Validation des e-mails de confirmation et réinitialisation : boîte de réception client nécessaire.
+- [x] Raffiner la présentation dans l’esprit d’un grand cabinet américain et vérifier mobile/ordinateur.
+- [ ] Publier avec accès public : autorisation explicite reçue.
+- [x] Référence de mission, accusé de réception et historique automatiques ; vérifiés avec un client temporaire.

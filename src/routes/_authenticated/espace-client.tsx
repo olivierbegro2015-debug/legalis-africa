@@ -114,10 +114,21 @@ function Portal() {
                   <div>
                     <h3>{m.title}</h3>
                     <p>
-                      {m.company} ·{" "}
+                      {m.reference} · {m.company} ·{" "}
                       {new Intl.DateTimeFormat("fr-FR").format(new Date(m.created_at))}
                     </p>
                     <p className="mt-2">{m.description}</p>
+                    <div className="mt-3 space-y-2">
+                      {m.mission_events.map((event) => (
+                        <p key={event.id} className="text-xs text-muted-foreground">
+                          {event.label} ·{" "}
+                          {new Intl.DateTimeFormat("fr-FR", {
+                            dateStyle: "short",
+                            timeStyle: "short",
+                          }).format(new Date(event.created_at))}
+                        </p>
+                      ))}
+                    </div>
                   </div>
                   <span className="status-tag">{m.status}</span>
                 </article>

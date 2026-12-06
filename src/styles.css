@@ -33,7 +33,7 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.25 0.035 245);
-  --primary: oklch(0.29 0.05 246);
+  --primary: oklch(0.235 0.038 246);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.96 0.009 245);
   --secondary-foreground: var(--primary);
@@ -43,7 +43,7 @@
   --accent-foreground: var(--primary);
   --border: oklch(0.91 0.009 245);
   --card: oklch(1 0 0);
-  --gold: oklch(0.74 0.105 85);
+  --gold: oklch(0.73 0.092 85);
   --destructive: oklch(0.57 0.19 26);
   --hero-foreground: oklch(1 0 0);
   --hero-shade: linear-gradient(
@@ -99,7 +99,7 @@
   padding: 9px 0;
 }
 .nav-main {
-  height: 100px;
+  height: 108px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -119,8 +119,9 @@
   object-fit: contain;
 }
 .brand-name {
-  font-size: 18px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
   line-height: 1.25;
 }
 .brand-sub {
@@ -147,7 +148,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 530px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   color: var(--hero-foreground);
@@ -168,8 +169,8 @@
 }
 .hero-inner {
   width: 100%;
-  padding-top: 62px;
-  padding-bottom: 60px;
+  padding-top: 70px;
+  padding-bottom: 70px;
 }
 .eyebrow {
   display: flex;
@@ -190,9 +191,9 @@
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 57px;
+  font-size: 64px;
   line-height: 1.12;
-  max-width: 680px;
+  max-width: 750px;
   margin: 24px 0 22px;
 }
 .hero h1 em {
@@ -262,7 +263,7 @@
   margin-top: 5px;
 }
 .section {
-  padding: 68px 0;
+  padding: 78px 0;
 }
 .section-heading {
   display: flex;
@@ -275,7 +276,7 @@
 .page-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 36px;
+  font-size: 40px;
   line-height: 1.2;
   margin: 12px 0;
 }
@@ -289,12 +290,12 @@
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 19px;
+  gap: 0;
 }
 .service-card {
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 26px;
+  border-radius: 0;
+  padding: 34px 28px;
   background: var(--card);
   transition:
     border-color 0.2s,
@@ -636,7 +637,7 @@
 }
 @media (min-width: 1500px) {
   .hero {
-    min-height: 580px;
+    min-height: 620px;
   }
 }
 @media (max-width: 1050px) {
@@ -704,11 +705,11 @@
     min-height: 530px;
   }
   .hero-inner {
-    padding-top: 42px;
-    padding-bottom: 48px;
+    padding-top: 35px;
+    padding-bottom: 42px;
   }
   .hero h1 {
-    font-size: 40px;
+    font-size: 36px;
     max-width: 470px;
   }
   .hero-description {
@@ -821,5 +822,58 @@
   }
   .service-card:hover {
     transform: none;
+  }
+}
+
+@keyframes arrival {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner {
+    animation: arrival 0.65s ease-out;
+  }
+}
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 400;
+}
+.service-card:hover {
+  box-shadow: var(--soft-shadow);
+}
+.service-grid {
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.service-card {
+  border-top: 0;
+  border-left: 0;
+}
+.hero-actions {
+  max-width: 760px;
+}
+@media (max-width: 760px) {
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions a {
+    font-size: 12px;
+    height: 39px;
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .hero-description {
+    line-height: 1.75;
+  }
+  .hero-note {
+    font-size: 10px;
+    max-width: 310px;
   }
 }

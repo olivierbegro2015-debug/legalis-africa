@@ -1,0 +1,10 @@
+ALTER TABLE public.missions ADD COLUMN reference text NOT NULL DEFAULT ('LA-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,12)));
+CREATE UNIQUE INDEX missions_reference_unique ON public.missions(reference);
+CREATE TABLE public.mission_events(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),mission_id uuid NOT NULL REFERENCES public.missions(id) ON DELETE CASCADE,user_id uuid NOT NULL,event_type text NOT NULL,label text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.mission_events TO authenticated;
+GRANT ALL ON public.mission_events TO service_role;
+ALTER TABLE public.mission_events ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Clients read own mission events" ON public.mission_events FOR SELECT TO authenticated USING (auth.uid()=user_id AND EXISTS(SELECT 1 FROM public.missions WHERE id=mission_id AND user_id=auth.uid()));
+CREATE INDEX mission_events_mission_idx ON public.mission_events(mission_id);
+CREATE FUNCTION public.log_mission_event() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$ BEGIN IF TG_OP='INSERT' THEN INSERT INTO public.mission_events(mission_id,user_id,event_type,label) VALUES(NEW.id,NEW.user_id,'request_received','Demande reçue automatiquement — qualification professionnelle à effectuer'); ELSIF NEW.status IS DISTINCT FROM OLD.status THEN INSERT INTO public.mission_events(mission_id,user_id,event_type,label) VALUES(NEW.id,NEW.user_id,'status_changed','État de mission : ' || NEW.status); END IF; RETURN NEW; END; $$;
+CREATE TRIGGER automatic_mission_events AFTER INSERT OR UPDATE OF status ON public.missions FOR EACH ROW EXECUTE FUNCTION public.log_mission_event();

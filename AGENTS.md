@@ -35,3 +35,4 @@ use the editor.
 - Keep the new application separate from external platforms; enable integrations only against approved contracts rather than simulated connections.
 - Read and update client profile fields through authenticated owner-scoped server functions; keep privilege-bearing roles out of profiles.
 - The SANKOFA availability check reads only its public health endpoint; never label health availability as an activated data synchronization.
+- Generate mission references and receipt/status events through database triggers so every write path receives the same durable audit trail without periodic polling.

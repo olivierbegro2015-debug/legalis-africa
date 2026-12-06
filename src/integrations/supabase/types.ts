@@ -14,12 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      mission_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          label: string
+          mission_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          label: string
+          mission_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          label?: string
+          mission_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_events_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       missions: {
         Row: {
           company: string
           created_at: string
           description: string
           id: string
+          reference: string
           service_slug: string
           status: string
           title: string
@@ -31,6 +68,7 @@ export type Database = {
           created_at?: string
           description: string
           id?: string
+          reference?: string
           service_slug: string
           status?: string
           title: string
@@ -41,6 +79,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          reference?: string
           service_slug?: string
           status?: string
           title?: string
