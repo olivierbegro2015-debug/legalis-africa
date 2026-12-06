@@ -1,3 +1,4 @@
+import { localeOf, translate, type Lang } from "./i18n";
 export const services = [
   {
     slug: "consultation-juridique",
@@ -127,15 +128,22 @@ export const categories = [
   "Conformité",
   "Corporate",
 ];
-export const formatPrice = (price: number | null) =>
-  price === null ? "Sur devis" : `À partir de ${new Intl.NumberFormat("fr-FR").format(price)} FCFA`;
-export function pageHead(title: string, description: string) {
+export const formatPrice = (price: number | null, lang: Lang = "fr") =>
+  price === null
+    ? translate(lang, "Sur devis")
+    : translate(lang, "À partir de {n} FCFA").replace(
+        "{n}",
+        new Intl.NumberFormat(localeOf(lang)).format(price),
+      );
+export function pageHead(title: string, description: string, lang: Lang = "fr") {
+  const fullTitle = `${translate(lang, title)} | LEGALIS AFRICA`;
+  const text = translate(lang, description);
   return {
     meta: [
-      { title: `${title} | LEGALIS AFRICA` },
-      { name: "description", content: description },
-      { property: "og:title", content: `${title} | LEGALIS AFRICA` },
-      { property: "og:description", content: description },
+      { title: fullTitle },
+      { name: "description", content: text },
+      { property: "og:title", content: fullTitle },
+      { property: "og:description", content: text },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

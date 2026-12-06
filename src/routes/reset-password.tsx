@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -5,14 +6,14 @@ import { SiteShell } from "@/components/site-shell";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/catalog";
 export const Route = createFileRoute("/reset-password")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Nouveau mot de passe",
-      "Choisissez un nouveau mot de passe pour votre espace LEGALIS CLIENT 360.",
-    ),
+      "Choisissez un nouveau mot de passe pour votre espace LEGALIS CLIENT 360.", match.context.lang),
   component: Reset,
 });
 function Reset() {
+  const t = useT();
   const [recovery, setRecovery] = useState(false);
   const [message, setMessage] = useState("");
   const [done, setDone] = useState(false);
@@ -48,19 +49,17 @@ function Reset() {
   return (
     <SiteShell>
       <div className="auth-area">
-        <h1>Nouveau mot de passe</h1>
+        <h1>{t("Nouveau mot de passe")}</h1>
         {done ? (
           <div className="notice">
-            Votre mot de passe a été modifié.
-            <Button variant="link" asChild>
-              <Link to="/auth">Se connecter</Link>
+            {t("Votre mot de passe a été modifié.")}<Button variant="link" asChild>
+              <Link to="/auth">{t("Se connecter")}</Link>
             </Button>
           </div>
         ) : recovery ? (
           <form onSubmit={submit} className="form-stack">
             <label className="field-label">
-              Nouveau mot de passe
-              <input
+              {t("Nouveau mot de passe")}<input
                 required
                 minLength={8}
                 name="password"
@@ -69,8 +68,7 @@ function Reset() {
               />
             </label>
             <label className="field-label">
-              Confirmer le mot de passe
-              <input
+              {t("Confirmer le mot de passe")}<input
                 required
                 minLength={8}
                 name="confirm"
@@ -78,16 +76,15 @@ function Reset() {
                 autoComplete="new-password"
               />
             </label>
-            {message && <p role="status">{message}</p>}
+            {message && <p role="status">{t(message)}</p>}
             <Button disabled={busy} type="submit">
-              {busy ? "Modification…" : "Enregistrer le mot de passe"}
+              {t(busy ? "Modification…" : "Enregistrer le mot de passe")}
             </Button>
           </form>
         ) : (
           <div className="notice">
-            Ouvrez le lien reçu par e-mail pour réinitialiser votre mot de passe.
-            <Button variant="link" asChild>
-              <Link to="/auth">Demander un nouveau lien</Link>
+            {t("Ouvrez le lien reçu par e-mail pour réinitialiser votre mot de passe.")}<Button variant="link" asChild>
+              <Link to="/auth">{t("Demander un nouveau lien")}</Link>
             </Button>
           </div>
         )}

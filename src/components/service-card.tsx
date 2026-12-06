@@ -1,3 +1,4 @@
+import { useLang, useT } from "@/lib/i18n-context";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -23,22 +24,24 @@ const icons = {
   briefcase: BriefcaseBusiness,
 };
 export function ServiceCard({ service }: { service: (typeof services)[number] }) {
+  const t = useT();
+  const lang = useLang();
   const Icon = icons[service.icon];
   return (
     <article className="service-card">
       <div className="service-icon">
         <Icon size={23} />
       </div>
-      <div className="desk">{service.desk}</div>
-      <h3>{service.title}</h3>
-      <p>{service.description}</p>
+      <div className="desk">{t(service.desk)}</div>
+      <h3>{t(service.title)}</h3>
+      <p>{t(service.description)}</p>
       <div className="service-bottom">
-        <span>{formatPrice(service.price)}</span>
+        <span>{formatPrice(service.price, lang)}</span>
         <Button variant="ghost" size="icon" asChild>
           <Link
             to="/services/$slug"
             params={{ slug: service.slug }}
-            aria-label={`Découvrir ${service.title}`}
+            aria-label={`${t("Découvrir")} ${t(service.title)}`}
           >
             <ArrowUpRight />
           </Link>

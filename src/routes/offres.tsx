@@ -1,21 +1,22 @@
+import { useT } from "@/lib/i18n-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { pageHead } from "@/lib/catalog";
 export const Route = createFileRoute("/offres")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Offres entreprises",
-      "Accompagnement Essentiel, Business et Corporate : des offres de conseil récurrent à définir selon les besoins de votre entreprise.",
-    ),
+      "Accompagnement Essentiel, Business et Corporate : des offres de conseil récurrent à définir selon les besoins de votre entreprise.", match.context.lang),
   component: Offers,
 });
 function Offers() {
+  const t = useT();
   return (
     <SiteShell>
       <PageBanner
-        title="Un accompagnement à votre mesure"
-        description="Une mission ponctuelle ou une relation dans la durée. Le bon niveau d’expertise, au bon moment."
+        title={t("Un accompagnement à votre mesure")}
+        description={t("Une mission ponctuelle ou une relation dans la durée. Le bon niveau d’expertise, au bon moment.")}
       />
       <section className="section">
         <div className="container-main">
@@ -53,27 +54,24 @@ function Offers() {
               },
             ].map((o, i) => (
               <article key={o.n} className={`offer ${i === 1 ? "featured" : ""}`}>
-                <div className="eyebrow">ACCOMPAGNEMENT</div>
-                <h2 className="page-title">{o.n}</h2>
-                <strong>{o.p}</strong>
-                <p className="page-intro mt-5">{o.d}</p>
+                <div className="eyebrow">{t("ACCOMPAGNEMENT")}</div>
+                <h2 className="page-title">{t(o.n)}</h2>
+                <strong>{t(o.p)}</strong>
+                <p className="page-intro mt-5">{t(o.d)}</p>
                 <ul>
                   {o.items.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x}>{t(x)}</li>
                   ))}
                 </ul>
                 <Button variant={i === 1 ? "default" : "outline"} className="w-full mt-5" asChild>
                   <Link to="/contact" search={{ service: `Accompagnement ${o.n}` }}>
-                    Demander une proposition
-                  </Link>
+                    {t("Demander une proposition")}</Link>
                 </Button>
               </article>
             ))}
           </div>
           <p className="price-note">
-            Hypothèses tarifaires du cahier des charges, non offres contractuelles définitives.
-            Volumes, fréquence, exclusions, durée et frais à valider dans le devis.
-          </p>
+            {t("Hypothèses tarifaires du cahier des charges, non offres contractuelles définitives. Volumes, fréquence, exclusions, durée et frais à valider dans le devis.")}</p>
         </div>
       </section>
     </SiteShell>

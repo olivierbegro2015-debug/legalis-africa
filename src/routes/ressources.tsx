@@ -1,21 +1,22 @@
+import { useT } from "@/lib/i18n-context";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { pageHead } from "@/lib/catalog";
 export const Route = createFileRoute("/ressources")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Ressources et référentiels",
-      "Retrouvez les organismes de référence pour le droit OHADA, la fiscalité et les obligations sociales en Côte d’Ivoire.",
-    ),
+      "Retrouvez les organismes de référence pour le droit OHADA, la fiscalité et les obligations sociales en Côte d’Ivoire.", match.context.lang),
   component: Resources,
 });
 function Resources() {
+  const t = useT();
   return (
     <SiteShell>
       <PageBanner
-        title="Les sources de vos décisions"
-        description="Des points d’entrée institutionnels pour consulter les référentiels applicables à votre activité."
+        title={t("Les sources de vos décisions")}
+        description={t("Des points d’entrée institutionnels pour consulter les référentiels applicables à votre activité.")}
       />
       <section className="section">
         <div className="container-main max-w-4xl">
@@ -46,22 +47,18 @@ function Resources() {
               rel="noopener noreferrer"
               key={r.t}
             >
-              <span className="eyebrow">{r.c}</span>
+              <span className="eyebrow">{t(r.c)}</span>
               <h3 className="flex justify-between gap-4">
-                {r.t}
+                {t(r.t)}
                 <ArrowUpRight className="shrink-0" size={20} />
               </h3>
-              <p>{r.d}</p>
+              <p>{t(r.d)}</p>
               <span className="text-xs text-muted-foreground">
-                Consulter le site institutionnel ↗
-              </span>
+                {t("Consulter le site institutionnel ↗")}</span>
             </a>
           ))}
           <div className="notice mt-7">
-            Ces liens ne constituent pas un conseil individualisé. Le cabinet doit vérifier les
-            textes, leur date de validité et leur application à votre situation avant toute
-            recommandation.
-          </div>
+            {t("Ces liens ne constituent pas un conseil individualisé. Le cabinet doit vérifier les textes, leur date de validité et leur application à votre situation avant toute recommandation.")}</div>
         </div>
       </section>
     </SiteShell>

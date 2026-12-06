@@ -1611,3 +1611,53 @@
   line-height: 1.14;
   margin: 18px 0 20px;
 }
+
+/* Language selector in the header */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 12px;
+}
+.lang-switch svg {
+  width: 15px;
+  height: 15px;
+}
+.lang-switch select {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 2px;
+  cursor: pointer;
+  max-width: 104px;
+}
+.lang-switch select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .lang-switch {
+    margin-inline-start: auto;
+  }
+}
+
+/* Arabic (right-to-left): keep the text clear of the portrait and point arrows the reading way */
+@media (min-width: 761px) {
+  [dir="rtl"] .cabinet-hero .hero-inner > * {
+    max-width: 570px;
+    margin-inline-start: auto;
+  }
+}
+[dir="rtl"] .cabinet-promise,
+[dir="rtl"] h1,
+[dir="rtl"] h2 {
+  font-style: normal;
+}
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-up-right {
+  transform: scaleX(-1);
+}

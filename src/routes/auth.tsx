@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n-context";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
@@ -8,14 +9,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { pageHead } from "@/lib/catalog";
 export const Route = createFileRoute("/auth")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "Connexion à votre espace client",
-      "Connectez-vous ou créez votre compte LEGALIS CLIENT 360 pour enregistrer et suivre vos demandes.",
-    ),
+      "Connectez-vous ou créez votre compte LEGALIS CLIENT 360 pour enregistrer et suivre vos demandes.", match.context.lang),
   component: Auth,
 });
 function Auth() {
+  const t = useT();
   const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -80,7 +81,7 @@ function Auth() {
       redirect_uri: `${window.location.origin}/auth`,
     });
     if (result.error) {
-      toast.error("Connexion indisponible. Veuillez réessayer.");
+      toast.error(t("Connexion indisponible. Veuillez réessayer."));
       setBusy(false);
       return;
     }
@@ -91,7 +92,7 @@ function Auth() {
   return (
     <SiteShell>
       <div className="auth-area">
-        <div className="eyebrow">LEGALIS CLIENT 360</div>
+        <div className="eyebrow">{t("LEGALIS CLIENT 360")}</div>
         <h1 className="mt-4">
           {mode === "signup"
             ? "Créer votre espace"
@@ -100,31 +101,27 @@ function Auth() {
               : "Bienvenue dans votre espace"}
         </h1>
         <p className="page-intro mb-7">
-          {mode === "signup"
+          {t(mode === "signup"
             ? "Un compte pour vos demandes et votre accompagnement."
-            : "Retrouvez vos demandes auprès du cabinet."}
+            : "Retrouvez vos demandes auprès du cabinet.")}
         </p>
         <form onSubmit={submit} className="form-stack">
           {mode === "signup" && (
             <>
               <label className="field-label">
-                Votre nom
-                <input name="name" required autoComplete="name" />
+                {t("Votre nom")}<input name="name" required autoComplete="name" />
               </label>
               <label className="field-label">
-                Entreprise
-                <input name="company" required autoComplete="organization" />
+                {t("Entreprise")}<input name="company" required autoComplete="organization" />
               </label>
             </>
           )}
           <label className="field-label">
-            Adresse e-mail
-            <input name="email" type="email" required autoComplete="email" />
+            {t("Adresse e-mail")}<input name="email" type="email" required autoComplete="email" />
           </label>
           {mode !== "reset" && (
             <label className="field-label">
-              Mot de passe
-              <input
+              {t("Mot de passe")}<input
                 name="password"
                 type="password"
                 required
@@ -135,7 +132,7 @@ function Auth() {
           )}
           {message && (
             <div role="status" className="notice">
-              {message}
+              {t(message)}
             </div>
           )}
           <Button disabled={busy} type="submit" size="lg">
@@ -150,7 +147,7 @@ function Auth() {
         </form>
         {mode !== "reset" && (
           <>
-            <div className="auth-separator">ou continuer avec</div>
+            <div className="auth-separator">{t("ou continuer avec")}</div>
             <div className="space-y-3">
               <Button
                 variant="outline"
@@ -176,8 +173,7 @@ function Auth() {
                     d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
                   />
                 </svg>
-                Continuer avec Google
-              </Button>
+                {t("Continuer avec Google")}</Button>
               <Button
                 variant="outline"
                 className="w-full"
@@ -185,8 +181,7 @@ function Auth() {
                 onClick={() => social("lovable")}
               >
                 <LovableMark />
-                Continuer avec Lovable
-              </Button>
+                {t("Continuer avec Lovable")}</Button>
             </div>
           </>
         )}
@@ -199,7 +194,7 @@ function Auth() {
               setMessage("");
             }}
           >
-            {mode === "signup" ? "J’ai déjà un compte" : "Créer un compte"}
+            {t(mode === "signup" ? "J’ai déjà un compte" : "Créer un compte")}
           </Button>
           <Button
             variant="link"
@@ -209,7 +204,7 @@ function Auth() {
               setMessage("");
             }}
           >
-            {mode === "reset" ? "Retour à la connexion" : "Mot de passe oublié ?"}
+            {t(mode === "reset" ? "Retour à la connexion" : "Mot de passe oublié ?")}
           </Button>
         </div>
       </div>

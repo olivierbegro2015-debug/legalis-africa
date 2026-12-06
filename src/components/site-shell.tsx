@@ -1,15 +1,18 @@
+import { useT } from "@/lib/i18n-context";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, LockKeyhole, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/legalis-logo-rond.png.asset.json";
 export function Brand() {
+  const t = useT();
   return (
     <Link to="/" className="brand">
-      <img src={logo.url} alt="Logo officiel LEGALIS AFRICA" />
+      <img src={logo.url} alt={t("Logo officiel LEGALIS AFRICA")} />
       <div>
-        <div className="brand-name">LEGALIS AFRICA</div>
-        <div className="brand-sub">JURIDIQUE · FISCAL · COMPTABLE</div>
+        <div className="brand-name">{t("LEGALIS AFRICA")}</div>
+        <div className="brand-sub">{t("JURIDIQUE · FISCAL · COMPTABLE")}</div>
       </div>
     </Link>
   );
@@ -22,6 +25,7 @@ const nav = [
   { to: "/contact", label: "Contact" },
 ] as const;
 export function SiteShell({ children }: { children: ReactNode }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const path = useLocation({ select: (s) => s.pathname });
   return (
@@ -29,44 +33,43 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="bg-background">
         <div className="container-main nav-main">
           <Brand />
-          <nav className="nav-links" aria-label="Navigation principale">
+          <nav className="nav-links" aria-label={t("Navigation principale")}>
             {nav.map((n) => (
               <Link key={n.to} to={n.to} className={path === n.to ? "active" : ""}>
-                {n.label}
+                {t(n.label)}
               </Link>
             ))}
           </nav>
+          <LanguageSwitcher />
           <Button variant="outline" className="nav-client" asChild>
             <Link to="/espace-client">
               <LockKeyhole />
-              Espace client
-            </Link>
+              {t("Espace client")}</Link>
           </Button>
           <Button className="nav-consultation" asChild>
             <Link to="/contact">
-              Demander une consultation <ArrowUpRight />
+              {t("Demander une consultation")}{" "}<ArrowUpRight />
             </Link>
           </Button>
           <Button
             variant="ghost"
             size="icon"
             className="mobile-menu-button"
-            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={t(open ? "Fermer le menu" : "Ouvrir le menu")}
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
           </Button>
         </div>
         {open && (
-          <nav className="mobile-nav" aria-label="Navigation mobile">
+          <nav className="mobile-nav" aria-label={t("Navigation mobile")}>
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>
-                {n.label}
+                {t(n.label)}
               </Link>
             ))}
             <Link to="/espace-client" onClick={() => setOpen(false)}>
-              Espace client
-            </Link>
+              {t("Espace client")}</Link>
           </nav>
         )}
       </header>
@@ -74,12 +77,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <section className="cta-band">
         <div className="container-main cta-inner">
           <div>
-            <h2>Prêt à sécuriser, structurer et développer votre entreprise en Afrique ?</h2>
-            <p>Parlons de votre entreprise et trouvons le bon accompagnement.</p>
+            <h2>{t("Prêt à sécuriser, structurer et développer votre entreprise en Afrique ?")}</h2>
+            <p>{t("Parlons de votre entreprise et trouvons le bon accompagnement.")}</p>
           </div>
           <Button variant="gold" size="lg" asChild>
             <Link to="/contact">
-              Demander une consultation <ArrowUpRight />
+              {t("Demander une consultation")}{" "}<ArrowUpRight />
             </Link>
           </Button>
         </div>
@@ -90,29 +93,27 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div>
               <Brand />
               <p className="mt-4 max-w-sm">
-                L’expertise juridique, fiscale et comptable au service de votre entreprise. Un
-                cabinet ancré en Afrique, accessible en ligne.
-              </p>
+                {t("L’expertise juridique, fiscale et comptable au service de votre entreprise. Un cabinet ancré en Afrique, accessible en ligne.")}</p>
             </div>
             <div>
-              <h4>Votre accompagnement</h4>
-              <Link to="/services">Services en ligne</Link>
-              <Link to="/offres">Offres entreprises</Link>
-              <Link to="/diagnostic">Audit & diagnostic</Link>
-              <Link to="/espace-client">LEGALIS CLIENT 360</Link>
+              <h4>{t("Votre accompagnement")}</h4>
+              <Link to="/services">{t("Services en ligne")}</Link>
+              <Link to="/offres">{t("Offres entreprises")}</Link>
+              <Link to="/diagnostic">{t("Audit & diagnostic")}</Link>
+              <Link to="/espace-client">{t("LEGALIS CLIENT 360")}</Link>
             </div>
             <div>
-              <h4>Le cabinet</h4>
-              <Link to="/a-propos">À propos</Link>
-              <Link to="/ressources">Ressources</Link>
-              <Link to="/contact">Contact</Link>
-              <Link to="/confidentialite">Confidentialité</Link>
+              <h4>{t("Le cabinet")}</h4>
+              <Link to="/a-propos">{t("À propos")}</Link>
+              <Link to="/ressources">{t("Ressources")}</Link>
+              <Link to="/contact">{t("Contact")}</Link>
+              <Link to="/confidentialite">{t("Confidentialité")}</Link>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 LEGALIS AFRICA. Tous droits réservés.</span>
+            <span>{t("© 2026 LEGALIS AFRICA. Tous droits réservés.")}</span>
             <span>
-              Côte d’Ivoire · Expertise OHADA · <Link to="/sankofa-one">Découvrir SANKOFA ONE</Link>
+              {t("Côte d’Ivoire · Expertise OHADA ·")}{" "}<Link to="/sankofa-one">{t("Découvrir SANKOFA ONE")}</Link>
             </span>
           </div>
         </div>
@@ -129,15 +130,16 @@ export function PageBanner({
   description: string;
   eyebrow?: string;
 }) {
+  const t = useT();
   return (
     <div className="page-banner">
       <div className="container-main">
         <div className="breadcrumb">
-          <Link to="/">Accueil</Link> / {title}
+          <Link to="/">{t("Accueil")}</Link> / {t(title)}
         </div>
-        <span className="eyebrow">{eyebrow}</span>
-        <h1 className="page-title">{title}</h1>
-        <p className="page-intro max-w-2xl">{description}</p>
+        <span className="eyebrow">{t(eyebrow)}</span>
+        <h1 className="page-title">{t(title)}</h1>
+        <p className="page-intro max-w-2xl">{t(description)}</p>
       </div>
     </div>
   );

@@ -27,4 +27,9 @@
 - [x] Logo sans rectangle blanc (site et onglet du navigateur) ; vérifié sur ordinateur et téléphone.
 - [x] Portrait d’accueil : sourire plus franc, visage fidèle à la photo d’origine.
 - [x] Portrait d’accueil sans sourire (expression sérieuse), pose bras croisés conservée.
-- [ ] Versions du site en plusieurs langues, comme SANKOFA ONE (français, anglais, portugais, espagnol, arabe), proposées selon la langue officielle du pays.
+- [x] Site en cinq langues (français, anglais, portugais, espagnol, arabe) selon le choix du visiteur puis la langue officielle de son pays ; vérifié sur ordinateur et téléphone. Traductions automatiques, à faire relire.
+- [ ] Contrôle de sécurité des accès aux comptes et dossiers clients.
+- [ ] Référencement Google, dans chaque langue.
+- [ ] Site installable sur téléphone (ajout à l’écran d’accueil).
+- [ ] Assistant en ligne qui oriente vers la bonne prestation, sans avis juridique.
+- [ ] Espace client plus autonome « en toute matière et service » : capacités à confirmer (dépôt de documents et messagerie par demande retenus par défaut).

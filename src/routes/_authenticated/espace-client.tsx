@@ -1,3 +1,5 @@
+import { useLang, useT } from "@/lib/i18n-context";
+import { localeOf } from "@/lib/i18n";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -23,14 +25,15 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
       context.queryClient.ensureQueryData(profileOptions()),
     ]);
   },
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       "LEGALIS CLIENT 360",
-      "Votre espace personnel pour créer et retrouver vos demandes de mission au cabinet LEGALIS AFRICA.",
-    ),
+      "Votre espace personnel pour créer et retrouver vos demandes de mission au cabinet LEGALIS AFRICA.", match.context.lang),
   component: Portal,
 });
 function Portal() {
+  const t = useT();
+  const lang = useLang();
   const { data: missions } = useSuspenseQuery(missionOptions());
   const { data: profile } = useSuspenseQuery(profileOptions());
   const { data: access } = useQuery(reviewerAccessOptions());
@@ -44,36 +47,31 @@ function Portal() {
             <Brand />
             <Button variant="secondary">
               <LayoutDashboard />
-              Tableau de bord
-            </Button>
+              {t("Tableau de bord")}</Button>
             <Button variant="ghost" asChild>
               <Link to="/contact">
                 <Plus />
-                Nouvelle demande
-              </Link>
+                {t("Nouvelle demande")}</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/contact">
                 <CircleHelp />
-                Contacter le cabinet
-              </Link>
+                {t("Contacter le cabinet")}</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/profil">
                 <UserRound />
-                Mon profil
-              </Link>
+                {t("Mon profil")}</Link>
             </Button>
             {access?.reviewer ? (
               <Button variant="ghost" asChild>
                 <Link to="/tri">
                   <ListChecks />
-                  Tri des demandes
-                </Link>
+                  {t("Tri des demandes")}</Link>
               </Button>
             ) : null}
             <Button variant="ghost" asChild>
-              <Link to="/sankofa-one">SANKOFA ONE</Link>
+              <Link to="/sankofa-one">{t("SANKOFA ONE")}</Link>
             </Button>
             <Button
               variant="ghost"
@@ -85,62 +83,59 @@ function Portal() {
               }}
             >
               <LogOut />
-              Déconnexion
-            </Button>
+              {t("Déconnexion")}</Button>
           </aside>
           <div>
-            <div className="eyebrow">LEGALIS CLIENT 360</div>
-            <h1 className="page-title">Bonjour {profile.display_name || "et bienvenue"}.</h1>
+            <div className="eyebrow">{t("LEGALIS CLIENT 360")}</div>
+            <h1 className="page-title">{t("Bonjour")}{" "}{profile.display_name || "et bienvenue"}.</h1>
             <p className="page-intro">
-              Votre espace personnel, vos demandes, votre accompagnement.
-            </p>
+              {t("Votre espace personnel, vos demandes, votre accompagnement.")}</p>
             <div className="portal-stats">
               <div className="portal-stat">
-                <strong>{missions.length}</strong>
-                <span>Demandes enregistrées</span>
+                <strong>{t(missions.length)}</strong>
+                <span>{t("Demandes enregistrées")}</span>
               </div>
               <div className="portal-stat">
-                <strong>{missions.filter((m) => m.status === "à qualifier").length}</strong>
-                <span>À qualifier</span>
+                <strong>{t(missions.filter((m) => m.status === "à qualifier").length)}</strong>
+                <span>{t("À qualifier")}</span>
               </div>
               <div className="portal-stat">
-                <strong>{missions.filter((m) => m.status === "livré").length}</strong>
-                <span>Missions livrées</span>
+                <strong>{t(missions.filter((m) => m.status === "livré").length)}</strong>
+                <span>{t("Missions livrées")}</span>
               </div>
             </div>
             <div className="section-heading">
-              <h2 className="text-xl">Mes demandes</h2>
+              <h2 className="text-xl">{t("Mes demandes")}</h2>
               <Button asChild>
                 <Link to="/contact">
                   <Plus />
-                  Nouvelle demande
-                </Link>
+                  {t("Nouvelle demande")}</Link>
               </Button>
             </div>
             {missions.length === 0 ? (
               <div className="empty-state">
                 <FolderOpen size={35} />
-                <h3>Votre première mission commence ici</h3>
-                <p>Parcourez les prestations du cabinet et décrivez votre besoin.</p>
+                <h3>{t("Votre première mission commence ici")}</h3>
+                <p>{t("Parcourez les prestations du cabinet et décrivez votre besoin.")}</p>
                 <Button variant="outline" asChild>
-                  <Link to="/services">Découvrir les prestations</Link>
+                  <Link to="/services">{t("Découvrir les prestations")}</Link>
                 </Button>
               </div>
             ) : (
               missions.map((m) => (
                 <article className="mission-row" key={m.id}>
                   <div>
-                    <h3>{m.title}</h3>
+                    <h3>{t(m.title)}</h3>
                     <p>
-                      {m.reference} · {m.company} ·{" "}
-                      {new Intl.DateTimeFormat("fr-FR").format(new Date(m.created_at))}
+                      {t(m.reference)} · {t(m.company)} ·{t(" ")}
+                      {new Intl.DateTimeFormat(localeOf(lang)).format(new Date(m.created_at))}
                     </p>
-                    <p className="mt-2">{m.description}</p>
+                    <p className="mt-2">{t(m.description)}</p>
                     <div className="mt-3 space-y-2">
                       {m.mission_events.map((event) => (
                         <p key={event.id} className="text-xs text-muted-foreground">
-                          {event.label} ·{" "}
-                          {new Intl.DateTimeFormat("fr-FR", {
+                          {t(event.label)} ·{t(" ")}
+                          {new Intl.DateTimeFormat(localeOf(lang), {
                             dateStyle: "short",
                             timeStyle: "short",
                           }).format(new Date(event.created_at))}
@@ -148,14 +143,12 @@ function Portal() {
                       ))}
                     </div>
                   </div>
-                  <span className="status-tag">{m.status}</span>
+                  <span className="status-tag">{t(m.status)}</span>
                 </article>
               ))
             )}
             <p className="price-note">
-              Une demande n’engage pas la mission. Le cabinet doit qualifier le besoin et confirmer
-              ses conditions.
-            </p>
+              {t("Une demande n’engage pas la mission. Le cabinet doit qualifier le besoin et confirmer ses conditions.")}</p>
           </div>
         </div>
       </section>

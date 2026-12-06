@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n-context";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -48,39 +49,33 @@ const expertises = [
 ];
 
 export function Home() {
+  const t = useT();
   return (
     <SiteShell>
       <section className="hero cabinet-hero">
         <img
           className="hero-photo"
           src={photo.url}
-          alt="Olivier Begro, LEGALIS AFRICA, dans un cabinet contemporain"
+          alt={t("Olivier Begro, LEGALIS AFRICA, dans un cabinet contemporain")}
           fetchPriority="high"
         />
         <div className="hero-overlay" />
         <div className="container-main hero-inner">
           <div className="eyebrow">
-            CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA
-          </div>
+            {t("CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA")}</div>
           <h1 className="cabinet-promise">
-            Toute l’expertise de votre entreprise.
-            <br />
-            En ligne, au même endroit.
-          </h1>
+            {t("Toute l’expertise de votre entreprise.")}<br />
+            {t("En ligne, au même endroit.")}</h1>
           <p className="hero-description">
-            Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et
-            entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une
-            relation en ligne.
-          </p>
+            {t("Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une relation en ligne.")}</p>
           <div className="hero-actions">
             <Button variant="gold" size="lg" asChild>
               <Link to="/contact">
-                <CalendarDays /> Demander une consultation
-              </Link>
+                <CalendarDays /> {t("Demander une consultation")}</Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <Link to="/services">
-                Découvrir les services <ArrowRight />
+                {t("Découvrir les services")}{" "}<ArrowRight />
               </Link>
             </Button>
           </div>
@@ -88,42 +83,40 @@ export function Home() {
             <div>
               <Globe2 />
               <div>
-                <strong>Accessible à distance</strong>
-                <span>En Côte d’Ivoire et au-delà</span>
+                <strong>{t("Accessible à distance")}</strong>
+                <span>{t("En Côte d’Ivoire et au-delà")}</span>
               </div>
             </div>
             <div>
               <ShieldCheck />
               <div>
-                <strong>Expertise professionnelle</strong>
-                <span>Juridique · Fiscal · Comptable</span>
+                <strong>{t("Expertise professionnelle")}</strong>
+                <span>{t("Juridique · Fiscal · Comptable")}</span>
               </div>
             </div>
             <div>
               <FolderLock />
               <div>
-                <strong>Espace client privé</strong>
-                <span>Vos demandes en sécurité</span>
+                <strong>{t("Espace client privé")}</strong>
+                <span>{t("Vos demandes en sécurité")}</span>
               </div>
             </div>
           </div>
         </div>
-        <span className="cabinet-photo-credit">Photographie d’illustration</span>
+        <span className="cabinet-photo-credit">{t("Photographie d’illustration")}</span>
       </section>
       <section className="reference-section">
         <div className="container-main">
           <div className="section-heading">
             <div>
-              <div className="eyebrow">NOS SERVICES</div>
+              <div className="eyebrow">{t("NOS SERVICES")}</div>
               <h2>
-                Un accompagnement complet et intégré
-                <br />
-                pour la croissance de votre entreprise en Afrique.
-              </h2>
+                {t("Un accompagnement complet et intégré")}<br />
+                {t("pour la croissance de votre entreprise en Afrique.")}</h2>
             </div>
             <Button variant="link" asChild>
               <Link to="/services">
-                Voir tous les services <ArrowRight />
+                {t("Voir tous les services")}{" "}<ArrowRight />
               </Link>
             </Button>
           </div>
@@ -131,11 +124,11 @@ export function Home() {
             {expertises.map((s) => (
               <article className="reference-service" key={s.slug}>
                 <s.icon />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{t(s.title)}</h3>
+                <p>{t(s.text)}</p>
                 <Button variant="link" asChild>
                   <Link to="/services/$slug" params={{ slug: s.slug }}>
-                    En savoir plus <ArrowRight />
+                    {t("En savoir plus")}{" "}<ArrowRight />
                   </Link>
                 </Button>
               </article>
@@ -146,8 +139,8 @@ export function Home() {
       <section className="cabinet-values">
         <div className="container-main cabinet-values-inner">
           <div>
-            <div className="eyebrow">POURQUOI LEGALIS AFRICA ?</div>
-            <h2>L’exigence du conseil professionnel, la simplicité du digital.</h2>
+            <div className="eyebrow">{t("POURQUOI LEGALIS AFRICA ?")}</div>
+            <h2>{t("L’exigence du conseil professionnel, la simplicité du digital.")}</h2>
           </div>
           {[
             {
@@ -168,8 +161,8 @@ export function Home() {
           ].map((v) => (
             <div className="cabinet-value" key={v.title}>
               <v.icon />
-              <h3>{v.title}</h3>
-              <p>{v.text}</p>
+              <h3>{t(v.title)}</h3>
+              <p>{t(v.text)}</p>
             </div>
           ))}
         </div>
@@ -177,12 +170,10 @@ export function Home() {
       <section className="client-360">
         <div className="container-main client-360-inner">
           <div>
-            <div className="eyebrow">LEGALIS CLIENT 360</div>
-            <h2>Votre espace client pour suivre vos missions, où que vous soyez.</h2>
+            <div className="eyebrow">{t("LEGALIS CLIENT 360")}</div>
+            <h2>{t("Votre espace client pour suivre vos missions, où que vous soyez.")}</h2>
             <p>
-              Une relation de confiance, un espace personnel. Retrouvez vos demandes et votre
-              entreprise dans un même lieu.
-            </p>
+              {t("Une relation de confiance, un espace personnel. Retrouvez vos demandes et votre entreprise dans un même lieu.")}</p>
           </div>
           <div>
             <ul>
@@ -194,38 +185,35 @@ export function Home() {
               ].map((text) => (
                 <li key={text}>
                   <Check />
-                  {text}
+                  {t(text)}
                 </li>
               ))}
             </ul>
             <Button variant="gold" className="cabinet-gold" asChild>
               <Link to="/espace-client">
-                <LockKeyhole /> Accéder au portail client <ArrowUpRight />
+                <LockKeyhole /> {t("Accéder au portail client")}{" "}<ArrowUpRight />
               </Link>
             </Button>
           </div>
           <div className="portal-access">
             <div className="portal-access-heading">
               <div>
-                <span>LEGALIS AFRICA</span>
-                <strong>Votre espace personnel</strong>
+                <span>{t("LEGALIS AFRICA")}</span>
+                <strong>{t("Votre espace personnel")}</strong>
               </div>
               <FolderLock />
             </div>
             <Link to="/espace-client">
               <FileText />
-              Mes demandes de mission
-              <ArrowRight />
+              {t("Mes demandes de mission")}<ArrowRight />
             </Link>
             <Link to="/profil">
               <UserRound />
-              Mon profil & mon entreprise
-              <ArrowRight />
+              {t("Mon profil & mon entreprise")}<ArrowRight />
             </Link>
             <Link to="/contact">
               <CalendarDays />
-              Nouvelle consultation
-              <ArrowRight />
+              {t("Nouvelle consultation")}<ArrowRight />
             </Link>
           </div>
         </div>
@@ -233,20 +221,18 @@ export function Home() {
       <section className="reference-section">
         <div className="container-main cabinet-reach">
           <h2>
-            La confiance se construit.
-            <br />À chaque décision.
-          </h2>
+            {t("La confiance se construit.")}<br />{t("À chaque décision.")}</h2>
           <div>
-            <strong>Côte d’Ivoire</strong>
-            <span>Un ancrage local, une ambition africaine.</span>
+            <strong>{t("Côte d’Ivoire")}</strong>
+            <span>{t("Un ancrage local, une ambition africaine.")}</span>
           </div>
           <div>
-            <strong>OHADA</strong>
-            <span>Un cadre commun pour vos enjeux juridiques.</span>
+            <strong>{t("OHADA")}</strong>
+            <span>{t("Un cadre commun pour vos enjeux juridiques.")}</span>
           </div>
           <div>
-            <strong>À vos côtés</strong>
-            <span>Un accompagnement humain, accessible en ligne.</span>
+            <strong>{t("À vos côtés")}</strong>
+            <span>{t("Un accompagnement humain, accessible en ligne.")}</span>
           </div>
         </div>
       </section>
