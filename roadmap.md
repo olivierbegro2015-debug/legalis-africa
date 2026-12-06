@@ -17,3 +17,5 @@
 - [x] Créer l’API LEGALIS de réception SANKOFA ONE : documentation, contrôle de signature et unicité des notifications.
 - [ ] Vérifier une notification SANKOFA réelle et sa déduplication : secret partagé et accès partenaire non fournis.
 - [x] Refonte nettement visible : nouveau titre LEGALIS AFRICA, composition éditoriale et expertises sans cartes ; contrôlé sur mobile et ordinateur.
+- [x] Reprendre le modèle fourni : accueil lumineux, expertises et espace client, sans chiffres ni fonctionnalités fictifs ; vérifié à 1440, 507 et 375 px.
+- [ ] Alertes email pour chaque nouvelle mission vers olivier.begro@legalisafrica1.com : domaine d’envoi non configuré ; activer et tester les envois après vérification du domaine.

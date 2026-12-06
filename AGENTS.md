@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application rules
+
 - Keep reusable site layouts and catalogue data outside route files so public pages share consistent content and navigation.
 - Store client missions in Lovable Cloud with owner-scoped RLS; clients may request and read missions but cannot approve professional states.
 - Keep the new application separate from external platforms; enable integrations only against approved contracts rather than simulated connections.
@@ -37,3 +40,5 @@ use the editor.
 - The SANKOFA availability check reads only its public health endpoint; never label health availability as an activated data synchronization.
 - Generate mission references and receipt/status events through database triggers so every write path receives the same durable audit trail without periodic polling.
 - Receive SANKOFA webhooks only after HMAC verification, timestamp/header/schema validation; store metadata once by delivery ID and do not synchronize unmapped client records.
+
+- Keep the homepage portal entry grounded in implemented account features; never depict fictitious client balances, performance metrics, testimonials, or enabled integrations. This prevents reference artwork from becoming false product claims.

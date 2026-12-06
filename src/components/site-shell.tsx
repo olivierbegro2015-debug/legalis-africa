@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, ChevronDown, LockKeyhole, Menu, X } from "lucide-react";
+import { ArrowUpRight, LockKeyhole, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/legalis-official-logo.jpg.asset.json";
 export function Brand() {
@@ -15,28 +15,17 @@ export function Brand() {
   );
 }
 const nav = [
-  { to: "/expertises", label: "Nos expertises" },
-  { to: "/services", label: "Services en ligne" },
-  { to: "/offres", label: "Offres entreprises" },
-  { to: "/ressources", label: "Ressources" },
+  { to: "/", label: "Accueil" },
+  { to: "/services", label: "Services" },
+  { to: "/offres", label: "Solutions" },
   { to: "/a-propos", label: "Le cabinet" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 export function SiteShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const path = useLocation({ select: (s) => s.pathname });
   return (
     <>
-      <div className="top-strip">
-        <div className="container-main flex items-center justify-between">
-          <span>Votre partenaire de confiance en Côte d’Ivoire et dans l’espace OHADA</span>
-          <span className="strip-right flex items-center gap-5">
-            <Link to="/pays/ci" className="flex items-center gap-2">
-              Côte d’Ivoire <ChevronDown size={11} />
-            </Link>
-            <span>FR</span>
-          </span>
-        </div>
-      </div>
       <header className="bg-background">
         <div className="container-main nav-main">
           <Brand />
@@ -47,10 +36,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Button className="nav-client" asChild>
+          <Button variant="outline" className="nav-client" asChild>
             <Link to="/espace-client">
               <LockKeyhole />
               Espace client
+            </Link>
+          </Button>
+          <Button className="nav-consultation" asChild>
+            <Link to="/contact">
+              Demander une consultation <ArrowUpRight />
             </Link>
           </Button>
           <Button
@@ -80,12 +74,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <section className="cta-band">
         <div className="container-main cta-inner">
           <div>
-            <h2>Un projet, une question, une décision ?</h2>
+            <h2>Prêt à sécuriser, structurer et développer votre entreprise en Afrique ?</h2>
             <p>Parlons de votre entreprise et trouvons le bon accompagnement.</p>
           </div>
           <Button variant="gold" size="lg" asChild>
             <Link to="/contact">
-              Échanger avec le cabinet <ArrowUpRight />
+              Demander une consultation <ArrowUpRight />
             </Link>
           </Button>
         </div>
@@ -117,7 +111,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="footer-bottom">
             <span>© 2026 LEGALIS AFRICA DIGITAL. Tous droits réservés.</span>
-            <span>Côte d’Ivoire · Expertise OHADA · Accompagnement à distance</span>
+            <span>
+              Côte d’Ivoire · Expertise OHADA · <Link to="/sankofa-one">Découvrir SANKOFA ONE</Link>
+            </span>
           </div>
         </div>
       </footer>
