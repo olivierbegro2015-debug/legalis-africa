@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep reusable site layouts and catalogue data outside route files so public pages share consistent content and navigation.
+- Store client missions in Lovable Cloud with owner-scoped RLS; clients may request and read missions but cannot approve professional states.
+- Keep the new application separate from external platforms; enable integrations only against approved contracts rather than simulated connections.

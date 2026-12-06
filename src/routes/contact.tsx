@@ -1,0 +1,176 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
+import { SiteShell, PageBanner } from "@/components/site-shell";
+import { Button } from "@/components/ui/button";
+import { services, pageHead } from "@/lib/catalog";
+import { supabase } from "@/integrations/supabase/client";
+import { createMission } from "@/lib/missions.functions";
+export const Route = createFileRoute("/contact")({
+  validateSearch: z.object({ service: z.string().optional() }),
+  head: () =>
+    pageHead(
+      "Contact et demande de mission",
+      "Décrivez votre besoin au cabinet LEGALIS AFRICA et demandez une consultation ou une mission de conseil.",
+    ),
+  component: Contact,
+});
+function Contact() {
+  const { service } = Route.useSearch();
+  const [selected, setSelected] = useState(service || "consultation-juridique");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [needsAuth, setNeedsAuth] = useState(false);
+  const create = useServerFn(createMission);
+  const qc = useQueryClient();
+  const navigate = useNavigate();
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setBusy(true);
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        setNeedsAuth(true);
+        return;
+      }
+      const f = new FormData(form);
+      await create({
+        data: {
+          service_slug: selected,
+          title: String(f.get("title")),
+          company: String(f.get("company")),
+          description: String(f.get("description")),
+        },
+      });
+      await qc.invalidateQueries({ queryKey: ["missions"] });
+      setDone(true);
+    } catch {
+      toast.error("Impossible d’enregistrer votre demande. Veuillez réessayer.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <SiteShell>
+      <PageBanner
+        title="Parlons de votre besoin"
+        description="Une consultation, un projet ou une mission à confier. Donnez-nous les premiers éléments pour préparer votre accompagnement."
+      />
+      <section className="section">
+        <div className="container-main content-columns">
+          <div>
+            {done ? (
+              <div className="empty-state">
+                <CheckCircle2 size={35} />
+                <h2>Votre demande est enregistrée</h2>
+                <p>
+                  Elle est à qualifier par le cabinet. Aucun paiement ni engagement contractuel n’a
+                  été effectué.
+                </p>
+                <Button onClick={() => navigate({ to: "/espace-client" })}>
+                  Retrouver ma demande <ArrowRight />
+                </Button>
+              </div>
+            ) : (
+              <form className="form-stack" onSubmit={submit}>
+                <label className="field-label">
+                  Prestation
+                  <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+                    {!services.some((s) => s.slug === selected) && (
+                      <option value={selected}>{selected}</option>
+                    )}
+                    {services.map((s) => (
+                      <option key={s.slug} value={s.slug}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field-label">
+                  Objet de la demande
+                  <input
+                    required
+                    minLength={3}
+                    maxLength={180}
+                    name="title"
+                    placeholder="Ex. Revue d’un contrat commercial"
+                  />
+                </label>
+                <label className="field-label">
+                  Entreprise
+                  <input
+                    required
+                    name="company"
+                    maxLength={180}
+                    placeholder="Nom de votre entreprise"
+                  />
+                </label>
+                <label className="field-label">
+                  Votre besoin
+                  <textarea
+                    required
+                    minLength={10}
+                    maxLength={5000}
+                    name="description"
+                    placeholder="Présentez le contexte, votre objectif et le pays concerné. Ne transmettez pas de données sensibles à ce stade."
+                  />
+                </label>
+                <label className="flex items-start gap-2 text-xs text-muted-foreground">
+                  <input required type="checkbox" className="mt-1" />
+                  <span>
+                    J’ai pris connaissance des{" "}
+                    <Link to="/confidentialite" className="underline">
+                      informations de confidentialité
+                    </Link>{" "}
+                    et souhaite que le cabinet examine ma demande.
+                  </span>
+                </label>
+                {needsAuth && (
+                  <div className="notice">
+                    <strong>Connectez-vous pour enregistrer votre demande.</strong>
+                    <p className="mb-2">
+                      Votre compte permet de retrouver votre demande dans votre espace privé.
+                    </p>
+                    <Button variant="outline" asChild>
+                      <Link to="/auth">Se connecter ou créer un compte</Link>
+                    </Button>
+                  </div>
+                )}
+                <Button disabled={busy} type="submit" size="lg">
+                  {busy ? "Enregistrement…" : "Envoyer ma demande"}
+                  <ArrowRight />
+                </Button>
+              </form>
+            )}
+          </div>
+          <aside className="prose">
+            <div className="eyebrow">UN PREMIER ÉCHANGE</div>
+            <h2>Votre mission commence par l’écoute.</h2>
+            <p>
+              Le cabinet étudie votre situation et confirme le périmètre, les disponibilités et les
+              conditions avant tout engagement.
+            </p>
+            <ul>
+              <li>Conseil juridique et droit OHADA</li>
+              <li>Fiscalité et comptabilité</li>
+              <li>Gouvernance, conformité et ressources humaines</li>
+            </ul>
+            <div className="notice mt-7">
+              <LockKeyhole size={20} className="mb-3" />
+              Ne transmettez ni mot de passe, ni pièce d’identité, ni document confidentiel dans ce
+              formulaire. Les pièces nécessaires seront demandées après qualification, selon un
+              canal approprié.
+            </div>
+          </aside>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}

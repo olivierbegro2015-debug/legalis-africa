@@ -1,0 +1,81 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { SiteShell, PageBanner } from "@/components/site-shell";
+import { pageHead } from "@/lib/catalog";
+export const Route = createFileRoute("/offres")({
+  head: () =>
+    pageHead(
+      "Offres entreprises",
+      "Accompagnement Essentiel, Business et Corporate : des offres de conseil récurrent à définir selon les besoins de votre entreprise.",
+    ),
+  component: Offers,
+});
+function Offers() {
+  return (
+    <SiteShell>
+      <PageBanner
+        title="Un accompagnement à votre mesure"
+        description="Une mission ponctuelle ou une relation dans la durée. Le bon niveau d’expertise, au bon moment."
+      />
+      <section className="section">
+        <div className="container-main">
+          <div className="offer-grid">
+            {[
+              {
+                n: "Essentiel",
+                p: "75 000 FCFA / mois",
+                d: "Pour poser les bases et suivre vos premières obligations.",
+                items: [
+                  "Suivi des besoins courants",
+                  "Point de situation périodique",
+                  "Orientation juridique et fiscale",
+                ],
+              },
+              {
+                n: "Business",
+                p: "150 000 FCFA / mois",
+                d: "Pour structurer une entreprise en croissance.",
+                items: [
+                  "Accompagnement coordonné",
+                  "Suivi des priorités de conformité",
+                  "Interlocuteur pour vos missions",
+                ],
+              },
+              {
+                n: "Corporate",
+                p: "Dès 350 000 FCFA / mois",
+                d: "Pour les organisations aux enjeux complexes.",
+                items: [
+                  "Périmètre de conseil sur mesure",
+                  "Gouvernance et opérations corporate",
+                  "Mobilisation des expertises nécessaires",
+                ],
+              },
+            ].map((o, i) => (
+              <article key={o.n} className={`offer ${i === 1 ? "featured" : ""}`}>
+                <div className="eyebrow">ACCOMPAGNEMENT</div>
+                <h2 className="page-title">{o.n}</h2>
+                <strong>{o.p}</strong>
+                <p className="page-intro mt-5">{o.d}</p>
+                <ul>
+                  {o.items.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <Button variant={i === 1 ? "default" : "outline"} className="w-full mt-5" asChild>
+                  <Link to="/contact" search={{ service: `Accompagnement ${o.n}` }}>
+                    Demander une proposition
+                  </Link>
+                </Button>
+              </article>
+            ))}
+          </div>
+          <p className="price-note">
+            Hypothèses tarifaires du cahier des charges, non offres contractuelles définitives.
+            Volumes, fréquence, exclusions, durée et frais à valider dans le devis.
+          </p>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
