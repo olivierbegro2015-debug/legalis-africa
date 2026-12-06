@@ -1777,3 +1777,48 @@
   color: var(--muted-foreground);
   font-size: 11px;
 }
+
+/* Orientation assistant */
+.assistant {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+.assistant-transcript {
+  height: min(52vh, 480px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.assistant-mark {
+  width: 56px;
+  height: 56px;
+}
+.assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.assistant-suggestions button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--primary);
+  text-align: start;
+}
+.assistant-suggestions button:hover,
+.assistant-suggestions button:focus-visible {
+  border-color: var(--primary);
+}
+.assistant-note,
+.assistant-error {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.assistant-error {
+  color: var(--destructive);
+}
+.assistant a {
+  text-decoration: underline;
+}

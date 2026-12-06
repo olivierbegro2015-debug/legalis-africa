@@ -418,5 +418,19 @@
   "Non, la garder": "لا، الإبقاء عليه",
   "Compléter ma demande": "استكمال طلبي",
   "Commander une prestation": "طلب خدمة",
-  "annulé": "ملغى"
+  "annulé": "ملغى",
+  "Assistant d’orientation LEGALIS AFRICA": "مساعد التوجيه LEGALIS AFRICA",
+  "Décrivez votre besoin en quelques mots : je vous indique la prestation du cabinet qui correspond.": "صِفوا حاجتكم في بضع كلمات: أدلّكم على خدمة المكتب المناسبة.",
+  "Recherche de la prestation adaptée…": "جارٍ البحث عن الخدمة المناسبة…",
+  "L’assistant n’a pas pu répondre. Réessayez, ou écrivez directement au cabinet.": "تعذّر على المساعد الرد. أعيدوا المحاولة أو راسلوا المكتب مباشرة.",
+  "Je veux créer une société en Côte d’Ivoire.": "أريد تأسيس شركة في كوت ديفوار.",
+  "J’ai un contrat à faire relire.": "لديّ عقد أرغب في مراجعته.",
+  "Je cherche quelqu’un pour tenir ma comptabilité.": "أبحث عمّن يمسك محاسبتي.",
+  "Décrivez votre besoin…": "صِفوا حاجتكم…",
+  "Arrêter la réponse": "إيقاف الرد",
+  "Cet assistant oriente vers les prestations du cabinet. Il ne donne pas d’avis juridique, fiscal ou comptable, et la conversation n’est pas conservée.": "يوجّه هذا المساعد إلى خدمات المكتب. لا يقدّم أي رأي قانوني أو ضريبي أو محاسبي، ولا تُحفظ المحادثة.",
+  "Assistant d’orientation": "مساعد التوجيه",
+  "Décrivez votre besoin : l’assistant de LEGALIS AFRICA vous oriente vers la prestation juridique, fiscale ou comptable qui correspond.": "صِفوا حاجتكم: يوجّهكم مساعد LEGALIS AFRICA إلى الخدمة القانونية أو الضريبية أو المحاسبية المناسبة.",
+  "Trouvez en quelques mots la prestation du cabinet qui correspond à votre besoin.": "اعثروا في بضع كلمات على خدمة المكتب التي تناسب حاجتكم.",
+  "Être orienté": "احصلوا على توجيه"
 }

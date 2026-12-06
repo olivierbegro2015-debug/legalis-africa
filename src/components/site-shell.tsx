@@ -100,6 +100,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Link to="/services">{t("Services en ligne")}</Link>
               <Link to="/offres">{t("Offres entreprises")}</Link>
               <Link to="/diagnostic">{t("Audit & diagnostic")}</Link>
+              <Link to="/assistant">{t("Assistant d’orientation")}</Link>
               <Link to="/espace-client">{t("LEGALIS CLIENT 360")}</Link>
             </div>
             <div>

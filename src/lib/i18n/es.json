@@ -418,5 +418,19 @@
   "Non, la garder": "No, conservarla",
   "Compléter ma demande": "Completar mi solicitud",
   "Commander une prestation": "Solicitar un servicio",
-  "annulé": "cancelada"
+  "annulé": "cancelada",
+  "Assistant d’orientation LEGALIS AFRICA": "Asistente de orientación LEGALIS AFRICA",
+  "Décrivez votre besoin en quelques mots : je vous indique la prestation du cabinet qui correspond.": "Describa su necesidad en pocas palabras: le indico el servicio del despacho que corresponde.",
+  "Recherche de la prestation adaptée…": "Buscando el servicio adecuado…",
+  "L’assistant n’a pas pu répondre. Réessayez, ou écrivez directement au cabinet.": "El asistente no ha podido responder. Inténtelo de nuevo o escriba directamente al despacho.",
+  "Je veux créer une société en Côte d’Ivoire.": "Quiero constituir una sociedad en Costa de Marfil.",
+  "J’ai un contrat à faire relire.": "Tengo un contrato para revisar.",
+  "Je cherche quelqu’un pour tenir ma comptabilité.": "Busco a alguien que lleve mi contabilidad.",
+  "Décrivez votre besoin…": "Describa su necesidad…",
+  "Arrêter la réponse": "Detener la respuesta",
+  "Cet assistant oriente vers les prestations du cabinet. Il ne donne pas d’avis juridique, fiscal ou comptable, et la conversation n’est pas conservée.": "Este asistente orienta hacia los servicios del despacho. No presta asesoramiento jurídico, fiscal ni contable, y la conversación no se conserva.",
+  "Assistant d’orientation": "Asistente de orientación",
+  "Décrivez votre besoin : l’assistant de LEGALIS AFRICA vous oriente vers la prestation juridique, fiscale ou comptable qui correspond.": "Describa su necesidad: el asistente de LEGALIS AFRICA le orienta hacia el servicio jurídico, fiscal o contable que corresponde.",
+  "Trouvez en quelques mots la prestation du cabinet qui correspond à votre besoin.": "Encuentre en pocas palabras el servicio del despacho que corresponde a su necesidad.",
+  "Être orienté": "Recibir orientación"
 }

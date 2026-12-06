@@ -16,6 +16,7 @@ import {
   FileText,
   UserRound,
   LockKeyhole,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
@@ -72,6 +73,11 @@ export function Home() {
             <Button variant="gold" size="lg" asChild>
               <Link to="/contact">
                 <CalendarDays /> {t("Demander une consultation")}</Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link to="/assistant">
+                <MessageCircle /> {t("Être orienté")}
+              </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <Link to="/services">

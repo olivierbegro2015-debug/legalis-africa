@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -26,6 +27,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
+import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -45,6 +47,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -118,6 +125,11 @@ const AuthenticatedTriRoute = AuthenticatedTriRouteImport.update({
   path: '/tri',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiAssistantRoute = ApiAssistantRouteImport.update({
+  id: '/api/assistant',
+  path: '/api/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaysCiRoute = PaysCiRouteImport.update({
   id: '/pays/ci',
   path: '/pays/ci',
@@ -152,6 +164,7 @@ const ApiPublicSankofaWebhookRoute = ApiPublicSankofaWebhookRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
@@ -166,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tri': typeof AuthenticatedTriRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -176,6 +190,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
@@ -189,6 +204,7 @@ export interface FileRoutesByTo {
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tri': typeof AuthenticatedTriRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
@@ -201,6 +217,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/a-propos': typeof AProposRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
@@ -215,6 +232,7 @@ export interface FileRoutesById {
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -227,6 +245,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
+    | '/assistant'
     | '/auth'
     | '/confidentialite'
     | '/contact'
@@ -241,6 +260,7 @@ export interface FileRouteTypes {
     | '/espace-client'
     | '/profil'
     | '/tri'
+    | '/api/assistant'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -251,6 +271,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/a-propos'
+    | '/assistant'
     | '/auth'
     | '/confidentialite'
     | '/contact'
@@ -264,6 +285,7 @@ export interface FileRouteTypes {
     | '/espace-client'
     | '/profil'
     | '/tri'
+    | '/api/assistant'
     | '/pays/ci'
     | '/services/$slug'
     | '/services'
@@ -275,6 +297,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/a-propos'
+    | '/assistant'
     | '/auth'
     | '/confidentialite'
     | '/contact'
@@ -289,6 +312,7 @@ export interface FileRouteTypes {
     | '/_authenticated/espace-client'
     | '/_authenticated/profil'
     | '/_authenticated/tri'
+    | '/api/assistant'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -301,6 +325,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AProposRoute: typeof AProposRoute
+  AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
@@ -312,6 +337,7 @@ export interface RootRouteChildren {
   SankofaOneRoute: typeof SankofaOneRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiAssistantRoute: typeof ApiAssistantRoute
   PaysCiRoute: typeof PaysCiRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
@@ -339,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -439,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTriRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/assistant': {
+      id: '/api/assistant'
+      path: '/api/assistant'
+      fullPath: '/api/assistant'
+      preLoaderRoute: typeof ApiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pays/ci': {
       id: '/pays/ci'
       path: '/pays/ci'
@@ -517,6 +557,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AProposRoute: AProposRoute,
+  AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
@@ -528,6 +569,7 @@ const rootRouteChildren: RootRouteChildren = {
   SankofaOneRoute: SankofaOneRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiAssistantRoute: ApiAssistantRoute,
   PaysCiRoute: PaysCiRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,

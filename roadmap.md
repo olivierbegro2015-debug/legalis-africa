@@ -31,7 +31,8 @@
 - [x] Contrôle de sécurité : vérification de base sans anomalie ; composant vulnérable mis à jour.
 - [x] Référencement Google : une adresse par page et par langue, plan du site, fiche du cabinet ; vérifié en local.
 - [x] Site installable sur téléphone (icône et nom LEGALIS AFRICA) ; à essayer sur le site publié.
-- [ ] Assistant en ligne qui oriente vers la bonne prestation, sans avis juridique.
+- [x] Assistant en ligne (une conversation, rien de conservé) qui oriente vers la prestation sans avis juridique ; essayé avec une vraie question.
 - [x] Espace client : messagerie par demande et dépôt de documents ; essayés avec un client de test, côté client et côté cabinet.
 - [x] Espace client : annuler ou compléter une demande tant qu’elle n’est pas prise en charge ; essayé avec un client de test.
 - [x] Espace client : les huit prestations du catalogue se commandent depuis l’espace client.
+- [ ] Tout en ligne : le client demande un rendez-vous de consultation à distance (créneaux souhaités) depuis son espace ; visioconférence intégrée et paiement en ligne restent à brancher sur des prestataires.

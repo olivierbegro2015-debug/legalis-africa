@@ -418,5 +418,19 @@
   "Non, la garder": "No, keep it",
   "Compléter ma demande": "Complete my request",
   "Commander une prestation": "Order a service",
-  "annulé": "cancelled"
+  "annulé": "cancelled",
+  "Assistant d’orientation LEGALIS AFRICA": "LEGALIS AFRICA guidance assistant",
+  "Décrivez votre besoin en quelques mots : je vous indique la prestation du cabinet qui correspond.": "Describe your need in a few words: I will point you to the firm’s matching service.",
+  "Recherche de la prestation adaptée…": "Finding the right service…",
+  "L’assistant n’a pas pu répondre. Réessayez, ou écrivez directement au cabinet.": "The assistant could not reply. Please try again, or write to the firm directly.",
+  "Je veux créer une société en Côte d’Ivoire.": "I want to set up a company in Côte d’Ivoire.",
+  "J’ai un contrat à faire relire.": "I have a contract to be reviewed.",
+  "Je cherche quelqu’un pour tenir ma comptabilité.": "I am looking for someone to keep my accounts.",
+  "Décrivez votre besoin…": "Describe your need…",
+  "Arrêter la réponse": "Stop the reply",
+  "Cet assistant oriente vers les prestations du cabinet. Il ne donne pas d’avis juridique, fiscal ou comptable, et la conversation n’est pas conservée.": "This assistant points you to the firm’s services. It gives no legal, tax or accounting advice, and the conversation is not kept.",
+  "Assistant d’orientation": "Guidance assistant",
+  "Décrivez votre besoin : l’assistant de LEGALIS AFRICA vous oriente vers la prestation juridique, fiscale ou comptable qui correspond.": "Describe your need: the LEGALIS AFRICA assistant points you to the matching legal, tax or accounting service.",
+  "Trouvez en quelques mots la prestation du cabinet qui correspond à votre besoin.": "Find, in a few words, the firm’s service that matches your need.",
+  "Être orienté": "Get guidance"
 }

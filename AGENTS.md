@@ -51,3 +51,4 @@ use the editor.
 - Installability is manifest-only (no service worker): offline support was not requested and a worker would break previews.
 - Clients change a request only through column-limited updates (description, status) that the database allows while it is "à qualifier"; messages and documents are append-only. This keeps the firm's audit trail intact whatever screen writes.
 - Client files go to the private `mission-documents` bucket under `<user id>/<mission id>/`, opened only through short-lived links from a server function, so a file address never grants access by itself.
+- The orientation assistant keeps no history: the page holds one conversation in memory and sends it, bounded (12 messages, 1,500 characters each), to `/api/assistant`. The owner chose one conversation with nothing stored.
