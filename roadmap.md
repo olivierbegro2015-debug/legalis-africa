@@ -25,3 +25,4 @@
 - [x] Retirer « LEGALIS AFRICA DIGITAL » partout sur le site (remplacé par « LEGALIS AFRICA »).
 - [x] Portrait d’accueil en pose présidentielle (bras croisés) à partir de la photo d’origine.
 - [x] Logo sans rectangle blanc (site et onglet du navigateur) ; vérifié sur ordinateur et téléphone.
+- [x] Portrait d’accueil : sourire plus franc, visage fidèle à la photo d’origine.
