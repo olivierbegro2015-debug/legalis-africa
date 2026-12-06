@@ -24,6 +24,7 @@ import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -106,6 +107,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTriRoute = AuthenticatedTriRouteImport.update({
+  id: '/tri',
+  path: '/tri',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const PaysCiRoute = PaysCiRouteImport.update({
   id: '/pays/ci',
   path: '/pays/ci',
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRouteWithChildren
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/tri': typeof AuthenticatedTriRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/sankofa-one': typeof SankofaOneRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/tri': typeof AuthenticatedTriRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRouteWithChildren
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/tri': typeof AuthenticatedTriRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/espace-client'
     | '/profil'
+    | '/tri'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -242,6 +252,7 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/espace-client'
     | '/profil'
+    | '/tri'
     | '/pays/ci'
     | '/services/$slug'
     | '/services'
@@ -265,6 +276,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/_authenticated/espace-client'
     | '/_authenticated/profil'
+    | '/_authenticated/tri'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -400,6 +412,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/tri': {
+      id: '/_authenticated/tri'
+      path: '/tri'
+      fullPath: '/tri'
+      preLoaderRoute: typeof AuthenticatedTriRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/pays/ci': {
       id: '/pays/ci'
       path: '/pays/ci'
@@ -448,11 +467,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedTriRoute: typeof AuthenticatedTriRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedTriRoute: AuthenticatedTriRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

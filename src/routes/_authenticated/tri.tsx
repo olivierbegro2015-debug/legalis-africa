@@ -1,0 +1,201 @@
+import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { CheckCircle2, RefreshCw, ShieldAlert, FolderOpen } from "lucide-react";
+import { toast } from "sonner";
+import { SiteShell } from "@/components/site-shell";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { pageHead } from "@/lib/catalog";
+import { triageOptions } from "@/lib/triage-queries";
+import { confirmSummary, regenerateSummary } from "@/lib/triage.functions";
+
+export const Route = createFileRoute("/_authenticated/tri")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(triageOptions()),
+  head: () => ({
+    ...pageHead(
+      "Tri des demandes de mission",
+      "Résumés des nouvelles demandes de mission, à relire et confirmer par la personne désignée du cabinet.",
+    ),
+  }),
+  errorComponent: TriageError,
+  notFoundComponent: () => (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main">Page introuvable.</div>
+      </section>
+    </SiteShell>
+  ),
+  component: Triage,
+});
+
+function TriageError({ error, reset }: ErrorComponentProps) {
+  const router = useRouter();
+  return (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main empty-state">
+          <h3>Le tri des demandes n’a pas pu être chargé</h3>
+          <p>{error instanceof Error ? error.message : "Veuillez réessayer."}</p>
+          <Button
+            variant="outline"
+            onClick={async () => {
+              await router.invalidate();
+              reset();
+            }}
+          >
+            Réessayer
+          </Button>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
+
+type TriageMission = Extract<
+  Awaited<ReturnType<typeof import("@/lib/triage.functions").listTriage>>,
+  { allowed: true }
+>["missions"][number];
+
+function Triage() {
+  const { data } = useSuspenseQuery(triageOptions());
+  if (!data.allowed) {
+    return (
+      <SiteShell>
+        <section className="section">
+          <div className="container-main empty-state">
+            <ShieldAlert size={35} />
+            <h3>Accès réservé</h3>
+            <p>Cette page est réservée à la personne chargée de confirmer les résumés.</p>
+            <Button variant="outline" asChild>
+              <Link to="/espace-client">Retour à mon espace</Link>
+            </Button>
+          </div>
+        </section>
+      </SiteShell>
+    );
+  }
+  const pending = data.missions.filter((m) => m.mission_summaries?.status !== "confirmé").length;
+  return (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main">
+          <div className="eyebrow">CABINET · TRI DES DEMANDES</div>
+          <h1 className="page-title">Résumés à confirmer</h1>
+          <p className="page-intro">
+            Chaque nouvelle demande reçoit un résumé automatique. Relisez-le, corrigez-le si
+            nécessaire, puis confirmez-le : il ne vaut ni qualification ni avis professionnel.
+          </p>
+          <div className="portal-stats">
+            <div className="portal-stat">
+              <strong>{data.missions.length}</strong>
+              <span>Demandes reçues</span>
+            </div>
+            <div className="portal-stat">
+              <strong>{pending}</strong>
+              <span>Résumés à confirmer</span>
+            </div>
+            <div className="portal-stat">
+              <strong>{data.missions.length - pending}</strong>
+              <span>Résumés confirmés</span>
+            </div>
+          </div>
+          {data.missions.length === 0 ? (
+            <div className="empty-state">
+              <FolderOpen size={35} />
+              <h3>Aucune demande pour le moment</h3>
+              <p>Les nouvelles demandes de mission apparaîtront ici avec leur résumé.</p>
+            </div>
+          ) : (
+            data.missions.map((m) => <TriageRow key={m.id} mission={m} />)
+          )}
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
+
+function TriageRow({ mission }: { mission: TriageMission }) {
+  const record = mission.mission_summaries;
+  const [text, setText] = useState(record?.summary ?? "");
+  const qc = useQueryClient();
+  const confirm = useServerFn(confirmSummary);
+  const regenerate = useServerFn(regenerateSummary);
+  const refresh = () => qc.invalidateQueries({ queryKey: ["triage"] });
+  const confirmMutation = useMutation({
+    mutationFn: () => confirm({ data: { mission_id: mission.id, summary: text } }),
+    onSuccess: async () => {
+      await refresh();
+      toast.success("Résumé confirmé.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Confirmation impossible."),
+  });
+  const regenerateMutation = useMutation({
+    mutationFn: () => regenerate({ data: { mission_id: mission.id } }),
+    onSuccess: async (result) => {
+      const fresh = await qc.fetchQuery({ ...triageOptions(), staleTime: 0 });
+      const updated = fresh.missions.find((x) => x.id === mission.id);
+      setText(updated?.mission_summaries?.summary ?? "");
+      if (result.ok) toast.success("Nouveau résumé prêt à relire.");
+      else toast.error("Le résumé n’a pas pu être produit. Réessayez plus tard.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Résumé impossible."),
+  });
+  const status = record?.status ?? "sans résumé";
+  const confirmed = record?.status === "confirmé";
+  const busy = confirmMutation.isPending || regenerateMutation.isPending;
+  return (
+    <article className="border-b border-border py-6" data-testid={`triage-${mission.reference}`}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div className="min-w-0">
+          <h2 className="text-base font-medium">{mission.title}</h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {mission.reference} · {mission.company || "Entreprise non précisée"} ·{" "}
+            {mission.service_slug} ·{" "}
+            {new Intl.DateTimeFormat("fr-FR").format(new Date(mission.created_at))}
+          </p>
+        </div>
+        <span className="status-tag shrink-0">Résumé : {status}</span>
+      </div>
+      <label className="mt-4 block text-xs font-medium" htmlFor={`summary-${mission.id}`}>
+        Résumé pour le tri
+      </label>
+      <Textarea
+        id={`summary-${mission.id}`}
+        className="mt-2 min-h-28"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Aucun résumé pour cette demande. Générez-le ou rédigez-le ici."
+        maxLength={3000}
+      />
+      {confirmed && record?.confirmed_at ? (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Confirmé le{" "}
+          {new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short" }).format(
+            new Date(record.confirmed_at),
+          )}
+        </p>
+      ) : null}
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer text-xs text-muted-foreground">
+          Lire la demande complète du client
+        </summary>
+        <p className="mt-2 whitespace-pre-wrap text-sm">{mission.description}</p>
+      </details>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Button
+          onClick={() => confirmMutation.mutate()}
+          disabled={busy || text.trim().length < 10 || (confirmed && text === record?.summary)}
+        >
+          <CheckCircle2 />
+          {confirmed ? "Confirmer la correction" : "Confirmer le résumé"}
+        </Button>
+        <Button variant="outline" onClick={() => regenerateMutation.mutate()} disabled={busy}>
+          <RefreshCw />
+          {regenerateMutation.isPending ? "Résumé en cours…" : "Générer à nouveau"}
+        </Button>
+      </div>
+    </article>
+  );
+}

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/confidentialite")({
   head: () =>
     pageHead(
       "Informations de confidentialité",
-      "Informations sur les données de compte et les demandes enregistrées dans LEGALIS AFRICA DIGITAL.",
+      "Informations sur les données de compte et les demandes enregistrées dans LEGALIS AFRICA.",
     ),
   component: Privacy,
 });

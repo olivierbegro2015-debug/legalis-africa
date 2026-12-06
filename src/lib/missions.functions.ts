@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { draftSummaryRecord } from "@/lib/mission-summary";
+import { summarizeMission } from "@/lib/mission-summary.server";
 export const listMissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -30,5 +32,17 @@ export const createMission = createServerFn({ method: "POST" })
       .select()
       .single();
     if (error) throw new Error("Votre demande n’a pas pu être enregistrée.");
+    // The request is saved; its triage summary is a draft a designated reviewer must confirm.
+    // A summary failure never blocks the client's request: the reviewer can generate it again.
+    try {
+      const record = draftSummaryRecord(await summarizeMission(mission));
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error: summaryError } = await supabaseAdmin
+        .from("mission_summaries")
+        .upsert({ mission_id: mission.id, ...record }, { onConflict: "mission_id" });
+      if (summaryError) console.error("mission summary not saved", summaryError.message);
+    } catch (summaryFailure) {
+      console.error("mission summary failed", summaryFailure);
+    }
     return mission;
   });

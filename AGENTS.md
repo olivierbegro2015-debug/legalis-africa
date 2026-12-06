@@ -42,3 +42,5 @@ use the editor.
 - Receive SANKOFA webhooks only after HMAC verification, timestamp/header/schema validation; store metadata once by delivery ID and do not synchronize unmapped client records.
 
 - Keep the homepage portal entry grounded in implemented account features; never depict fictitious client balances, performance metrics, testimonials, or enabled integrations. This prevents reference artwork from becoming false product claims.
+- Mission summaries live in their own reviewer-only table; AI output is saved as a draft and only a user holding the reviewer role (in `user_roles`, granted from the confirmed-email allowlist) can confirm it. This keeps AI text from ever standing in for professional validation.
+- Generate a mission summary only from a user action (request submission or the reviewer's regenerate button), never on a schedule or page view, and never let its failure block saving the request.

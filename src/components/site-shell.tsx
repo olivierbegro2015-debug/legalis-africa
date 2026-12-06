@@ -110,7 +110,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© 2026 LEGALIS AFRICA DIGITAL. Tous droits réservés.</span>
+            <span>© 2026 LEGALIS AFRICA. Tous droits réservés.</span>
             <span>
               Côte d’Ivoire · Expertise OHADA · <Link to="/sankofa-one">Découvrir SANKOFA ONE</Link>
             </span>
@@ -123,7 +123,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 export function PageBanner({
   title,
   description,
-  eyebrow = "LEGALIS AFRICA DIGITAL",
+  eyebrow = "LEGALIS AFRICA",
 }: {
   title: string;
   description: string;

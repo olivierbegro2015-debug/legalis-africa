@@ -132,9 +132,9 @@ export const formatPrice = (price: number | null) =>
 export function pageHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | LEGALIS AFRICA DIGITAL` },
+      { title: `${title} | LEGALIS AFRICA` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | LEGALIS AFRICA DIGITAL` },
+      { property: "og:title", content: `${title} | LEGALIS AFRICA` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

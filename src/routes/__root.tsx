@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LEGALIS AFRICA DIGITAL" },
+      { title: "LEGALIS AFRICA" },
       {
         name: "description",
         content: "Cabinet de conseil juridique, fiscal et comptable en Côte d’Ivoire.",
       },
       { name: "author", content: "LEGALIS AFRICA" },
-      { property: "og:title", content: "LEGALIS AFRICA DIGITAL" },
+      { property: "og:title", content: "LEGALIS AFRICA" },
       {
         property: "og:description",
         content: "Cabinet de conseil juridique, fiscal et comptable en Côte d’Ivoire.",

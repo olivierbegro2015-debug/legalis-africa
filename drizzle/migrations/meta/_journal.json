@@ -29,6 +29,13 @@
       "when": 1796596667822,
       "tag": "0003_sankofa_api_receipts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796597481565,
+      "tag": "0004_mission_summaries_and_reviewers",
+      "breakpoints": true
     }
   ]
 }

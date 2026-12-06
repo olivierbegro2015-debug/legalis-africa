@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
-import photo from "@/assets/legalis-cabinet.jpg.asset.json";
+import photo from "@/assets/olivier-begro-cabinet.jpg.asset.json";
 
 const expertises = [
   {
@@ -54,7 +54,7 @@ export function Home() {
         <img
           className="hero-photo"
           src={photo.url}
-          alt="Illustration d’un conseiller dans un cabinet contemporain à Abidjan"
+          alt="Olivier Begro, LEGALIS AFRICA, dans un cabinet contemporain"
           fetchPriority="high"
         />
         <div className="hero-overlay" />
@@ -62,12 +62,11 @@ export function Home() {
           <div className="eyebrow">
             CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA
           </div>
-          <h1>LEGALIS AFRICA DIGITAL</h1>
-          <p className="cabinet-promise">
+          <h1 className="cabinet-promise">
             Toute l’expertise de votre entreprise.
             <br />
             En ligne, au même endroit.
-          </p>
+          </h1>
           <p className="hero-description">
             Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et
             entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une
@@ -147,7 +146,7 @@ export function Home() {
       <section className="cabinet-values">
         <div className="container-main cabinet-values-inner">
           <div>
-            <div className="eyebrow">POURQUOI LEGALIS AFRICA DIGITAL ?</div>
+            <div className="eyebrow">POURQUOI LEGALIS AFRICA ?</div>
             <h2>L’exigence du conseil professionnel, la simplicité du digital.</h2>
           </div>
           {[
@@ -208,7 +207,7 @@ export function Home() {
           <div className="portal-access">
             <div className="portal-access-heading">
               <div>
-                <span>LEGALIS AFRICA DIGITAL</span>
+                <span>LEGALIS AFRICA</span>
                 <strong>Votre espace personnel</strong>
               </div>
               <FolderLock />

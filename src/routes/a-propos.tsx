@@ -15,7 +15,7 @@ function About() {
     <SiteShell>
       <PageBanner
         title="Un cabinet africain. Une relation de confiance."
-        description="LEGALIS AFRICA DIGITAL rapproche le conseil professionnel de votre quotidien d’entrepreneur."
+        description="LEGALIS AFRICA rapproche le conseil professionnel de votre quotidien d’entrepreneur."
       />
       <section className="section">
         <div className="container-main content-columns">

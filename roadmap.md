@@ -19,3 +19,7 @@
 - [x] Refonte nettement visible : nouveau titre LEGALIS AFRICA, composition éditoriale et expertises sans cartes ; contrôlé sur mobile et ordinateur.
 - [x] Reprendre le modèle fourni : accueil lumineux, expertises et espace client, sans chiffres ni fonctionnalités fictifs ; vérifié à 1440, 507 et 375 px.
 - [ ] Alertes email pour chaque nouvelle mission vers olivier.begro@legalisafrica1.com : domaine d’envoi non configuré ; activer et tester les envois après vérification du domaine.
+- [x] Résumé automatique de chaque nouvelle demande, confirmé par la personne désignée sur la page de tri ; vérifié avec un client de test.
+- [ ] Olivier Begro doit créer son compte avec olivier.begro@legalisafrica1.com et confirmer son email pour recevoir l’accès au tri.
+- [x] Remplacer la photo de l’accueil par le portrait fourni par Olivier Begro.
+- [x] Retirer « LEGALIS AFRICA DIGITAL » partout sur le site (remplacé par « LEGALIS AFRICA »).

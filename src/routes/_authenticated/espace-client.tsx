@@ -1,10 +1,19 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
-import { FolderOpen, Plus, LogOut, LayoutDashboard, CircleHelp, UserRound } from "lucide-react";
+import { useSuspenseQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  FolderOpen,
+  Plus,
+  LogOut,
+  LayoutDashboard,
+  CircleHelp,
+  UserRound,
+  ListChecks,
+} from "lucide-react";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { missionOptions } from "@/lib/mission-queries";
 import { profileOptions } from "@/lib/profile-queries";
+import { reviewerAccessOptions } from "@/lib/triage-queries";
 import { pageHead } from "@/lib/catalog";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
@@ -24,6 +33,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
 function Portal() {
   const { data: missions } = useSuspenseQuery(missionOptions());
   const { data: profile } = useSuspenseQuery(profileOptions());
+  const { data: access } = useQuery(reviewerAccessOptions());
   const router = useRouter();
   const qc = useQueryClient();
   return (
@@ -54,6 +64,14 @@ function Portal() {
                 Mon profil
               </Link>
             </Button>
+            {access?.reviewer ? (
+              <Button variant="ghost" asChild>
+                <Link to="/tri">
+                  <ListChecks />
+                  Tri des demandes
+                </Link>
+              </Button>
+            ) : null}
             <Button variant="ghost" asChild>
               <Link to="/sankofa-one">SANKOFA ONE</Link>
             </Button>

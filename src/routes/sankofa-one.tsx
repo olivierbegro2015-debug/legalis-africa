@@ -10,7 +10,7 @@ export const Route = createFileRoute("/sankofa-one")({
   head: () =>
     pageHead(
       "SANKOFA ONE et LEGALIS AFRICA",
-      "Accédez à SANKOFA ONE et consultez les conditions de liaison sécurisée avec LEGALIS AFRICA DIGITAL.",
+      "Accédez à SANKOFA ONE et consultez les conditions de liaison sécurisée avec LEGALIS AFRICA.",
     ),
   component: Sankofa,
 });
