@@ -45,3 +45,4 @@
 - [x] Tarifs des prestations : consultation et analyse de contrat à partir de 50 000 FCFA, conformité à partir de 100 000 FCFA.
 - [x] Règles d’accès messages/documents relues une à une (tables, fichiers, fonctions serveur) ; automatismes internes fermés aux appels directs ; inscription et historique revérifiés.
 - [ ] Analyse de sécurité approfondie lancée le 6 déc. : lire le résultat et corriger ce qu’elle signale.
+- [x] Accueil : « L’exigence de l’accompagnement professionnel, un accompagnement à votre mesure. » dans la section « Pourquoi » (emplacement demandé au propriétaire).

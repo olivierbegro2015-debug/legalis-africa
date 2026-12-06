@@ -146,7 +146,7 @@ export function Home() {
         <div className="container-main cabinet-values-inner">
           <div>
             <div className="eyebrow">{t("POURQUOI LEGALIS AFRICA ?")}</div>
-            <h2>{t("L’exigence du conseil professionnel, la simplicité du digital.")}</h2>
+            <h2>{t("L’exigence de l’accompagnement professionnel, un accompagnement à votre mesure.")}</h2>
           </div>
           {[
             {
