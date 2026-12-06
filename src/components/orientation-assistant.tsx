@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Conversation,
   ConversationContent,
@@ -33,6 +36,15 @@ export function OrientationAssistant() {
   const [failed, setFailed] = useState(false);
   const stop = useRef<AbortController | null>(null);
   const busy = status === "submitted" || status === "streaming";
+  // The assistant is reserved to signed-in clients; the session is only known in the browser.
+  const [access, setAccess] = useState<"checking" | "in" | "out">("checking");
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => setAccess(data.session ? "in" : "out"));
+    const { data } = supabase.auth.onAuthStateChange((_event, session) =>
+      setAccess(session ? "in" : "out"),
+    );
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   const ask = async (text: string) => {
     const question = text.trim().slice(0, MAX_ASSISTANT_CHARS);
@@ -45,12 +57,24 @@ export function OrientationAssistant() {
     stop.current = controller;
     let answer = "";
     try {
+      const { data: auth } = await supabase.auth.getSession();
+      const token = auth.session?.access_token;
+      if (!token) {
+        setAccess("out");
+        setStatus("ready");
+        return;
+      }
       const response = await fetch("/api/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ lang, messages: history.slice(-MAX_ASSISTANT_MESSAGES) }),
         signal: controller.signal,
       });
+      if (response.status === 401) {
+        setAccess("out");
+        setStatus("ready");
+        return;
+      }
       if (!response.ok || !response.body) throw new Error("unavailable");
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -79,6 +103,25 @@ export function OrientationAssistant() {
     "J’ai un contrat à faire relire.",
     "Je cherche quelqu’un pour tenir ma comptabilité.",
   ];
+
+  if (access !== "in") {
+    return (
+      <div className="assistant assistant-gate">
+        <img src={logo.url} alt="" className="assistant-mark" />
+        <h2>{t("Assistant d’orientation LEGALIS AFRICA")}</h2>
+        {access === "out" ? (
+          <>
+            <p>{t("L’assistant d’orientation est réservé aux clients connectés. Connectez-vous ou créez votre compte pour poser votre question.")}</p>
+            <Button asChild>
+              <Link to="/auth">{t("Se connecter ou créer un compte")}</Link>
+            </Button>
+          </>
+        ) : (
+          <p role="status">{t("Vérification de votre connexion…")}</p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="assistant">

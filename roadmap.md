@@ -45,5 +45,6 @@
 - [x] Tarifs des prestations : consultation et analyse de contrat à partir de 50 000 FCFA, conformité à partir de 100 000 FCFA.
 - [x] Règles d’accès messages/documents relues une à une (tables, fichiers, fonctions serveur) ; automatismes internes fermés aux appels directs ; inscription et historique revérifiés.
 - [x] Analyse approfondie : rôle du cabinet vérifiable seulement pour soi, assistant protégé contre les fausses réponses, liens de documents réduits à 1 minute.
-- [ ] Assistant ouvert à tous (coût par réponse) : le propriétaire doit dire s’il le réserve aux clients connectés.
+- [x] Assistant réservé aux clients connectés (choix du propriétaire) ; essayé connecté et non connecté.
 - [x] Accueil : « L’exigence de l’accompagnement professionnel, un accompagnement à votre mesure. » dans la section « Pourquoi » (emplacement demandé au propriétaire).
+- [x] Problème critique de l’analyse corrigé : l’assistant refuse toute demande sans client connecté.

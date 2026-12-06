@@ -2,13 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 import { assistantInput, assistantRequest } from "@/lib/assistant";
 import { assistantInstructions } from "@/lib/assistant.server";
+import { signedInUserId } from "@/lib/request-auth.server";
 
-// Called only by the assistant page of this site. Nothing is stored: the conversation lives
+// Called only by the assistant page of this site, for signed-in clients. Nothing is stored: the conversation lives
 // in the visitor's page and is sent back, bounded, with each question.
 export const Route = createFileRoute("/api/assistant")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        // Each answer has a cost: only a signed-in client may ask.
+        if (!(await signedInUserId(request))) return new Response("Connexion requise.", { status: 401 });
         const parsed = assistantRequest.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return new Response("Demande invalide.", { status: 400 });
         const { lang, messages } = parsed.data;
