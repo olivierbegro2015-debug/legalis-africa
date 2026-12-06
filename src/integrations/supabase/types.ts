@@ -176,6 +176,8 @@ export type Database = {
           created_at: string
           description: string
           id: string
+          meeting_mode: string | null
+          preferred_slot: string | null
           reference: string
           service_slug: string
           status: string
@@ -188,6 +190,8 @@ export type Database = {
           created_at?: string
           description: string
           id?: string
+          meeting_mode?: string | null
+          preferred_slot?: string | null
           reference?: string
           service_slug: string
           status?: string
@@ -199,6 +203,8 @@ export type Database = {
           created_at?: string
           description?: string
           id?: string
+          meeting_mode?: string | null
+          preferred_slot?: string | null
           reference?: string
           service_slug?: string
           status?: string

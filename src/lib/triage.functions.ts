@@ -27,7 +27,7 @@ export const listTriage = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("missions")
       .select(
-        "id, reference, title, company, service_slug, description, status, created_at, mission_summaries(summary, status, confirmed_at)",
+        "id, reference, title, company, service_slug, description, status, created_at, preferred_slot, meeting_mode, mission_summaries(summary, status, confirmed_at)",
       )
       .order("created_at", { ascending: false })
       .limit(200);

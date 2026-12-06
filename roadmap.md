@@ -35,4 +35,6 @@
 - [x] Espace client : messagerie par demande et dépôt de documents ; essayés avec un client de test, côté client et côté cabinet.
 - [x] Espace client : annuler ou compléter une demande tant qu’elle n’est pas prise en charge ; essayé avec un client de test.
 - [x] Espace client : les huit prestations du catalogue se commandent depuis l’espace client.
-- [ ] Tout en ligne : le client demande un rendez-vous de consultation à distance (créneaux souhaités) depuis son espace ; visioconférence intégrée et paiement en ligne restent à brancher sur des prestataires.
+- [x] Tout en ligne : le client indique un créneau de consultation à distance (visioconférence ou téléphone) dans sa demande, confirmé par le cabinet par message ; essayé avec un client de test.
+- [ ] Visioconférence intégrée et paiement en ligne : prestataires à choisir et à brancher.
+- [x] Offres entreprises : à partir de 150 000, 250 000 et 500 000 FCFA par mois (mention « par mois » à confirmer par le propriétaire).

@@ -184,6 +184,15 @@ function TriageRow({ mission }: { mission: TriageMission }) {
         </summary>
         <p className="mt-2 whitespace-pre-wrap text-sm">{mission.description}</p>
       </details>
+      {mission.preferred_slot ? (
+        <p className="mt-3 text-xs">
+          Échange à distance souhaité : {mission.meeting_mode} ·{" "}
+          {new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(
+            new Date(mission.preferred_slot),
+          )}{" "}
+          — à confirmer au client par message
+        </p>
+      ) : null}
       <MissionExchange missionId={mission.id} side="cabinet" />
       <div className="mt-4 flex flex-wrap gap-3">
         <Button

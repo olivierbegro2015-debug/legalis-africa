@@ -50,6 +50,13 @@
       "when": 1796599348169,
       "tag": "0006_client_complete_or_cancel_mission",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796599652731,
+      "tag": "0007_mission_remote_meeting_wish",
+      "breakpoints": true
     }
   ]
 }

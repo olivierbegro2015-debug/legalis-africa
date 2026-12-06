@@ -1,3 +1,4 @@
+import { MEETING_MODES, meetingWish } from "@/lib/mission-rules";
 import { useT } from "@/lib/i18n-context";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -42,12 +43,20 @@ function Contact() {
         return;
       }
       const f = new FormData(form);
+      const wished = String(f.get("preferred_slot") ?? "");
+      const slot = meetingWish(wished, new Date());
+      if (wished && !slot) {
+        toast.error(t("Choisissez un créneau à venir."));
+        return;
+      }
       await create({
         data: {
           service_slug: selected,
           title: String(f.get("title")),
           company: String(f.get("company")),
           description: String(f.get("description")),
+          preferred_slot: slot,
+          meeting_mode: slot ? (String(f.get("meeting_mode")) as (typeof MEETING_MODES)[number]) : null,
         },
       });
       await qc.invalidateQueries({ queryKey: ["missions"] });
@@ -117,6 +126,28 @@ function Contact() {
                     placeholder={t("Présentez le contexte, votre objectif et le pays concerné. Ne transmettez pas de données sensibles à ce stade.")}
                   />
                 </label>
+                <fieldset className="form-stack">
+                  <legend className="field-label">
+                    {t("Échange à distance souhaité (facultatif)")}
+                  </legend>
+                  <label className="field-label">
+                    {t("Créneau souhaité")}
+                    <input type="datetime-local" name="preferred_slot" />
+                  </label>
+                  <label className="field-label">
+                    {t("Mode")}
+                    <select name="meeting_mode" defaultValue={MEETING_MODES[0]}>
+                      {MEETING_MODES.map((m) => (
+                        <option key={m} value={m}>
+                          {t(m)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <p className="text-xs text-muted-foreground">
+                    {t("Tout se fait en ligne. Le cabinet vous confirme le rendez-vous par message dans votre espace client.")}
+                  </p>
+                </fieldset>
                 <label className="flex items-start gap-2 text-xs text-muted-foreground">
                   <input required type="checkbox" className="mt-1" />
                   <span>

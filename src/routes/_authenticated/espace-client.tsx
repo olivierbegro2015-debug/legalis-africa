@@ -133,6 +133,16 @@ function Portal() {
                       {new Intl.DateTimeFormat(localeOf(lang)).format(new Date(m.created_at))}
                     </p>
                     <p className="mt-2">{m.description}</p>
+                    {m.preferred_slot ? (
+                      <p className="mt-2 text-xs">
+                        {t("Échange à distance souhaité")} : {t(m.meeting_mode)} ·{" "}
+                        {new Intl.DateTimeFormat(localeOf(lang), {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        }).format(new Date(m.preferred_slot))}{" "}
+                        — {t("à confirmer par le cabinet")}
+                      </p>
+                    ) : null}
                     <div className="mt-3 space-y-2">
                       {m.mission_events.map((event) => (
                         <p key={event.id} className="text-xs text-muted-foreground">

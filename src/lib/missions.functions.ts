@@ -3,7 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { draftSummaryRecord } from "@/lib/mission-summary";
 import { summarizeMission } from "@/lib/mission-summary.server";
-import { CANCELLED, OPEN_FOR_CLIENT } from "@/lib/mission-rules";
+import { CANCELLED, MEETING_MODES, OPEN_FOR_CLIENT } from "@/lib/mission-rules";
 export const listMissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -24,6 +24,9 @@ export const createMission = createServerFn({ method: "POST" })
       title: z.string().min(3).max(180),
       company: z.string().max(180),
       description: z.string().min(10).max(5000),
+      // Optional wish for a remote meeting; the firm confirms it, nothing is booked automatically.
+      preferred_slot: z.string().datetime().nullable().default(null),
+      meeting_mode: z.enum(MEETING_MODES).nullable().default(null),
     }),
   )
   .handler(async ({ data, context }) => {

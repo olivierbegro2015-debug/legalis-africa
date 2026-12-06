@@ -32,3 +32,14 @@ describe("actions du client sur sa demande", () => {
     }
   });
 });
+
+describe("rendez-vous à distance souhaité", () => {
+  it("garde un créneau à venir et écarte un créneau vide, invalide ou passé", async () => {
+    const { meetingWish } = await import("@/lib/mission-rules");
+    const now = new Date("2026-12-06T12:00:00Z");
+    expect(meetingWish("2026-12-10T09:30:00Z", now)).toBe("2026-12-10T09:30:00.000Z");
+    expect(meetingWish("", now)).toBeNull();
+    expect(meetingWish("pas une date", now)).toBeNull();
+    expect(meetingWish("2026-12-01T09:30:00Z", now)).toBeNull();
+  });
+});

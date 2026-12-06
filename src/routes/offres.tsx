@@ -24,7 +24,7 @@ function Offers() {
             {[
               {
                 n: "Essentiel",
-                p: "75 000 FCFA / mois",
+                p: "À partir de 150 000 FCFA / mois",
                 d: "Pour poser les bases et suivre vos premières obligations.",
                 items: [
                   "Suivi des besoins courants",
@@ -34,7 +34,7 @@ function Offers() {
               },
               {
                 n: "Business",
-                p: "150 000 FCFA / mois",
+                p: "À partir de 250 000 FCFA / mois",
                 d: "Pour structurer une entreprise en croissance.",
                 items: [
                   "Accompagnement coordonné",
@@ -44,7 +44,7 @@ function Offers() {
               },
               {
                 n: "Corporate",
-                p: "Dès 350 000 FCFA / mois",
+                p: "À partir de 500 000 FCFA / mois",
                 d: "Pour les organisations aux enjeux complexes.",
                 items: [
                   "Périmètre de conseil sur mesure",
