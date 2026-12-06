@@ -23,3 +23,5 @@
 - [ ] Olivier Begro doit créer son compte avec olivier.begro@legalisafrica1.com et confirmer son email pour recevoir l’accès au tri.
 - [x] Remplacer la photo de l’accueil par le portrait fourni par Olivier Begro.
 - [x] Retirer « LEGALIS AFRICA DIGITAL » partout sur le site (remplacé par « LEGALIS AFRICA »).
+- [x] Portrait d’accueil en pose présidentielle (bras croisés) à partir de la photo d’origine.
+- [x] Logo sans rectangle blanc (site et onglet du navigateur) ; vérifié sur ordinateur et téléphone.

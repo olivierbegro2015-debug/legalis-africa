@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, LockKeyhole, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/legalis-official-logo.jpg.asset.json";
+import logo from "@/assets/legalis-logo-rond.png.asset.json";
 export function Brand() {
   return (
     <Link to="/" className="brand">
