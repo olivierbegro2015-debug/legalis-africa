@@ -43,3 +43,5 @@
 - [x] Bas de page comme celui de SANKOFA ONE (contact, réseaux, informations, identité légale), mentions légales et conditions d’utilisation en cinq langues ; textes à faire valider par le cabinet. Lettre d’information non reprise.
 - [x] WhatsApp Business du cabinet : 07 77 34 61 36 dans le bas de page.
 - [x] Tarifs des prestations : consultation et analyse de contrat à partir de 50 000 FCFA, conformité à partir de 100 000 FCFA.
+- [x] Règles d’accès messages/documents relues une à une (tables, fichiers, fonctions serveur) ; automatismes internes fermés aux appels directs ; inscription et historique revérifiés.
+- [ ] Analyse de sécurité approfondie lancée le 6 déc. : lire le résultat et corriger ce qu’elle signale.

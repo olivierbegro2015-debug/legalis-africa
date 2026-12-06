@@ -54,3 +54,4 @@ use the editor.
 - The orientation assistant keeps no history: the page holds one conversation in memory and sends it, bounded (12 messages, 1,500 characters each), to `/api/assistant`. The owner chose one conversation with nothing stored.
 - The firm's legal identity and contact details live only in `src/lib/legal.ts`; the footer and legal pages read them from there, so a number or registration detail is changed in one place.
 - Messages and documents are append-only at the grant level too (no UPDATE/DELETE for `authenticated`, nothing for `anon`), so a policy mistake alone cannot open them.
+- Trigger functions (`create_client_profile`, `log_mission_event`, `assign_reviewer_role`) have EXECUTE revoked from PUBLIC/anon/authenticated; a new trigger function gets the same revoke, since triggers fire without it.

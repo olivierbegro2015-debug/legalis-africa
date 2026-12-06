@@ -64,6 +64,13 @@
       "when": 1796599942803,
       "tag": "0008_tighten_exchange_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796600306995,
+      "tag": "0009_revoke_trigger_function_execute",
+      "breakpoints": true
     }
   ]
 }
