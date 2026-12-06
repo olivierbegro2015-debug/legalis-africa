@@ -1,6 +1,6 @@
 import { useLang, useT } from "@/lib/i18n-context";
-import { langDir } from "@/lib/i18n";
-import { currentLang } from "@/lib/lang";
+import { LANGS, langDir } from "@/lib/i18n";
+import { pageSetup } from "@/lib/lang";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -75,10 +75,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const PRIVATE_PATHS = ["/auth", "/reset-password", "/espace-client", "/profil", "/tri"];
+
+function languageLinks(origin: string | undefined, pathname: string, langParam: string | null) {
+  if (!origin || PRIVATE_PATHS.some((p) => pathname.startsWith(p))) return [];
+  const page = `${origin}${pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname}`;
+  const address = (lang: string) => (lang === "fr" ? page : `${page}?lang=${lang}`);
+  return [
+    { rel: "canonical", href: address(langParam ?? "fr") },
+    ...LANGS.map(([lang]) => ({ rel: "alternate", hrefLang: lang, href: address(lang) })),
+    { rel: "alternate", hrefLang: "x-default", href: page },
+  ];
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // The page language is decided once here, the same way on the server and in the browser.
-  beforeLoad: () => ({ lang: currentLang() }),
-  head: () => ({
+  beforeLoad: () => pageSetup(),
+  head: ({ match, matches }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -98,6 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#0b1f33" },
+      { name: "apple-mobile-web-app-title", content: "LEGALIS AFRICA" },
     ],
     links: [
       {
@@ -105,6 +120,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      // One address per page and per language for search engines.
+      ...languageLinks(
+        match.context.origin,
+        matches[matches.length - 1]?.pathname ?? "/",
+        match.context.langParam,
+      ),
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap",

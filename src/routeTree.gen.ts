@@ -22,6 +22,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
@@ -96,6 +97,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedEspaceClientRoute =
   AuthenticatedEspaceClientRouteImport.update({
     id: '/espace-client',
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
@@ -228,6 +237,7 @@ export interface FileRouteTypes {
     | '/ressources'
     | '/sankofa-one'
     | '/services'
+    | '/sitemap.xml'
     | '/espace-client'
     | '/profil'
     | '/tri'
@@ -250,6 +260,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/ressources'
     | '/sankofa-one'
+    | '/sitemap.xml'
     | '/espace-client'
     | '/profil'
     | '/tri'
@@ -274,6 +285,7 @@ export interface FileRouteTypes {
     | '/ressources'
     | '/sankofa-one'
     | '/services'
+    | '/sitemap.xml'
     | '/_authenticated/espace-client'
     | '/_authenticated/profil'
     | '/_authenticated/tri'
@@ -299,6 +311,7 @@ export interface RootRouteChildren {
   RessourcesRoute: typeof RessourcesRoute
   SankofaOneRoute: typeof SankofaOneRoute
   ServicesRoute: typeof ServicesRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   PaysCiRoute: typeof PaysCiRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/espace-client': {
@@ -507,6 +527,7 @@ const rootRouteChildren: RootRouteChildren = {
   RessourcesRoute: RessourcesRoute,
   SankofaOneRoute: SankofaOneRoute,
   ServicesRoute: ServicesRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   PaysCiRoute: PaysCiRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,

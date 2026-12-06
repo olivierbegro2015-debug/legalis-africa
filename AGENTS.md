@@ -47,3 +47,5 @@ use the editor.
 - French is the reference language: components render text through `t("Phrase française")` from `useT()`, and the other languages live in `src/lib/i18n/<lang>.json` keyed by the French sentence. A new sentence needs an entry in every language file (a test checks the files stay aligned), so untranslated text falls back to French instead of breaking.
 - The page language is decided once in the root route (`currentLang`): visitor's saved choice, then official language of their country, then browser language, then French. Server and browser must use that same value, so never read the language from storage inside a component.
 - The reviewer triage page stays in French only: it is an internal tool for the firm, not a client page.
+- A language can be asked for in the address with `?lang=xx`; that is the per-language page search engines index (canonical, hreflang and sitemap all use it). Keep language out of the path so existing links stay valid.
+- Installability is manifest-only (no service worker): offline support was not requested and a worker would break previews.

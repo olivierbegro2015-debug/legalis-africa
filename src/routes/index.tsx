@@ -14,6 +14,20 @@ export const Route = createFileRoute("/")({
         { property: "og:image", content: photo.url },
         { name: "twitter:image", content: photo.url },
       ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LegalService",
+            name: "LEGALIS AFRICA",
+            url: match.context.origin,
+            areaServed: { "@type": "Country", name: "Côte d’Ivoire" },
+            knowsLanguage: ["fr", "en", "pt", "es", "ar"],
+            serviceType: ["Conseil juridique", "Fiscalité", "Comptabilité", "Conformité"],
+          }),
+        },
+      ],
     };
   },
   component: Home,

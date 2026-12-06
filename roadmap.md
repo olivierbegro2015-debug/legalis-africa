@@ -28,8 +28,8 @@
 - [x] Portrait d’accueil : sourire plus franc, visage fidèle à la photo d’origine.
 - [x] Portrait d’accueil sans sourire (expression sérieuse), pose bras croisés conservée.
 - [x] Site en cinq langues (français, anglais, portugais, espagnol, arabe) selon le choix du visiteur puis la langue officielle de son pays ; vérifié sur ordinateur et téléphone. Traductions automatiques, à faire relire.
-- [ ] Contrôle de sécurité des accès aux comptes et dossiers clients.
-- [ ] Référencement Google, dans chaque langue.
-- [ ] Site installable sur téléphone (ajout à l’écran d’accueil).
+- [x] Contrôle de sécurité : vérification de base sans anomalie ; composant vulnérable mis à jour.
+- [x] Référencement Google : une adresse par page et par langue, plan du site, fiche du cabinet ; vérifié en local.
+- [x] Site installable sur téléphone (icône et nom LEGALIS AFRICA) ; à essayer sur le site publié.
 - [ ] Assistant en ligne qui oriente vers la bonne prestation, sans avis juridique.
 - [ ] Espace client plus autonome « en toute matière et service » : capacités à confirmer (dépôt de documents et messagerie par demande retenus par défaut).
