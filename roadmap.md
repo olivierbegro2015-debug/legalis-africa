@@ -26,3 +26,5 @@
 - [x] Portrait d’accueil en pose présidentielle (bras croisés) à partir de la photo d’origine.
 - [x] Logo sans rectangle blanc (site et onglet du navigateur) ; vérifié sur ordinateur et téléphone.
 - [x] Portrait d’accueil : sourire plus franc, visage fidèle à la photo d’origine.
+- [x] Portrait d’accueil sans sourire (expression sérieuse), pose bras croisés conservée.
+- [ ] Versions du site en plusieurs langues, comme SANKOFA ONE (français, anglais, portugais, espagnol, arabe), proposées selon la langue officielle du pays.
