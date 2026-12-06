@@ -7,7 +7,7 @@ export const services = [
     title: "Consultation juridique",
     description:
       "Éclairez vos décisions avec un conseil adapté à votre entreprise et au droit OHADA.",
-    price: 25000,
+    price: 50000,
     icon: "scale",
     deliverables: [
       "Entretien avec un professionnel",
@@ -22,7 +22,7 @@ export const services = [
     desk: "LEGAL DESK",
     title: "Analyse de vos contrats",
     description: "Identifiez les clauses sensibles et sécurisez vos engagements commerciaux.",
-    price: 35000,
+    price: 50000,
     icon: "file",
     deliverables: [
       "Revue documentaire",
@@ -64,7 +64,7 @@ export const services = [
     desk: "COMPLIANCE DESK",
     title: "Diagnostic de conformité",
     description: "Identifiez vos priorités juridiques, fiscales et organisationnelles.",
-    price: 50000,
+    price: 100000,
     icon: "shield",
     deliverables: [
       "Cartographie initiale des risques",

@@ -28,6 +28,10 @@ function Privacy() {
           <h2>{t("Documents sensibles et services tiers")}</h2>
           <p>
             {t("Ne transmettez pas de document confidentiel dans la description initiale. Aucune liaison SANKOFA ONE ni aucun paiement n’est activé dans cette version. Les connexions Google et Lovable font intervenir le fournisseur choisi pour vérifier votre identité.")}</p>
+          <h2>{t("Responsable du traitement et vos droits")}</h2>
+          <p>{t("Le responsable du traitement est LEGALIS AFRICA, dont les coordonnées figurent dans les mentions légales. Vos données sont traitées conformément à la loi ivoirienne n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, sous le contrôle de l’ARTCI. Vous pouvez demander l’accès, la rectification ou la suppression de vos données, ou vous opposer à leur traitement, en écrivant à l’adresse e-mail du cabinet.")}</p>
+          <h2>{t("Témoins de connexion (cookies)")}</h2>
+          <p>{t("Le site utilise des témoins nécessaires à son fonctionnement (langue choisie, session de connexion) et une mesure d’audience des pages consultées. Il n’affiche aucune publicité.")}</p>
           <h2>{t("Avant la mise en service commerciale")}</h2>
           <p>
             {t("La politique définitive doit préciser l’identité et les coordonnées du responsable de traitement, les bases juridiques, les durées de conservation, les sous-traitants, les transferts éventuels et la procédure d’exercice des droits. Ces éléments nécessitent une validation du cabinet ; cette page n’atteste pas une conformité réglementaire complète.")}</p>

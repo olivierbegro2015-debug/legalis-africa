@@ -2,7 +2,8 @@ import { useT } from "@/lib/i18n-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, LockKeyhole, Menu, X } from "lucide-react";
+import { ArrowUpRight, Linkedin, LockKeyhole, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { COMPANY } from "@/lib/legal";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/legalis-logo-rond.png.asset.json";
 export function Brand() {
@@ -94,6 +95,38 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Brand />
               <p className="mt-4 max-w-sm">
                 {t("L’expertise juridique, fiscale et comptable au service de votre entreprise. Un cabinet ancré en Afrique, accessible en ligne.")}</p>
+              <h4 className="mt-5">{t("Suivre LEGALIS AFRICA")}</h4>
+              <div className="footer-social">
+                <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                  <MessageCircle />
+                </a>
+                <a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                  <Linkedin />
+                </a>
+              </div>
+            </div>
+            <div>
+              <h4>{t("Contact")}</h4>
+              <p>{t("Cabinet joignable en ligne depuis tous les pays")}</p>
+              <a className="footer-contact" href={COMPANY.phoneHref}>
+                <Phone />
+                <span>
+                  {t("Téléphone")}
+                  <b dir="ltr">{COMPANY.phone}</b>
+                </span>
+              </a>
+              <a className="footer-contact" href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer">
+                <MessageCircle />
+                <span>
+                  {t("WhatsApp Business")}
+                  <b dir="ltr">{COMPANY.whatsappNumber}</b>
+                </span>
+              </a>
+              <a className="footer-contact" href={`mailto:${COMPANY.email}`}>
+                <Mail />
+                <span className="footer-email">{COMPANY.email}</span>
+              </a>
+              <p>{t(COMPANY.seat)}</p>
             </div>
             <div>
               <h4>{t("Votre accompagnement")}</h4>
@@ -102,15 +135,21 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Link to="/diagnostic">{t("Audit & diagnostic")}</Link>
               <Link to="/assistant">{t("Assistant d’orientation")}</Link>
               <Link to="/espace-client">{t("LEGALIS CLIENT 360")}</Link>
+              <Link to="/contact">{t("Contact")}</Link>
             </div>
             <div>
-              <h4>{t("Le cabinet")}</h4>
+              <h4>{t("Informations")}</h4>
               <Link to="/a-propos">{t("À propos")}</Link>
               <Link to="/ressources">{t("Ressources")}</Link>
-              <Link to="/contact">{t("Contact")}</Link>
-              <Link to="/confidentialite">{t("Confidentialité")}</Link>
+              <Link to="/mentions-legales">{t("Mentions légales")}</Link>
+              <Link to="/cgu">{t("Conditions générales d’utilisation")}</Link>
+              <Link to="/confidentialite">{t("Politique de confidentialité")}</Link>
             </div>
           </div>
+          <p className="footer-legal">
+            {COMPANY.name} · {t("SARL au capital de 1 000 000 FCFA")} · RCCM <span dir="ltr">{COMPANY.rccm}</span> ·{" "}
+            {t("Siège social")} : {t(COMPANY.seat)} · {t(COMPANY.postal)}
+          </p>
           <div className="footer-bottom">
             <span>{t("© 2026 LEGALIS AFRICA. Tous droits réservés.")}</span>
             <span>

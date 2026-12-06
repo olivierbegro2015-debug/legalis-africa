@@ -14,10 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CguRouteImport } from './routes/cgu'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as ExpertisesRouteImport } from './routes/expertises'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as OffresRouteImport } from './routes/offres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
@@ -59,6 +61,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CguRoute = CguRouteImport.update({
+  id: '/cgu',
+  path: '/cgu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
   id: '/confidentialite',
   path: '/confidentialite',
@@ -77,6 +84,11 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
 const ExpertisesRoute = ExpertisesRouteImport.update({
   id: '/expertises',
   path: '/expertises',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffresRoute = OffresRouteImport.update({
@@ -166,10 +178,12 @@ export interface FileRoutesByFullPath {
   '/a-propos': typeof AProposRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/cgu': typeof CguRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -192,10 +206,12 @@ export interface FileRoutesByTo {
   '/a-propos': typeof AProposRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/cgu': typeof CguRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -219,10 +235,12 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/cgu': typeof CguRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
@@ -247,10 +265,12 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/assistant'
     | '/auth'
+    | '/cgu'
     | '/confidentialite'
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/mentions-legales'
     | '/offres'
     | '/reset-password'
     | '/ressources'
@@ -273,10 +293,12 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/assistant'
     | '/auth'
+    | '/cgu'
     | '/confidentialite'
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/mentions-legales'
     | '/offres'
     | '/reset-password'
     | '/ressources'
@@ -299,10 +321,12 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/assistant'
     | '/auth'
+    | '/cgu'
     | '/confidentialite'
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/mentions-legales'
     | '/offres'
     | '/reset-password'
     | '/ressources'
@@ -327,10 +351,12 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
+  CguRoute: typeof CguRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
   DiagnosticRoute: typeof DiagnosticRoute
   ExpertisesRoute: typeof ExpertisesRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
   OffresRoute: typeof OffresRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
@@ -381,6 +407,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cgu': {
+      id: '/cgu'
+      path: '/cgu'
+      fullPath: '/cgu'
+      preLoaderRoute: typeof CguRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/confidentialite': {
       id: '/confidentialite'
       path: '/confidentialite'
@@ -407,6 +440,13 @@ declare module '@tanstack/react-router' {
       path: '/expertises'
       fullPath: '/expertises'
       preLoaderRoute: typeof ExpertisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offres': {
@@ -559,10 +599,12 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
+  CguRoute: CguRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
   DiagnosticRoute: DiagnosticRoute,
   ExpertisesRoute: ExpertisesRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
   OffresRoute: OffresRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,

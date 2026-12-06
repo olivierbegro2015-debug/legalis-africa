@@ -12,6 +12,8 @@ const PAGES = [
   "/ressources",
   "/sankofa-one",
   "/confidentialite",
+  "/mentions-legales",
+  "/cgu",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({

@@ -38,3 +38,8 @@
 - [x] Tout en ligne : le client indique un créneau de consultation à distance (visioconférence ou téléphone) dans sa demande, confirmé par le cabinet par message ; essayé avec un client de test.
 - [ ] Visioconférence intégrée et paiement en ligne : prestataires à choisir et à brancher.
 - [x] Offres entreprises : à partir de 150 000, 250 000 et 500 000 FCFA par mois (mention « par mois » à confirmer par le propriétaire).
+- [x] Cloisonnement des messages et documents entre clients : essayé avec deux clients d’essai et un visiteur non connecté (lecture, écriture, fichiers) ; aucun accès croisé.
+- [x] Fichier d’essai orphelin et données d’essai du contrôle supprimés ; stockage privé vide.
+- [x] Bas de page comme celui de SANKOFA ONE (contact, réseaux, informations, identité légale), mentions légales et conditions d’utilisation en cinq langues ; textes à faire valider par le cabinet. Lettre d’information non reprise.
+- [x] WhatsApp Business du cabinet : 07 77 34 61 36 dans le bas de page.
+- [x] Tarifs des prestations : consultation et analyse de contrat à partir de 50 000 FCFA, conformité à partir de 100 000 FCFA.
