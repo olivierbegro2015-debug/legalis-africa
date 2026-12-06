@@ -85,7 +85,7 @@ export const getMissionDocumentLink = createServerFn({ method: "POST" })
     if (!doc) throw new Error("Document introuvable.");
     const { data: link, error } = await context.supabase.storage
       .from(DOCUMENT_BUCKET)
-      .createSignedUrl(doc.storage_path, 300);
+      .createSignedUrl(doc.storage_path, 60);
     if (error || !link) throw new Error("Le document n’a pas pu être ouvert.");
     return { url: link.signedUrl };
   });

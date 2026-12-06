@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-import { assistantRequest } from "@/lib/assistant";
+import { assistantInput, assistantRequest } from "@/lib/assistant";
 import { assistantInstructions } from "@/lib/assistant.server";
 
 // Called only by the assistant page of this site. Nothing is stored: the conversation lives
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/api/assistant")({
           stream = await streamResponse({
             model: "openai/gpt-6-astra",
             instructions: assistantInstructions(lang),
-            input: messages.map((m) => ({ role: m.role, content: m.content })),
+            input: assistantInput(messages),
           });
         } catch (error) {
           if (error instanceof GatewayError) {
