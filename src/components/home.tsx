@@ -11,13 +11,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
-import { ServiceCard } from "@/components/service-card";
-import { services } from "@/lib/catalog";
+import { services, formatPrice } from "@/lib/catalog";
 import photo from "@/assets/abidjan.jpg.asset.json";
 export function Home() {
   return (
     <SiteShell>
-      <section className="hero">
+      <section className="hero hero-editorial">
         <img
           className="hero-photo"
           src={photo.url}
@@ -26,18 +25,21 @@ export function Home() {
         />
         <div className="hero-overlay" />
         <div className="container-main hero-inner">
-          <div className="eyebrow">LEGALIS AFRICA DIGITAL · CÔTE D’IVOIRE</div>
+          <div className="eyebrow">CABINET DE CONSEIL · CÔTE D’IVOIRE & OHADA</div>
           <h1>
-            Votre cabinet juridique,
+            LEGALIS
             <br />
-            fiscal et comptable.
-            <br />
-            <em>Accessible en ligne.</em>
+            <em>AFRICA.</em>
           </h1>
-          <p className="hero-description">
-            Toute l’expertise dont votre entreprise a besoin.
+          <p className="hero-editorial-tagline">
+            L’expertise au cœur
             <br />
-            Un accompagnement sur mesure, des échanges à distance et un interlocuteur à vos côtés.
+            de vos décisions.
+          </p>
+          <p className="hero-description">
+            Conseil juridique. Fiscalité. Comptabilité.
+            <br />
+            Une vision d’ensemble. Un engagement à vos côtés.
           </p>
           <div className="hero-actions">
             <Button variant="gold" size="lg" asChild>
@@ -94,6 +96,21 @@ export function Home() {
           ))}
         </div>
       </div>
+      <section className="editorial-statement">
+        <div className="container-main statement-inner">
+          <span className="eyebrow">L’EXIGENCE, SANS COMPROMIS</span>
+          <h2>
+            Vos ambitions méritent
+            <br />
+            <em>un conseil à leur hauteur.</em>
+          </h2>
+          <p>
+            À chaque étape de votre entreprise, nous associons la rigueur du conseil à la simplicité
+            d’une relation numérique. Pour avancer avec clarté, en Côte d’Ivoire et dans l’espace
+            OHADA.
+          </p>
+        </div>
+      </section>
       <section className="section">
         <div className="container-main">
           <div className="section-heading">
@@ -111,9 +128,26 @@ export function Home() {
               </Link>
             </Button>
           </div>
-          <div className="service-grid">
-            {services.slice(0, 6).map((s) => (
-              <ServiceCard key={s.slug} service={s} />
+          <div className="expertise-editorial-grid">
+            {services.slice(0, 6).map((s, index) => (
+              <article className="expertise-editorial" key={s.slug}>
+                <span className="expertise-number">0{index + 1}</span>
+                <div>
+                  <span className="desk">{s.desk}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.description}</p>
+                  <span className="expertise-price">{formatPrice(s.price)}</span>
+                </div>
+                <Button variant="ghost" size="icon" asChild>
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: s.slug }}
+                    aria-label={`Découvrir ${s.title}`}
+                  >
+                    <ArrowUpRight />
+                  </Link>
+                </Button>
+              </article>
             ))}
           </div>
           <p className="price-note">

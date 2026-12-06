@@ -1,0 +1,4 @@
+CREATE TABLE public.sankofa_event_receipts(delivery_id uuid PRIMARY KEY,event_type text NOT NULL,business_id uuid NOT NULL,target_id text,occurred_at timestamptz NOT NULL,api_version text NOT NULL,received_at timestamptz NOT NULL DEFAULT now(),processing_status text NOT NULL DEFAULT 'awaiting_authorized_mapping' CHECK(processing_status IN ('awaiting_authorized_mapping','processed','revoked')));
+GRANT ALL ON public.sankofa_event_receipts TO service_role;
+ALTER TABLE public.sankofa_event_receipts ENABLE ROW LEVEL SECURITY;
+COMMENT ON TABLE public.sankofa_event_receipts IS 'Verified SANKOFA notifications, metadata only. No client access; not yet a synchronized mission.';

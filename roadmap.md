@@ -12,5 +12,8 @@
 - [ ] Parcours V1 complet (devis, documents, finance, back-office) et V2–V4 : règles commerciales, habilitations, prestataires et référentiels validés nécessaires.
 - [ ] Validation des e-mails de confirmation et réinitialisation : boîte de réception client nécessaire.
 - [x] Raffiner la présentation dans l’esprit d’un grand cabinet américain et vérifier mobile/ordinateur.
-- [ ] Publier avec accès public : autorisation explicite reçue.
+- [x] Publication publique demandée avec autorisation explicite ; version finale à confirmer une fois déployée.
 - [x] Référence de mission, accusé de réception et historique automatiques ; vérifiés avec un client temporaire.
+- [x] Créer l’API LEGALIS de réception SANKOFA ONE : documentation, contrôle de signature et unicité des notifications.
+- [ ] Vérifier une notification SANKOFA réelle et sa déduplication : secret partagé et accès partenaire non fournis.
+- [x] Refonte nettement visible : nouveau titre LEGALIS AFRICA, composition éditoriale et expertises sans cartes ; contrôlé sur mobile et ordinateur.

@@ -109,6 +109,40 @@ export type Database = {
         }
         Relationships: []
       }
+      sankofa_event_receipts: {
+        Row: {
+          api_version: string
+          business_id: string
+          delivery_id: string
+          event_type: string
+          occurred_at: string
+          processing_status: string
+          received_at: string
+          target_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          api_version: string
+          business_id: string
+          delivery_id: string
+          event_type: string
+          occurred_at: string
+          processing_status?: string
+          received_at?: string
+          target_id?: string | null
+        }
+        Update: {
+          api_version?: string
+          business_id?: string
+          delivery_id?: string
+          event_type?: string
+          occurred_at?: string
+          processing_status?: string
+          received_at?: string
+          target_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
