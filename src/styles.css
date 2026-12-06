@@ -1459,11 +1459,23 @@
     padding-top: 22px;
     padding-bottom: 23px;
   }
+  .cabinet-hero {
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--background);
+  }
   .cabinet-hero .hero-overlay {
-    background: var(--portrait-mobile-shade);
+    display: none;
   }
   .cabinet-hero .hero-photo {
-    object-position: 70% center;
+    position: static;
+    z-index: 0;
+    height: 250px;
+    object-position: 78% top;
+  }
+  .cabinet-hero .cabinet-photo-credit {
+    top: 226px;
+    bottom: auto;
   }
   .cabinet-hero h1 {
     font-size: 30px;

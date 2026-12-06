@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/home";
 import { pageHead } from "@/lib/catalog";
-import photo from "@/assets/olivier-begro-cabinet.jpg.asset.json";
+import photo from "@/assets/olivier-begro-wide.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => {
     const head = pageHead(

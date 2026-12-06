@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
-import photo from "@/assets/olivier-begro-cabinet.jpg.asset.json";
+import photo from "@/assets/olivier-begro-wide.jpg.asset.json";
 
 const expertises = [
   {
