@@ -20,8 +20,10 @@ import { Route as ExpertisesRouteImport } from './routes/expertises'
 import { Route as OffresRouteImport } from './routes/offres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
+import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
@@ -80,6 +82,11 @@ const RessourcesRoute = RessourcesRouteImport.update({
   path: '/ressources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SankofaOneRoute = SankofaOneRouteImport.update({
+  id: '/sankofa-one',
+  path: '/sankofa-one',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -91,6 +98,11 @@ const AuthenticatedEspaceClientRoute =
     path: '/espace-client',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const PaysCiRoute = PaysCiRouteImport.update({
   id: '/pays/ci',
   path: '/pays/ci',
@@ -118,8 +130,10 @@ export interface FileRoutesByFullPath {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
+  '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -135,7 +149,9 @@ export interface FileRoutesByTo {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
+  '/sankofa-one': typeof SankofaOneRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
@@ -153,8 +169,10 @@ export interface FileRoutesById {
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
+  '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
@@ -172,8 +190,10 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/ressources'
+    | '/sankofa-one'
     | '/services'
     | '/espace-client'
+    | '/profil'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -189,7 +209,9 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/ressources'
+    | '/sankofa-one'
     | '/espace-client'
+    | '/profil'
     | '/pays/ci'
     | '/services/$slug'
     | '/services'
@@ -206,8 +228,10 @@ export interface FileRouteTypes {
     | '/offres'
     | '/reset-password'
     | '/ressources'
+    | '/sankofa-one'
     | '/services'
     | '/_authenticated/espace-client'
+    | '/_authenticated/profil'
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
@@ -225,6 +249,7 @@ export interface RootRouteChildren {
   OffresRoute: typeof OffresRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
+  SankofaOneRoute: typeof SankofaOneRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   PaysCiRoute: typeof PaysCiRoute
 }
@@ -308,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RessourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sankofa-one': {
+      id: '/sankofa-one'
+      path: '/sankofa-one'
+      fullPath: '/sankofa-one'
+      preLoaderRoute: typeof SankofaOneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -320,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/espace-client'
       fullPath: '/espace-client'
       preLoaderRoute: typeof AuthenticatedEspaceClientRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/pays/ci': {
@@ -348,10 +387,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -383,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   OffresRoute: OffresRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
+  SankofaOneRoute: SankofaOneRoute,
   ServicesRoute: ServicesRouteWithChildren,
   PaysCiRoute: PaysCiRoute,
 }

@@ -33,3 +33,5 @@ use the editor.
 - Keep reusable site layouts and catalogue data outside route files so public pages share consistent content and navigation.
 - Store client missions in Lovable Cloud with owner-scoped RLS; clients may request and read missions but cannot approve professional states.
 - Keep the new application separate from external platforms; enable integrations only against approved contracts rather than simulated connections.
+- Read and update client profile fields through authenticated owner-scoped server functions; keep privilege-bearing roles out of profiles.
+- The SANKOFA availability check reads only its public health endpoint; never label health availability as an activated data synchronization.

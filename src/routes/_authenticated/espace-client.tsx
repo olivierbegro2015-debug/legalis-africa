@@ -1,13 +1,19 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
-import { FolderOpen, Plus, LogOut, LayoutDashboard, CircleHelp } from "lucide-react";
+import { FolderOpen, Plus, LogOut, LayoutDashboard, CircleHelp, UserRound } from "lucide-react";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { missionOptions } from "@/lib/mission-queries";
+import { profileOptions } from "@/lib/profile-queries";
 import { pageHead } from "@/lib/catalog";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(missionOptions()),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(missionOptions()),
+      context.queryClient.ensureQueryData(profileOptions()),
+    ]);
+  },
   head: () =>
     pageHead(
       "LEGALIS CLIENT 360",
@@ -17,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
 });
 function Portal() {
   const { data: missions } = useSuspenseQuery(missionOptions());
-  const { user } = Route.useRouteContext();
+  const { data: profile } = useSuspenseQuery(profileOptions());
   const router = useRouter();
   const qc = useQueryClient();
   return (
@@ -42,6 +48,15 @@ function Portal() {
                 Contacter le cabinet
               </Link>
             </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/profil">
+                <UserRound />
+                Mon profil
+              </Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/sankofa-one">SANKOFA ONE</Link>
+            </Button>
             <Button
               variant="ghost"
               onClick={async () => {
@@ -57,13 +72,7 @@ function Portal() {
           </aside>
           <div>
             <div className="eyebrow">LEGALIS CLIENT 360</div>
-            <h1 className="page-title">
-              Bonjour{" "}
-              {typeof user.user_metadata["display_name"] === "string"
-                ? user.user_metadata["display_name"]
-                : "et bienvenue"}
-              .
-            </h1>
+            <h1 className="page-title">Bonjour {profile.display_name || "et bienvenue"}.</h1>
             <p className="page-intro">
               Votre espace personnel, vos demandes, votre accompagnement.
             </p>

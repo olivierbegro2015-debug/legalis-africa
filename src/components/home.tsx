@@ -50,6 +50,11 @@ export function Home() {
                 Confier une mission <ArrowRight />
               </Link>
             </Button>
+            <Button variant="heroOutline" size="lg" asChild>
+              <Link to="/sankofa-one">
+                Créer ou gérer mon entreprise <ArrowUpRight />
+              </Link>
+            </Button>
           </div>
           <div className="hero-note">
             <Check size={14} /> Un conseil humain. Un parcours numérique. Une relation de confiance.

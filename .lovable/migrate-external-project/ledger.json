@@ -2,11 +2,47 @@
   "source": "Specification DOCX supplied in ZIP; no source code or existing database supplied.",
   "mode": "New creation requested by user after archive inspection",
   "capabilities": [
-    {"capability":"Public website and service catalogue","source":"Specification","outcome":"create","status":"in_progress","next_action":"Create and verify pages"},
-    {"capability":"Client accounts and private missions","source":"Specification","outcome":"create in Lovable Cloud","status":"in_progress","next_action":"Create and verify client flow"},
-    {"capability":"Existing records and identities","source":"Not supplied; no existing application detected","outcome":"not a code migration","status":"not_applicable","next_action":"None"},
-    {"capability":"Payments, electronic signature and video consultations","source":"Specification target capabilities; no providers supplied","outcome":"pending implementation and provider setup","status":"pending","next_action":"Configure approved providers and verify live transactions"},
-    {"capability":"SANKOFA ONE connection","source":"Specification; no approved interface supplied","outcome":"preserve separation","status":"blocked","next_action":"Obtain approved interface and access"},
-    {"capability":"Professional review, AI sourced advice, staff permissions and regulatory rollout","source":"Specification target","outcome":"phased creation","status":"pending","next_action":"Implement and validate with cabinet before production"}
+    {
+      "capability": "Public website and service catalogue",
+      "source": "Specification",
+      "outcome": "create",
+      "status": "verified",
+      "next_action": "Public publication awaits owner approval"
+    },
+    {
+      "capability": "Client accounts and private missions",
+      "source": "Specification",
+      "outcome": "create in Lovable Cloud",
+      "status": "verified_core",
+      "next_action": "Account and profile persistence and mission create/read verified as a temporary test user; email confirmation and password recovery need mailbox validation; full mission lifecycle still pending"
+    },
+    {
+      "capability": "Existing records and identities",
+      "source": "Not supplied; no existing application detected",
+      "outcome": "not a code migration",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "Payments, electronic signature and video consultations",
+      "source": "Specification target capabilities; no providers supplied",
+      "outcome": "pending implementation and provider setup",
+      "status": "pending",
+      "next_action": "Configure approved providers and verify live transactions"
+    },
+    {
+      "capability": "SANKOFA ONE connection",
+      "source": "Specification; no approved interface supplied",
+      "outcome": "preserve separation",
+      "status": "blocked",
+      "next_action": "Public health endpoint verified at https://www.sankofaone.com/api/public/v1/health. Secure partner key, owner grants, identity mapping and live sync still required."
+    },
+    {
+      "capability": "Professional review, AI sourced advice, staff permissions and regulatory rollout",
+      "source": "Specification target",
+      "outcome": "phased creation",
+      "status": "pending",
+      "next_action": "Implement and validate with cabinet before production"
+    }
   ]
 }
