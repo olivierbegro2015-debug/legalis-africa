@@ -1,3 +1,4 @@
+import { services } from "@/lib/catalog";
 import { waitingDays } from "@/lib/triage-delays";
 
 /** Firm steering figures for the triage page: unpaid requests and the month's activity. Pure, from real rows only. */
@@ -44,4 +45,29 @@ export function monthlyActivity(missions: Mission[], payments: Payment[], now: D
     paidCount: paid.length,
     paidTotal: sum(paid),
   };
+}
+
+const MONTHLY_CONTROL_SLUG = "controle-mensuel";
+const WAITING = "à qualifier";
+
+/** The firm's field of a request, read from the catalogue; a request outside it is counted under "Autre", never guessed. */
+export function missionDomain(slug: string | null): string {
+  if (slug === MONTHLY_CONTROL_SLUG) return "Contrôle mensuel";
+  return services.find((s) => s.slug === slug)?.category ?? "Autre";
+}
+
+/** One line per field of practice: requests received this month and requests still waiting to be qualified. Fields with nothing are left out. */
+export function domainReport(missions: (Mission & { service_slug: string | null })[], now: Date) {
+  const lines = new Map<string, { domain: string; received: number; waiting: number }>();
+  for (const m of missions) {
+    const thisMonth = sameMonth(m.created_at, now);
+    const waiting = m.status === WAITING;
+    if (!thisMonth && !waiting) continue;
+    const domain = missionDomain(m.service_slug);
+    const line = lines.get(domain) ?? { domain, received: 0, waiting: 0 };
+    if (thisMonth) line.received += 1;
+    if (waiting) line.waiting += 1;
+    lines.set(domain, line);
+  }
+  return [...lines.values()].sort((a, b) => b.received - a.received || a.domain.localeCompare(b.domain, "fr"));
 }

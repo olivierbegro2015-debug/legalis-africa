@@ -120,3 +120,5 @@
 - [x] Une page par pays OHADA (17), choix du pays en haut à côté de la langue ; vérifié ordinateur et téléphone.
 - [x] « Ils nous font confiance » avec six logos reçus.
 - [ ] Logos de House and Business Company et HR Talents Partners, et logo SMET sans filigrane : à fournir par le propriétaire.
+- [x] Pages par pays allégées (une phrase d'introduction, titres sans paragraphes) ; vérifié ordinateur et téléphone.
+- [x] 3.4 : activité par domaine (juridique, fiscal, comptable, RH…) dans le rapport du mois de la page de tri ; calcul testé, affichage non revu avec un compte du cabinet.

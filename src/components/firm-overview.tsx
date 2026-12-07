@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { monthlyActivity, unpaidOverview } from "@/lib/firm-report";
+import { domainReport, monthlyActivity, unpaidOverview } from "@/lib/firm-report";
 import { formatFcfa } from "@/lib/payments";
 import { firmPaymentsOptions } from "@/lib/payments-queries";
 import { waitingLabel } from "@/lib/triage-delays";
 
-type Mission = { id: string; reference: string | null; company: string | null; status: string; created_at: string };
+type Mission = { id: string; reference: string | null; company: string | null; service_slug: string | null; status: string; created_at: string };
 
 /** Firm-only steering block of the triage page: the month's activity and the payment requests still unpaid. */
 export function FirmOverview({ missions }: { missions: Mission[] }) {
@@ -12,6 +12,7 @@ export function FirmOverview({ missions }: { missions: Mission[] }) {
   const now = new Date();
   const report = monthlyActivity(missions, data.requests, now);
   const unpaid = unpaidOverview(data.requests, now);
+  const domains = domainReport(missions, now);
   const byId = new Map(missions.map((m) => [m.id, m]));
   return (
     <div className="firm-overview" data-testid="firm-overview">
@@ -46,6 +47,23 @@ export function FirmOverview({ missions }: { missions: Mission[] }) {
             .join(", ")}
         </p>
       ) : null}
+      <h3 className="mt-6 text-base font-medium">Activité par domaine</h3>
+      {domains.length === 0 ? (
+        <p className="text-sm text-muted-foreground" data-testid="domains-empty">
+          Aucune demande ce mois ni en attente.
+        </p>
+      ) : (
+        <ul className="firm-unpaid" data-testid="domain-list">
+          {domains.map((line) => (
+            <li key={line.domain}>
+              <strong className="min-w-0">{line.domain}</strong>
+              <span className="shrink-0 text-sm">
+                {line.received} ce mois · {line.waiting} à qualifier
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       <h3 className="mt-6 text-base font-medium">Paiements en attente</h3>
       {unpaid.count === 0 ? (
         <p className="text-sm text-muted-foreground" data-testid="unpaid-empty">
