@@ -99,6 +99,9 @@ function Triage() {
           <Button variant="outline" asChild className="me-3">
             <Link to="/prospects">Suivi des prospects</Link>
           </Button>
+          <Button variant="outline" asChild className="me-3">
+            <Link to="/documents-rh">Documents RH</Link>
+          </Button>
           <Button variant="outline" asChild>
             <Link to="/suivi-mensuel">
               <CalendarCheck />

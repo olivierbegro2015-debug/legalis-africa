@@ -14,6 +14,7 @@ export const RETURN_PATHS = [
   "/suivi-mensuel",
   "/fiches-clients",
   "/prospects",
+  "/documents-rh",
   "/contact",
 ] as const;
 export type ReturnPath = (typeof RETURN_PATHS)[number];

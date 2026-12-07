@@ -33,6 +33,9 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   "monthly.followup_started": "Suivi mensuel démarré",
   "governance.meeting_deleted": "Réunion supprimée",
   "governance.convocation_sent": "Convocation envoyée",
+  "hr.employee_added": "Salarié ajouté (documents RH)",
+  "hr.document_added": "Document RH déposé",
+  "hr.document_opened": "Document RH ouvert",
   "role.granted": "Accès cabinet attribué",
   "role.removed": "Accès cabinet retiré",
 };

@@ -498,6 +498,85 @@ export type Database = {
           },
         ]
       }
+      hr_documents: {
+        Row: {
+          category: string
+          content_type: string
+          created_at: string
+          employee_id: string
+          file_name: string
+          id: string
+          label: string
+          size_bytes: number
+          storage_path: string
+          uploaded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          content_type: string
+          created_at?: string
+          employee_id: string
+          file_name: string
+          id?: string
+          label?: string
+          size_bytes: number
+          storage_path: string
+          uploaded_by?: string
+        }
+        Update: {
+          category?: string
+          content_type?: string
+          created_at?: string
+          employee_id?: string
+          file_name?: string
+          id?: string
+          label?: string
+          size_bytes?: number
+          storage_path?: string
+          uploaded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hr_documents_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "hr_employees"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      hr_employees: {
+        Row: {
+          company: string
+          created_at: string
+          created_by: string
+          full_name: string
+          id: string
+          position: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          created_at?: string
+          created_by?: string
+          full_name: string
+          id?: string
+          position?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          created_by?: string
+          full_name?: string
+          id?: string
+          position?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       legal_files: {
         Row: {
           company: string
@@ -1285,6 +1364,10 @@ export type Database = {
       }
       log_document_opened: {
         Args: { _document_id: string; _signed_copy: boolean }
+        Returns: undefined
+      }
+      log_hr_document_opened: {
+        Args: { _document_id: string }
         Returns: undefined
       }
       open_fiscal_folder: { Args: { _company: string }; Returns: string }

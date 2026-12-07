@@ -30,6 +30,7 @@ import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedContratsRouteImport } from './routes/_authenticated/contrats'
+import { Route as AuthenticatedDocumentsRhRouteImport } from './routes/_authenticated/documents-rh'
 import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_authenticated/dossier-juridique'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedEspacePartenaireRouteImport } from './routes/_authenticated/espace-partenaire'
@@ -47,6 +48,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
 import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
+import { Route as ApiHrDocumentsIdRouteImport } from './routes/api/hr-documents.$id'
 import { Route as ApiPublicJobsDocumentRemindersRouteImport } from './routes/api/public/jobs/document-reminders'
 import { Route as ApiPublicOpsAlertTestRouteImport } from './routes/api/public/ops/alert-test'
 import { Route as ApiPublicPaymentsCinetpayRouteImport } from './routes/api/public/payments/cinetpay'
@@ -160,6 +162,12 @@ const AuthenticatedContratsRoute = AuthenticatedContratsRouteImport.update({
   path: '/contrats',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDocumentsRhRoute =
+  AuthenticatedDocumentsRhRouteImport.update({
+    id: '/documents-rh',
+    path: '/documents-rh',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDossierJuridiqueRoute =
   AuthenticatedDossierJuridiqueRouteImport.update({
     id: '/dossier-juridique',
@@ -253,6 +261,11 @@ const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
   path: '/api/documents/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHrDocumentsIdRoute = ApiHrDocumentsIdRouteImport.update({
+  id: '/api/hr-documents/$id',
+  path: '/api/hr-documents/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsDocumentRemindersRoute =
   ApiPublicJobsDocumentRemindersRouteImport.update({
     id: '/api/public/jobs/document-reminders',
@@ -318,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/contrats': typeof AuthenticatedContratsRoute
+  '/documents-rh': typeof AuthenticatedDocumentsRhRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
@@ -335,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/hr-documents/$id': typeof ApiHrDocumentsIdRoute
   '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
@@ -364,6 +379,7 @@ export interface FileRoutesByTo {
   '/sankofa-one': typeof SankofaOneRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/contrats': typeof AuthenticatedContratsRoute
+  '/documents-rh': typeof AuthenticatedDocumentsRhRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
@@ -381,6 +397,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/hr-documents/$id': typeof ApiHrDocumentsIdRoute
   '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
@@ -413,6 +430,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/contrats': typeof AuthenticatedContratsRoute
+  '/_authenticated/documents-rh': typeof AuthenticatedDocumentsRhRoute
   '/_authenticated/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
@@ -430,6 +448,7 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/hr-documents/$id': typeof ApiHrDocumentsIdRoute
   '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
@@ -462,6 +481,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/contrats'
+    | '/documents-rh'
     | '/dossier-juridique'
     | '/espace-client'
     | '/espace-partenaire'
@@ -479,6 +499,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/hr-documents/$id'
     | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
@@ -508,6 +529,7 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/sitemap.xml'
     | '/contrats'
+    | '/documents-rh'
     | '/dossier-juridique'
     | '/espace-client'
     | '/espace-partenaire'
@@ -525,6 +547,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/hr-documents/$id'
     | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
@@ -556,6 +579,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/sitemap.xml'
     | '/_authenticated/contrats'
+    | '/_authenticated/documents-rh'
     | '/_authenticated/dossier-juridique'
     | '/_authenticated/espace-client'
     | '/_authenticated/espace-partenaire'
@@ -573,6 +597,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/hr-documents/$id'
     | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
@@ -608,6 +633,7 @@ export interface RootRouteChildren {
   PaysCodeRoute: typeof PaysCodeRoute
   ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
+  ApiHrDocumentsIdRoute: typeof ApiHrDocumentsIdRoute
   ApiPublicJobsDocumentRemindersRoute: typeof ApiPublicJobsDocumentRemindersRoute
   ApiPublicOpsAlertTestRoute: typeof ApiPublicOpsAlertTestRoute
   ApiPublicPaymentsCinetpayRoute: typeof ApiPublicPaymentsCinetpayRoute
@@ -767,6 +793,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedContratsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/documents-rh': {
+      id: '/_authenticated/documents-rh'
+      path: '/documents-rh'
+      fullPath: '/documents-rh'
+      preLoaderRoute: typeof AuthenticatedDocumentsRhRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dossier-juridique': {
       id: '/_authenticated/dossier-juridique'
       path: '/dossier-juridique'
@@ -886,6 +919,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/hr-documents/$id': {
+      id: '/api/hr-documents/$id'
+      path: '/api/hr-documents/$id'
+      fullPath: '/api/hr-documents/$id'
+      preLoaderRoute: typeof ApiHrDocumentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/document-reminders': {
       id: '/api/public/jobs/document-reminders'
       path: '/api/public/jobs/document-reminders'
@@ -947,6 +987,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedContratsRoute: typeof AuthenticatedContratsRoute
+  AuthenticatedDocumentsRhRoute: typeof AuthenticatedDocumentsRhRoute
   AuthenticatedDossierJuridiqueRoute: typeof AuthenticatedDossierJuridiqueRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedEspacePartenaireRoute: typeof AuthenticatedEspacePartenaireRoute
@@ -962,6 +1003,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedContratsRoute: AuthenticatedContratsRoute,
+  AuthenticatedDocumentsRhRoute: AuthenticatedDocumentsRhRoute,
   AuthenticatedDossierJuridiqueRoute: AuthenticatedDossierJuridiqueRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedEspacePartenaireRoute: AuthenticatedEspacePartenaireRoute,
@@ -1017,6 +1059,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaysCodeRoute: PaysCodeRoute,
   ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
+  ApiHrDocumentsIdRoute: ApiHrDocumentsIdRoute,
   ApiPublicJobsDocumentRemindersRoute: ApiPublicJobsDocumentRemindersRoute,
   ApiPublicOpsAlertTestRoute: ApiPublicOpsAlertTestRoute,
   ApiPublicPaymentsCinetpayRoute: ApiPublicPaymentsCinetpayRoute,

@@ -4,7 +4,7 @@ import { AUDIT_ACTIONS, auditActor, auditLabel } from "@/lib/audit";
 
 describe("journal d’audit", () => {
   it("nomme chaque action inscrite par la base", () => {
-    const sql = ["0027_audit_log", "0030_audit_mission_assignments"]
+    const sql = ["0027_audit_log", "0030_audit_mission_assignments", "0035_hr_documents"]
       .map((name) => readFileSync(`drizzle/migrations/${name}.sql`, "utf8"))
       .join("\n");
     const codes = [...sql.matchAll(/'([a-z]+\.[a-z_]+)'/g)].map((m) => m[1] ?? "");

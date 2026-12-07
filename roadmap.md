@@ -138,3 +138,5 @@
 - [x] 3.4 : suivi des prospects du cabinet (statut, prochaine action datée, retards en tête) ; règles testées, écran non essayé avec un compte du cabinet. Statuts par défaut à confirmer par le propriétaire.
 - [x] Plusieurs entreprises par compte : liste des entreprises dans « Mon profil », entreprise active choisie une fois et appliquée au tableau de bord, aux contrats, aux décisions, à FISCALIS 360 et au dossier juridique ; les nouvelles saisies la reprennent.
 - [ ] Plusieurs entreprises : renommer une entreprise et vue du cabinet par entreprise non faits.
+- [x] Documents RH des salariés dans l’espace cabinet : salariés par entreprise, dépôt et ouverture de documents classés par catégorie, réservés au cabinet, tracés au journal d’audit.
+- [ ] Documents RH : catégories à confirmer par le cabinet ; partage éventuel avec l’entreprise cliente selon la réponse du propriétaire.

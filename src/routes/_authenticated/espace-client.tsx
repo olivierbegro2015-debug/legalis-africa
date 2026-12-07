@@ -13,7 +13,7 @@ import {
   CalendarCheck,
   Scale,
   FileSignature,
-  Landmark, Handshake, Receipt, UserRoundPlus } from "lucide-react";
+  Landmark, FileUser, Handshake, Receipt, UserRoundPlus } from "lucide-react";
 import { fiscalActions } from "@/lib/fiscalis";
 import { fiscalOptions } from "@/lib/fiscalis-queries";
 import { MissionExchange } from "@/components/mission-exchange";
@@ -161,6 +161,11 @@ function Portal() {
                   <Link to="/prospects">
                     <UserRoundPlus />
                     {t("Prospects")}</Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                  <Link to="/documents-rh">
+                    <FileUser />
+                    {t("Documents RH")}</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link to="/suivi-mensuel">

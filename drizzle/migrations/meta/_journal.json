@@ -246,6 +246,13 @@
       "when": 1796651886368,
       "tag": "0034_client_companies",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796652440375,
+      "tag": "0035_hr_documents",
+      "breakpoints": true
     }
   ]
 }
