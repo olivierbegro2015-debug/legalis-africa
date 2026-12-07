@@ -5,8 +5,8 @@ import photo from "@/assets/olivier-begro-serieux.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
     const head = pageHead(
-      "Cabinet juridique, fiscal et comptable en ligne",
-      "LEGALIS AFRICA accompagne les entreprises en Côte d’Ivoire : conseil juridique OHADA, fiscalité, comptabilité et conformité.", match.context.lang);
+      "Cabinet d’accompagnement juridique, fiscal et comptable",
+      "LEGALIS AFRICA, cabinet d’accompagnement juridique, fiscal et comptable, accompagne les entreprises en Côte d’Ivoire : droit OHADA, fiscalité, comptabilité et conformité.", match.context.lang);
     return {
       ...head,
       meta: [
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
             url: match.context.origin,
             areaServed: { "@type": "Country", name: "Côte d’Ivoire" },
             knowsLanguage: ["fr", "en", "pt", "es", "ar"],
-            serviceType: ["Conseil juridique", "Fiscalité", "Comptabilité", "Conformité"],
+            serviceType: ["Accompagnement juridique", "Fiscalité", "Comptabilité", "Conformité"],
           }),
         },
       ],

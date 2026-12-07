@@ -22,7 +22,7 @@ export const Route = createFileRoute("/contact")({
   head: ({ match }) =>
     pageHead(
       "Contact et demande de mission",
-      "Décrivez votre besoin au cabinet LEGALIS AFRICA et demandez une consultation ou une mission de conseil.", match.context.lang),
+      "Décrivez votre besoin au cabinet LEGALIS AFRICA et demandez une consultation ou une mission d’accompagnement.", match.context.lang),
   component: Contact,
 });
 function Contact() {

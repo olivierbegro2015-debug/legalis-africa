@@ -86,4 +86,7 @@
 - [x] Sécurité : la convocation par e-mail ne part plus qu’à l’adresse du compte du client, qui la transfère lui-même (alerte critique de l’analyse approfondie). Envoi validé par le cabinet vers les participants : possible plus tard si le propriétaire le souhaite.
 - [x] Sécurité : la convocation ne part qu’à une adresse de compte confirmée ; limite sur mesure choisie par le propriétaire (3 envois par réunion, 10 par compte sur 24 heures), essayée dans l’aperçu avec un compte d’essai.
 - [x] Sécurité : les e-mails de décision partenaire partent à l’adresse confirmée du compte du demandeur, jamais à l’adresse inscrite sur la demande.
-- [ ] Tutoriels d’utilisation de LEGALIS AFRICA : guide Word et vidéo, à intégrer dans une page d’aide du site accessible partout.
+- [x] Tutoriels : page « Tutoriels » en cinq langues et guide Word (français) à télécharger.
+- [ ] Tutoriel vidéo : plan à faire approuver par le propriétaire, puis réalisation et ajout à la page « Tutoriels ».
+- [x] Présentation Google : LEGALIS AFRICA est un « cabinet d’accompagnement juridique, fiscal et comptable », jamais un « cabinet de conseil ».
+- [ ] Écosystème : écrire « E-DFE » au lieu de « E-DFE AFRICA » ; FISCALIS 360 à intégrer à LEGALIS AFRICA (portée à préciser avec le propriétaire).

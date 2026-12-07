@@ -9,7 +9,7 @@ export const Route = createFileRoute("/innovations")({
   head: ({ match }) =>
     pageHead(
       "Innovations",
-      "Les solutions technologiques autour du cabinet LEGALIS AFRICA : SANKOFA ONE, E-DFE AFRICA, FISCALIS 360 et DJELI IA.",
+      "Les solutions technologiques autour du cabinet LEGALIS AFRICA : SANKOFA ONE, E-DFE, FISCALIS 360 et DJELI IA.",
       match.context.lang,
     ),
   component: Innovations,

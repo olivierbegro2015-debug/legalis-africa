@@ -5,6 +5,6 @@ export const Route = createFileRoute("/pays/ci")({
   head: ({ match }) =>
     pageHead(
       "Votre cabinet en Côte d’Ivoire",
-      "Conseil juridique, fiscal et comptable pour votre entreprise en Côte d’Ivoire, dans le cadre OHADA.", match.context.lang),
+      "Accompagnement juridique, fiscal et comptable pour votre entreprise en Côte d’Ivoire, dans le cadre OHADA.", match.context.lang),
   component: Home,
 });
