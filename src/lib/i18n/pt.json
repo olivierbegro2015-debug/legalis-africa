@@ -885,5 +885,8 @@
   "La convocation est envoyée à l’adresse de votre compte, au nom de LEGALIS AFRICA. Transférez-la ensuite vous-même aux personnes convoquées.": "A convocatória é enviada para o endereço da sua conta, em nome da LEGALIS AFRICA. Reencaminhe-a depois, por si, às pessoas convocadas.",
   "Envoyer à mon adresse": "Enviar para o meu endereço",
   "Convocation envoyée à votre adresse.": "Convocatória enviada para o seu endereço.",
-  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "Confirme primeiro o endereço de e-mail da sua conta para receber a convocatória."
+  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "Confirme primeiro o endereço de e-mail da sua conta para receber a convocatória.",
+  "Cette convocation a déjà été envoyée 3 fois : la limite pour une réunion est atteinte.": "Esta convocatória já foi enviada 3 vezes: o limite por reunião foi atingido.",
+  "Vous avez atteint la limite de 10 envois de convocations par 24 heures. Réessayez plus tard.": "Atingiu o limite de 10 envios de convocatórias por 24 horas. Tente novamente mais tarde.",
+  "Au plus 3 envois par réunion et 10 envois par 24 heures pour votre compte.": "No máximo 3 envios por reunião e 10 envios por 24 horas para a sua conta."
 }

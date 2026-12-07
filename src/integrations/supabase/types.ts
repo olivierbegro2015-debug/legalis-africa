@@ -154,6 +154,28 @@ export type Database = {
           },
         ]
       }
+      convocation_sends: {
+        Row: {
+          created_at: string
+          decision_id: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          decision_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       governance_attendance: {
         Row: {
           capacity: string
@@ -864,6 +886,14 @@ export type Database = {
       open_monthly_control_for: {
         Args: { _company: string; _period: string; _user_id: string }
         Returns: undefined
+      }
+      record_convocation_send: {
+        Args: { _decision_id: string; _user_id: string }
+        Returns: {
+          day_count: number
+          meeting_count: number
+          send_id: string
+        }[]
       }
       save_attendance: {
         Args: { _decision_id: string; _entries: Json }

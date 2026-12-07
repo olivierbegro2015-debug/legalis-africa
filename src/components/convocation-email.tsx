@@ -44,6 +44,7 @@ export function ConvocationEmail({ decisionId }: { decisionId: string }) {
       <p className="price-note">
         {t("La convocation est envoyée à l’adresse de votre compte, au nom de LEGALIS AFRICA. Transférez-la ensuite vous-même aux personnes convoquées.")}
       </p>
+      <p className="price-note">{t("Au plus 3 envois par réunion et 10 envois par 24 heures pour votre compte.")}</p>
       <Button type="submit" disabled={mutation.isPending}>
         {t(mutation.isPending ? "Envoi…" : "Envoyer à mon adresse")}
       </Button>

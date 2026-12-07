@@ -140,3 +140,13 @@ export function confirmedAccountEmail(user: { email?: string | null; email_confi
   const email = user.email.trim().toLowerCase();
   return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
 }
+
+/** Ad-hoc ceiling on convocation emails: sends of one meeting, and sends of one account over 24 hours. */
+export const CONVOCATION_LIMITS = { perMeeting: 3, perDay: 10 } as const;
+
+/** Which ceiling a send would break, given the counts that already include it; null when it may go out. */
+export function convocationLimitReached(counts: { meeting: number; day: number }) {
+  if (counts.meeting > CONVOCATION_LIMITS.perMeeting) return "meeting" as const;
+  if (counts.day > CONVOCATION_LIMITS.perDay) return "day" as const;
+  return null;
+}

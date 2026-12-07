@@ -181,3 +181,16 @@ describe("adresse de réception de la convocation", () => {
     expect(confirmedAccountEmail(null)).toBeNull();
   });
 });
+
+describe("limite d’envoi des convocations", () => {
+  it("au plus 3 envois par réunion", async () => {
+    const { convocationLimitReached } = await import("@/lib/governance");
+    expect(convocationLimitReached({ meeting: 3, day: 3 })).toBeNull();
+    expect(convocationLimitReached({ meeting: 4, day: 4 })).toBe("meeting");
+  });
+  it("au plus 10 envois par compte et par jour", async () => {
+    const { convocationLimitReached } = await import("@/lib/governance");
+    expect(convocationLimitReached({ meeting: 1, day: 10 })).toBeNull();
+    expect(convocationLimitReached({ meeting: 1, day: 11 })).toBe("day");
+  });
+});

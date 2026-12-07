@@ -885,5 +885,8 @@
   "La convocation est envoyée à l’adresse de votre compte, au nom de LEGALIS AFRICA. Transférez-la ensuite vous-même aux personnes convoquées.": "تُرسل الدعوة إلى عنوان حسابكم باسم LEGALIS AFRICA. بعد ذلك أعيدوا توجيهها بأنفسكم إلى الأشخاص المدعوين.",
   "Envoyer à mon adresse": "الإرسال إلى عنواني",
   "Convocation envoyée à votre adresse.": "تم إرسال الدعوة إلى عنوانكم.",
-  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "يرجى أولًا تأكيد عنوان البريد الإلكتروني لحسابكم لاستلام الدعوة."
+  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "يرجى أولًا تأكيد عنوان البريد الإلكتروني لحسابكم لاستلام الدعوة.",
+  "Cette convocation a déjà été envoyée 3 fois : la limite pour une réunion est atteinte.": "تم إرسال هذه الدعوة 3 مرات: بلغتم الحد المسموح به للاجتماع الواحد.",
+  "Vous avez atteint la limite de 10 envois de convocations par 24 heures. Réessayez plus tard.": "بلغتم الحد الأقصى وهو 10 دعوات مرسلة كل 24 ساعة. يرجى المحاولة لاحقًا.",
+  "Au plus 3 envois par réunion et 10 envois par 24 heures pour votre compte.": "3 إرسالات كحد أقصى لكل اجتماع و10 إرسالات كل 24 ساعة لحسابكم."
 }

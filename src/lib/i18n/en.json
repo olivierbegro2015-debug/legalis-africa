@@ -885,5 +885,8 @@
   "La convocation est envoyée à l’adresse de votre compte, au nom de LEGALIS AFRICA. Transférez-la ensuite vous-même aux personnes convoquées.": "The notice is sent to your account’s address, in the name of LEGALIS AFRICA. You then forward it yourself to the people convened.",
   "Envoyer à mon adresse": "Send to my address",
   "Convocation envoyée à votre adresse.": "Notice sent to your address.",
-  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "First confirm your account's email address to receive the notice."
+  "Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.": "First confirm your account's email address to receive the notice.",
+  "Cette convocation a déjà été envoyée 3 fois : la limite pour une réunion est atteinte.": "This notice has already been sent 3 times: the limit for one meeting has been reached.",
+  "Vous avez atteint la limite de 10 envois de convocations par 24 heures. Réessayez plus tard.": "You have reached the limit of 10 notices sent per 24 hours. Please try again later.",
+  "Au plus 3 envois par réunion et 10 envois par 24 heures pour votre compte.": "At most 3 sends per meeting and 10 sends per 24 hours for your account."
 }

@@ -28,7 +28,7 @@ describe('notifications de décision partenaire', () => {
     expect(partnerDecisionNotice('acceptée', 'acceptée')).toBeNull();
     expect(partnerDecisionNotice('refusée', 'refusée')).toBeNull();
   });
-  it('envoie à l’adresse enregistrée, avec une clé stable pour la même décision', async () => {
+  it('envoie à l’adresse fournie, avec une clé stable pour la même décision', async () => {
     expect(await notifyPartnerDecision(application, 'accepted')).toBe('sent');
     expect(send).toHaveBeenCalledWith('partner-decision', 'partenaire@example.org', expect.objectContaining({
       idempotencyKey: 'partner-decision-67c5eafb-468f-4529-b31b-6e147ba6f383-2026-12-07T08:02:00.000Z-accepted',

@@ -3,7 +3,7 @@ import { sendTemplateEmail } from '@/lib/email-templates/send-email';
 import { COMPANY } from '@/lib/legal';
 import { emailLink } from '@/lib/auth-return';
 
-/** Recipient and event identity come only from the saved application, never the browser. */
+/** The recipient is the applicant's confirmed account address, resolved by the caller; the event identity comes from the saved application. */
 export async function notifyPartnerDecision(application: {
   id: string;
   email: string;

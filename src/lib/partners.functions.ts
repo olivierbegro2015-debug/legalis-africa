@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { confirmedAccountEmail } from "@/lib/governance";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { PARTNER_ACTIVITIES, REFERRAL_STATUSES, partnerDecisionNotice } from "@/lib/partners";
@@ -119,12 +120,18 @@ export const decideApplication = createServerFn({ method: "POST" })
       .eq("id", data.id).eq("status", previous.status);
     update = previous.decided_at ? update.eq("decided_at", previous.decided_at) : update.is("decided_at", null);
     // Use the conditional update so simultaneous clicks cannot send duplicate notices.
-    const saved = await update.select("id, email, contact_name, organisation, decided_at").maybeSingle();
+    const saved = await update.select("id, user_id, contact_name, organisation, decided_at").maybeSingle();
     if (saved.error || !saved.data) throw new Error("La décision n’a pas pu être enregistrée. Actualisez la page avant de réessayer.");
     const notice = partnerDecisionNotice(previous.status, data.status);
     if (!notice) return { ok: true, notification: "not_needed" as const };
     const { notifyPartnerDecision } = await import("@/lib/partner-notifications.server");
-    const notification = await notifyPartnerDecision(saved.data, notice);
+    // The notice goes to the applicant's own confirmed account address, read from the sign-in service: the address
+    // typed or claimed on the application is never used as a recipient.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: account } = await supabaseAdmin.auth.admin.getUserById(saved.data.user_id);
+    const email = confirmedAccountEmail(account?.user);
+    if (!email) return { ok: true, notification: "failed" as const };
+    const notification = await notifyPartnerDecision({ ...saved.data, email }, notice);
     return { ok: true, notification };
   });
 

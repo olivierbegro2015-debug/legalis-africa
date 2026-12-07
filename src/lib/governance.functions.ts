@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { getRequest } from "@tanstack/react-start/server";
-import { confirmedAccountEmail, DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
+import { confirmedAccountEmail, convocationLimitReached, DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
 import { agendaItems, frenchDay } from "@/lib/governance-documents";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
 
@@ -177,6 +177,25 @@ export const sendConvocation = createServerFn({ method: "POST" })
       agenda: agendaItems(d),
       convener: d.convener,
     };
+    // Every send is recorded and counted in one step before it leaves; a refused or failed one is taken back out.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: counted, error: countError } = await supabaseAdmin
+      .rpc("record_convocation_send", { _user_id: context.userId, _decision_id: d.id })
+      .single();
+    if (countError || !counted) {
+      console.error("convocation: send not recorded", countError?.message ?? "no row");
+      throw new Error("La convocation n’a pas pu être envoyée.");
+    }
+    const release = () => supabaseAdmin.from("convocation_sends").delete().eq("id", counted.send_id);
+    const reached = convocationLimitReached({ meeting: counted.meeting_count, day: counted.day_count });
+    if (reached) {
+      await release();
+      throw new Error(
+        reached === "meeting"
+          ? "Cette convocation a déjà été envoyée 3 fois : la limite pour une réunion est atteinte."
+          : "Vous avez atteint la limite de 10 envois de convocations par 24 heures. Réessayez plus tard.",
+      );
+    }
     let sent = false;
     try {
       // No fixed key: the only recipient is the caller, and a failed send must stay retryable.
@@ -186,6 +205,7 @@ export const sendConvocation = createServerFn({ method: "POST" })
       console.error("convocation not sent", sendError instanceof Error ? sendError.message : sendError);
     }
     if (!sent) {
+      await release();
       console.error("convocation: send refused for the account address");
       throw new Error("La convocation n’a pas pu être envoyée.");
     }
