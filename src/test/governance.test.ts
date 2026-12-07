@@ -166,3 +166,18 @@ describe("feuilles de présence", () => {
     expect(text).toContain("Parts ou actions : 100");
   });
 });
+
+describe("adresse de réception de la convocation", () => {
+  it("une adresse confirmée est retenue, en minuscules", async () => {
+    const { confirmedAccountEmail } = await import("@/lib/governance");
+    expect(confirmedAccountEmail({ email: "Client@Exemple.ci", email_confirmed_at: "2026-12-01T10:00:00Z" })).toBe("client@exemple.ci");
+  });
+  it("aucun envoi sans confirmation de l’adresse du compte", async () => {
+    const { confirmedAccountEmail } = await import("@/lib/governance");
+    expect(confirmedAccountEmail({ email: "client@exemple.ci", email_confirmed_at: null })).toBeNull();
+    expect(confirmedAccountEmail({ email: "client@exemple.ci" })).toBeNull();
+    expect(confirmedAccountEmail({ email: null, email_confirmed_at: "2026-12-01T10:00:00Z" })).toBeNull();
+    expect(confirmedAccountEmail({ email: "pas-une-adresse", email_confirmed_at: "2026-12-01T10:00:00Z" })).toBeNull();
+    expect(confirmedAccountEmail(null)).toBeNull();
+  });
+});

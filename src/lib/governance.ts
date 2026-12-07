@@ -130,3 +130,13 @@ export function reusableAttendance<E extends { position: number }>(
     .sort((a, b) => b.decision_date.localeCompare(a.decision_date))[0];
   return source ? [...source.governance_attendance].sort((a, b) => a.position - b.position) : [];
 }
+
+/**
+ * The address a convocation may be emailed to: the account's own address, and only once the sign-in service has
+ * recorded its confirmation. An unconfirmed or missing address gives null, so nothing is sent.
+ */
+export function confirmedAccountEmail(user: { email?: string | null; email_confirmed_at?: string | null } | null | undefined) {
+  if (!user?.email || !user.email_confirmed_at || Number.isNaN(Date.parse(user.email_confirmed_at))) return null;
+  const email = user.email.trim().toLowerCase();
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+}

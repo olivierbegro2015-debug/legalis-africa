@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
+import { getRequest } from "@tanstack/react-start/server";
+import { confirmedAccountEmail, DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
 import { agendaItems, frenchDay } from "@/lib/governance-documents";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
 
@@ -137,6 +138,10 @@ export const listFirmDecisions = createServerFn({ method: "GET" })
     return data;
   });
 
+function bearerToken() {
+  return getRequest()?.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
+}
+
 /**
  * Emails the notice of an upcoming meeting to the client's own account address, after their explicit confirmation.
  * The recipient is never chosen by the caller: the client forwards the notice to the people convened.
@@ -145,9 +150,15 @@ export const sendConvocation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ id: z.string().uuid(), confirmed: z.literal(true) }))
   .handler(async ({ data, context }) => {
-    const own = z.string().email().max(254).safeParse(context.claims["email"]);
-    if (!own.success) throw new Error("Votre compte n’a pas d’adresse e-mail utilisable pour cet envoi.");
-    const to = own.data.toLowerCase();
+    // The recipient is read from the sign-in service's own record, not from token claims: an address counts only
+    // once its confirmation is recorded there.
+    const { data: account, error: accountError } = await context.supabase.auth.getUser(bearerToken());
+    if (accountError || !account.user || account.user.id !== context.userId) {
+      console.error("convocation: account lookup failed", accountError?.message ?? "no matching user");
+      throw new Error("La convocation n’a pas pu être envoyée.");
+    }
+    const to = confirmedAccountEmail(account.user);
+    if (!to) throw new Error("Confirmez d’abord l’adresse e-mail de votre compte pour recevoir la convocation.");
     const { data: d, error } = await context.supabase
       .from("governance_decisions")
       .select("id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener")
@@ -174,7 +185,10 @@ export const sendConvocation = createServerFn({ method: "POST" })
     } catch (sendError) {
       console.error("convocation not sent", sendError instanceof Error ? sendError.message : sendError);
     }
-    if (!sent) throw new Error("La convocation n’a pas pu être envoyée.");
+    if (!sent) {
+      console.error("convocation: send refused for the account address");
+      throw new Error("La convocation n’a pas pu être envoyée.");
+    }
     // The sending date stays the client's own entry: this email reaches only them, not the people convened.
     return { sent: true };
   });
