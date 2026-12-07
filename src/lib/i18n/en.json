@@ -95,7 +95,7 @@
   "En savoir plus": "Learn more",
   "POURQUOI LEGALIS AFRICA ?": "WHY LEGALIS AFRICA?",
   "L’exigence du conseil professionnel, la simplicité du digital.": "The rigour of professional advice, the simplicity of digital.",
-  "Un conseil à votre mesure": "Advice tailored to you",
+  "Un accompagnement sur mesure": "Tailored support",
   "Des missions qualifiées par le cabinet, avec un périmètre clair et une revue professionnelle.": "Engagements assessed by the firm, with a clear scope and professional review.",
   "Une vision africaine": "An African perspective",
   "Un accompagnement ancré en Côte d’Ivoire et dans le cadre du droit OHADA.": "Support rooted in Côte d’Ivoire and the OHADA legal framework.",
@@ -281,7 +281,7 @@
   "Suivi des priorités de conformité": "Monitoring compliance priorities",
   "Interlocuteur pour vos missions": "Point of contact for your engagements",
   "Pour les organisations aux enjeux complexes.": "For organisations facing complex challenges.",
-  "Périmètre de conseil sur mesure": "Tailored advisory scope",
+  "Périmètre d’accompagnement sur mesure": "Tailored support scope",
   "Gouvernance et opérations corporate": "Governance and corporate transactions",
   "Mobilisation des expertises nécessaires": "Deployment of the necessary expertise",
   "Demander une proposition": "Request a proposal",
@@ -1050,5 +1050,8 @@
   "ILS NOUS FONT CONFIANCE": "THEY TRUST US",
   "Des entreprises accompagnées par le cabinet": "Companies supported by the firm",
   "Page de votre pays": "Your country’s page",
-  "Pays OHADA": "OHADA countries"
+  "Pays OHADA": "OHADA countries",
+  "Ce mot de passe est trop faible ou figure dans une fuite connue. Choisissez-en un autre, plus long.": "This password is too weak or appears in a known leak. Choose another, longer one.",
+  "Trop de tentatives. Patientez quelques minutes avant de réessayer.": "Too many attempts. Wait a few minutes before trying again.",
+  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "Your address is not confirmed yet. Click the link received by email."
 }

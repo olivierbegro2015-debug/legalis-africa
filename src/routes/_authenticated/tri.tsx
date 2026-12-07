@@ -73,7 +73,7 @@ function Triage() {
         <section className="section">
           <div className="container-main empty-state">
             <ShieldAlert size={35} />
-            <h3>Accès réservé</h3>
+            <h1 className="text-xl font-medium">Accès réservé</h1>
             <p>Cette page est réservée à la personne chargée de confirmer les résumés.</p>
             <Button variant="outline" asChild>
               <Link to="/espace-client">Retour à mon espace</Link>

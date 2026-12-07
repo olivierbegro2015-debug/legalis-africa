@@ -95,7 +95,7 @@
   "En savoir plus": "Más información",
   "POURQUOI LEGALIS AFRICA ?": "¿POR QUÉ LEGALIS AFRICA?",
   "L’exigence du conseil professionnel, la simplicité du digital.": "El rigor del asesoramiento profesional, la sencillez de lo digital.",
-  "Un conseil à votre mesure": "Un asesoramiento a su medida",
+  "Un accompagnement sur mesure": "Un acompañamiento a medida",
   "Des missions qualifiées par le cabinet, avec un périmètre clair et une revue professionnelle.": "Encargos evaluados por el despacho, con un alcance claro y una revisión profesional.",
   "Une vision africaine": "Una visión africana",
   "Un accompagnement ancré en Côte d’Ivoire et dans le cadre du droit OHADA.": "Un asesoramiento arraigado en Costa de Marfil y en el marco del derecho OHADA.",
@@ -281,7 +281,7 @@
   "Suivi des priorités de conformité": "Seguimiento de las prioridades de cumplimiento",
   "Interlocuteur pour vos missions": "Interlocutor para sus encargos",
   "Pour les organisations aux enjeux complexes.": "Para organizaciones con retos complejos.",
-  "Périmètre de conseil sur mesure": "Ámbito de asesoramiento a medida",
+  "Périmètre d’accompagnement sur mesure": "Ámbito de acompañamiento a medida",
   "Gouvernance et opérations corporate": "Gobierno corporativo y operaciones societarias",
   "Mobilisation des expertises nécessaires": "Movilización de los conocimientos especializados necesarios",
   "Demander une proposition": "Solicitar una propuesta",
@@ -1050,5 +1050,8 @@
   "ILS NOUS FONT CONFIANCE": "CONFÍAN EN NOSOTROS",
   "Des entreprises accompagnées par le cabinet": "Empresas acompañadas por el despacho",
   "Page de votre pays": "Página de su país",
-  "Pays OHADA": "Países OHADA"
+  "Pays OHADA": "Países OHADA",
+  "Ce mot de passe est trop faible ou figure dans une fuite connue. Choisissez-en un autre, plus long.": "Esta contraseña es demasiado débil o figura en una filtración conocida. Elija otra, más larga.",
+  "Trop de tentatives. Patientez quelques minutes avant de réessayer.": "Demasiados intentos. Espere unos minutos antes de volver a intentarlo.",
+  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "Su dirección aún no está confirmada. Haga clic en el enlace recibido por correo electrónico."
 }

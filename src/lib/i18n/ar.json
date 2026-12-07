@@ -95,7 +95,7 @@
   "En savoir plus": "معرفة المزيد",
   "POURQUOI LEGALIS AFRICA ?": "لماذا LEGALIS AFRICA ؟",
   "L’exigence du conseil professionnel, la simplicité du digital.": "صرامة الاستشارة المهنية، وبساطة الحلول الرقمية.",
-  "Un conseil à votre mesure": "استشارة تلائم احتياجاتكم",
+  "Un accompagnement sur mesure": "مرافقة مصمّمة حسب احتياجاتكم",
   "Des missions qualifiées par le cabinet, avec un périmètre clair et une revue professionnelle.": "مهام يقيّمها المكتب، بنطاق واضح ومراجعة مهنية.",
   "Une vision africaine": "رؤية أفريقية",
   "Un accompagnement ancré en Côte d’Ivoire et dans le cadre du droit OHADA.": "مواكبة متجذّرة في كوت ديفوار وفي إطار قانون OHADA.",
@@ -281,7 +281,7 @@
   "Suivi des priorités de conformité": "متابعة أولويات الامتثال",
   "Interlocuteur pour vos missions": "جهة اتصال لمهامكم",
   "Pour les organisations aux enjeux complexes.": "للمؤسسات ذات التحديات المعقّدة.",
-  "Périmètre de conseil sur mesure": "نطاق استشاري مصمّم حسب احتياجاتكم",
+  "Périmètre d’accompagnement sur mesure": "نطاق مرافقة مصمّم حسب احتياجاتكم",
   "Gouvernance et opérations corporate": "الحوكمة وعمليات الشركات",
   "Mobilisation des expertises nécessaires": "تعبئة الخبرات اللازمة",
   "Demander une proposition": "طلب عرض",
@@ -1050,5 +1050,8 @@
   "ILS NOUS FONT CONFIANCE": "يثقون بنا",
   "Des entreprises accompagnées par le cabinet": "شركات يرافقها المكتب",
   "Page de votre pays": "صفحة بلدكم",
-  "Pays OHADA": "دول أوهادا"
+  "Pays OHADA": "دول أوهادا",
+  "Ce mot de passe est trop faible ou figure dans une fuite connue. Choisissez-en un autre, plus long.": "كلمة المرور هذه ضعيفة جداً أو وردت في تسريب معروف. اختر كلمة أخرى أطول.",
+  "Trop de tentatives. Patientez quelques minutes avant de réessayer.": "محاولات كثيرة جداً. انتظر بضع دقائق قبل إعادة المحاولة.",
+  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "لم يتم تأكيد عنوانك بعد. انقر على الرابط الذي وصلك بالبريد الإلكتروني."
 }

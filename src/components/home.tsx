@@ -180,7 +180,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
           {[
             {
               icon: UserRoundCheck,
-              title: "Un conseil à votre mesure",
+              title: "Un accompagnement sur mesure",
               text: "Des missions qualifiées par le cabinet, avec un périmètre clair et une revue professionnelle.",
             },
             {

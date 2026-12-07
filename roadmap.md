@@ -124,3 +124,6 @@
 - [x] 3.4 : activité par domaine (juridique, fiscal, comptable, RH…) dans le rapport du mois de la page de tri ; calcul testé, affichage non revu avec un compte du cabinet.
 - [x] 3.4 : affectation des missions — chaque demande a un responsable au cabinet (prise en charge, reprise, retrait), affectation automatique quand une seule personne est habilitée, trace au journal ; règles testées, parcours non essayé faute de compte du cabinet créé.
 - [x] Analyse approfondie du 7 déc. (après les pages pays) : notifications CinetPay acceptées seulement signées par CinetPay ; CinetPay reste inactif tant que ses trois clés ne sont pas fournies. Signature non essayée avec une vraie notification CinetPay.
+- [x] Accueil : « Un accompagnement sur mesure » à la place de « Un conseil à votre mesure » (et « Périmètre d’accompagnement sur mesure » dans les offres).
+- [x] Inscription : parcours vérifié sur le site publié (formulaire et service en état de marche, aucune tentative reçue) ; messages d'échec plus précis (mot de passe trop faible, trop de tentatives, adresse non confirmée).
+- [x] Audit lot 2 : titre de niveau 1 sur les écrans « Accès réservé ».

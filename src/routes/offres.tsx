@@ -47,7 +47,7 @@ function Offers() {
                 p: "À partir de 500 000 FCFA / mois",
                 d: "Pour les organisations aux enjeux complexes.",
                 items: [
-                  "Périmètre de conseil sur mesure",
+                  "Périmètre d’accompagnement sur mesure",
                   "Gouvernance et opérations corporate",
                   "Mobilisation des expertises nécessaires",
                 ],

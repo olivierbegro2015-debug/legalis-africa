@@ -95,7 +95,7 @@
   "En savoir plus": "Saber mais",
   "POURQUOI LEGALIS AFRICA ?": "PORQUÊ A LEGALIS AFRICA ?",
   "L’exigence du conseil professionnel, la simplicité du digital.": "O rigor da assessoria profissional, a simplicidade do digital.",
-  "Un conseil à votre mesure": "Assessoria à sua medida",
+  "Un accompagnement sur mesure": "Um acompanhamento à medida",
   "Des missions qualifiées par le cabinet, avec un périmètre clair et une revue professionnelle.": "Serviços avaliados pelo escritório, com um âmbito claro e uma revisão profissional.",
   "Une vision africaine": "Uma visão africana",
   "Un accompagnement ancré en Côte d’Ivoire et dans le cadre du droit OHADA.": "Um acompanhamento enraizado na Costa do Marfim e no quadro do direito OHADA.",
@@ -281,7 +281,7 @@
   "Suivi des priorités de conformité": "Monitorização das prioridades de conformidade",
   "Interlocuteur pour vos missions": "Interlocutor para os seus projetos",
   "Pour les organisations aux enjeux complexes.": "Para organizações com desafios complexos.",
-  "Périmètre de conseil sur mesure": "Âmbito de assessoria à medida",
+  "Périmètre d’accompagnement sur mesure": "Âmbito de acompanhamento à medida",
   "Gouvernance et opérations corporate": "Governação e operações societárias",
   "Mobilisation des expertises nécessaires": "Mobilização das competências necessárias",
   "Demander une proposition": "Solicitar uma proposta",
@@ -1050,5 +1050,8 @@
   "ILS NOUS FONT CONFIANCE": "CONFIAM EM NÓS",
   "Des entreprises accompagnées par le cabinet": "Empresas acompanhadas pelo gabinete",
   "Page de votre pays": "Página do seu país",
-  "Pays OHADA": "Países OHADA"
+  "Pays OHADA": "Países OHADA",
+  "Ce mot de passe est trop faible ou figure dans une fuite connue. Choisissez-en un autre, plus long.": "Esta palavra-passe é demasiado fraca ou consta de uma fuga conhecida. Escolha outra, mais longa.",
+  "Trop de tentatives. Patientez quelques minutes avant de réessayer.": "Demasiadas tentativas. Aguarde alguns minutos antes de tentar novamente.",
+  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "O seu endereço ainda não foi confirmado. Clique na ligação recebida por e-mail."
 }

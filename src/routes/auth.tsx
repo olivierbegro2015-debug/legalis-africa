@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { toast } from "sonner";
+import { authErrorMessage } from "@/lib/auth-errors";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
 import { supabase } from "@/integrations/supabase/client";
@@ -86,10 +87,8 @@ function Auth() {
         if (error) throw error;
       }
       await enter();
-    } catch {
-      setMessage(
-        "La connexion a échoué. Vérifiez vos informations et la confirmation de votre adresse.",
-      );
+    } catch (failure) {
+      setMessage(authErrorMessage(failure));
     } finally {
       setBusy(false);
     }
