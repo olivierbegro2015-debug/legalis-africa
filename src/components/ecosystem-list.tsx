@@ -11,8 +11,8 @@ export function EcosystemList() {
         <article key={e.name}>
           <h3>{e.name}</h3>
           <p>{t(e.text)}</p>
-          {e.internal ? (
-            <Link to="/sankofa-one">
+          {e.to ? (
+            <Link to={e.to}>
               {t("Découvrir la solution")} <ArrowRight />
             </Link>
           ) : (

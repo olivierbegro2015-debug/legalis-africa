@@ -2308,3 +2308,29 @@
   align-items: center;
   margin-top: 12px;
 }
+
+/* FISCALIS 360: a deadline with its action on one row, and the list of recorded filings. */
+.fiscal-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fiscal-history {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.fiscal-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+.fiscal-history li > span:first-child {
+  flex: 1 1 260px;
+  min-width: 0;
+}

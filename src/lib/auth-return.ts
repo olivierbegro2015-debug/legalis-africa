@@ -8,6 +8,7 @@ export const RETURN_PATHS = [
   "/tri",
   "/profil",
   "/contrats",
+  "/fiscalis-360",
   "/gouvernance",
   "/dossier-juridique",
   "/suivi-mensuel",

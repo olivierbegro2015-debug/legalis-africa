@@ -14,7 +14,9 @@ import {
   CalendarCheck,
   Scale,
   FileSignature,
-  Landmark, Handshake } from "lucide-react";
+  Landmark, Handshake, Receipt } from "lucide-react";
+import { fiscalActions } from "@/lib/fiscalis";
+import { fiscalOptions } from "@/lib/fiscalis-queries";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -39,6 +41,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
       context.queryClient.ensureQueryData(myControlsOptions()),
       context.queryClient.ensureQueryData(contractsOptions()),
       context.queryClient.ensureQueryData(decisionsOptions()),
+      context.queryClient.ensureQueryData(fiscalOptions()),
     ]);
   },
   head: ({ match }) =>
@@ -65,12 +68,15 @@ function Portal() {
   // Contract deadlines join the next actions on their own, from the client's register.
   const { data: allContracts } = useSuspenseQuery(contractsOptions());
   const { data: allDecisions } = useSuspenseQuery(decisionsOptions());
+  const { data: fiscal } = useSuspenseQuery(fiscalOptions());
   const actions = [
     ...dashboard.actions,
     ...[
       ...contractActions(company ? allContracts.filter((c) => c.company === company) : allContracts, new Date()),
       // Missing minutes and meetings coming up join the list the same way, from the decisions register.
       ...governanceActions(company ? allDecisions.filter((d) => d.company === company) : allDecisions, new Date()),
+      // Tax deadlines missed or coming up, from the client's FISCALIS 360 calendar.
+      ...fiscalActions(company ? fiscal.obligations.filter((o) => o.company === company) : fiscal.obligations, new Date()),
     ].map((a) => ({
       key: a.key,
       kind: a.kind,
@@ -115,6 +121,11 @@ function Portal() {
               <Link to="/gouvernance">
                 <Landmark />
                 {t("Décisions")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/fiscalis-360">
+                <Receipt />
+                FISCALIS 360</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/espace-partenaire">

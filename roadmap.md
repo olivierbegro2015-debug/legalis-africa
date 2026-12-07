@@ -87,7 +87,7 @@
 - [x] Sécurité : la convocation ne part qu’à une adresse de compte confirmée ; limite sur mesure choisie par le propriétaire (3 envois par réunion, 10 par compte sur 24 heures), essayée dans l’aperçu avec un compte d’essai.
 - [x] Sécurité : les e-mails de décision partenaire partent à l’adresse confirmée du compte du demandeur, jamais à l’adresse inscrite sur la demande.
 - [x] Tutoriels : page « Tutoriels » en cinq langues et guide Word (français) à télécharger.
-- [ ] Tutoriel vidéo : plan à faire approuver par le propriétaire, puis réalisation et ajout à la page « Tutoriels ».
 - [x] Présentation Google : LEGALIS AFRICA est un « cabinet d’accompagnement juridique, fiscal et comptable », jamais un « cabinet de conseil ».
 - [x] Écosystème : « E-DFE » au lieu de « E-DFE AFRICA ».
-- [ ] FISCALIS 360 à intégrer à LEGALIS AFRICA : en attente de la réponse du propriétaire sur la forme voulue.
+- [x] FISCALIS 360 : module de conformité fiscale dans l'espace client (échéances calculées, alertes au tableau de bord, dossier de pièces, vérification par le cabinet), en cinq langues, tutoriel et guide Word mis à jour ; essayé avec un client d'essai côté client et côté cabinet. Rappels fiscaux par e-mail : pas encore.
+- [ ] Tutoriel vidéo : plan approuvé, avec voix off française ; à réaliser après FISCALIS 360 (storyboard : .lovable/reviews/tutoriel-video.md).

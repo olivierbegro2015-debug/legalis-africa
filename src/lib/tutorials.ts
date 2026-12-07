@@ -44,6 +44,17 @@ export const TUTORIALS = [
     ],
   },
   {
+    id: "fiscalis",
+    to: "/fiscalis-360",
+    title: "Suivre vos échéances fiscales avec FISCALIS 360",
+    steps: [
+      "Ouvrez « FISCALIS 360 » depuis votre espace client et ajoutez chaque obligation avec sa périodicité et son jour limite.",
+      "Le site calcule seul les prochaines échéances et vous alerte dans votre tableau de bord avant la date.",
+      "Déposez vos déclarations et quittances dans le dossier de pièces fiscales, puis marquez l’échéance comme déclarée.",
+      "Le cabinet contrôle les pièces et marque la déclaration comme vérifiée.",
+    ],
+  },
+  {
     id: "gouvernance",
     to: "/gouvernance",
     title: "Préparer une assemblée ou une décision",

@@ -34,6 +34,7 @@ import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_aut
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedEspacePartenaireRouteImport } from './routes/_authenticated/espace-partenaire'
 import { Route as AuthenticatedFichesClientsRouteImport } from './routes/_authenticated/fiches-clients'
+import { Route as AuthenticatedFiscalis360RouteImport } from './routes/_authenticated/fiscalis-360'
 import { Route as AuthenticatedGouvernanceRouteImport } from './routes/_authenticated/gouvernance'
 import { Route as AuthenticatedPartenairesCabinetRouteImport } from './routes/_authenticated/partenaires-cabinet'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
@@ -178,6 +179,12 @@ const AuthenticatedFichesClientsRoute =
     path: '/fiches-clients',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedFiscalis360Route =
+  AuthenticatedFiscalis360RouteImport.update({
+    id: '/fiscalis-360',
+    path: '/fiscalis-360',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedGouvernanceRoute =
   AuthenticatedGouvernanceRouteImport.update({
     id: '/gouvernance',
@@ -283,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/fiscalis-360': typeof AuthenticatedFiscalis360Route
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -323,6 +331,7 @@ export interface FileRoutesByTo {
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/fiscalis-360': typeof AuthenticatedFiscalis360Route
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
@@ -366,6 +375,7 @@ export interface FileRoutesById {
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/_authenticated/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/_authenticated/fiscalis-360': typeof AuthenticatedFiscalis360Route
   '/_authenticated/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/_authenticated/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/espace-client'
     | '/espace-partenaire'
     | '/fiches-clients'
+    | '/fiscalis-360'
     | '/gouvernance'
     | '/partenaires-cabinet'
     | '/profil'
@@ -449,6 +460,7 @@ export interface FileRouteTypes {
     | '/espace-client'
     | '/espace-partenaire'
     | '/fiches-clients'
+    | '/fiscalis-360'
     | '/gouvernance'
     | '/partenaires-cabinet'
     | '/profil'
@@ -491,6 +503,7 @@ export interface FileRouteTypes {
     | '/_authenticated/espace-client'
     | '/_authenticated/espace-partenaire'
     | '/_authenticated/fiches-clients'
+    | '/_authenticated/fiscalis-360'
     | '/_authenticated/gouvernance'
     | '/_authenticated/partenaires-cabinet'
     | '/_authenticated/profil'
@@ -716,6 +729,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFichesClientsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/fiscalis-360': {
+      id: '/_authenticated/fiscalis-360'
+      path: '/fiscalis-360'
+      fullPath: '/fiscalis-360'
+      preLoaderRoute: typeof AuthenticatedFiscalis360RouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/gouvernance': {
       id: '/_authenticated/gouvernance'
       path: '/gouvernance'
@@ -830,6 +850,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedEspacePartenaireRoute: typeof AuthenticatedEspacePartenaireRoute
   AuthenticatedFichesClientsRoute: typeof AuthenticatedFichesClientsRoute
+  AuthenticatedFiscalis360Route: typeof AuthenticatedFiscalis360Route
   AuthenticatedGouvernanceRoute: typeof AuthenticatedGouvernanceRoute
   AuthenticatedPartenairesCabinetRoute: typeof AuthenticatedPartenairesCabinetRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
@@ -843,6 +864,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedEspacePartenaireRoute: AuthenticatedEspacePartenaireRoute,
   AuthenticatedFichesClientsRoute: AuthenticatedFichesClientsRoute,
+  AuthenticatedFiscalis360Route: AuthenticatedFiscalis360Route,
   AuthenticatedGouvernanceRoute: AuthenticatedGouvernanceRoute,
   AuthenticatedPartenairesCabinetRoute: AuthenticatedPartenairesCabinetRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,

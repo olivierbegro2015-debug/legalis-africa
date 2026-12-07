@@ -176,6 +176,85 @@ export type Database = {
         }
         Relationships: []
       }
+      fiscal_filings: {
+        Row: {
+          created_at: string
+          declared_on: string
+          due_date: string
+          id: string
+          obligation_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          declared_on: string
+          due_date: string
+          id?: string
+          obligation_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          declared_on?: string
+          due_date?: string
+          id?: string
+          obligation_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fiscal_filings_obligation_id_fkey"
+            columns: ["obligation_id"]
+            isOneToOne: false
+            referencedRelation: "fiscal_obligations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fiscal_obligations: {
+        Row: {
+          company: string
+          created_at: string
+          due_day: number
+          due_month: number
+          id: string
+          kind: string
+          periodicity: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          created_at?: string
+          due_day: number
+          due_month?: number
+          id?: string
+          kind: string
+          periodicity: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          due_day?: number
+          due_month?: number
+          id?: string
+          kind?: string
+          periodicity?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       governance_attendance: {
         Row: {
           capacity: string
@@ -883,6 +962,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      open_fiscal_folder: { Args: { _company: string }; Returns: string }
       open_monthly_control_for: {
         Args: { _company: string; _period: string; _user_id: string }
         Returns: undefined
@@ -895,6 +975,7 @@ export type Database = {
           send_id: string
         }[]
       }
+      review_fiscal_filing: { Args: { _filing_id: string }; Returns: boolean }
       save_attendance: {
         Args: { _decision_id: string; _entries: Json }
         Returns: undefined

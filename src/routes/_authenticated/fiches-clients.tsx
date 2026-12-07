@@ -7,6 +7,12 @@ import { pageHead } from "@/lib/catalog";
 import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MissionExchange } from "@/components/mission-exchange";
+import { fiscalDeadlines } from "@/lib/fiscalis";
+import { firmFiscalOptions } from "@/lib/fiscalis-queries";
+import { reviewFiscalFiling } from "@/lib/fiscalis.functions";
 import { firmContractsOptions } from "@/lib/contracts-queries";
 import {
   attendanceSummary,
@@ -27,6 +33,7 @@ export const Route = createFileRoute("/_authenticated/fiches-clients")({
       context.queryClient.ensureQueryData(firmLegalFilesOptions()),
       context.queryClient.ensureQueryData(firmContractsOptions()),
       context.queryClient.ensureQueryData(firmDecisionsOptions()),
+      context.queryClient.ensureQueryData(firmFiscalOptions()),
     ]),
   head: () => ({
     ...pageHead(
@@ -117,6 +124,7 @@ function FirmLegalFiles() {
               );
             })
           )}
+          <FirmFiscal />
           <h2 className="mt-10 text-lg font-medium">Échéances de contrats des clients</h2>
           <p className="page-intro">
             Contrats à échéance ou avec contrat signé déposé par les clients. Les dates de préavis sont des repères
@@ -226,5 +234,74 @@ function FirmLegalFiles() {
         </div>
       </section>
     </SiteShell>
+  );
+}
+
+/** FISCALIS 360 for the firm: each client's tax obligations, what they say they declared, and their documents folder. */
+function FirmFiscal() {
+  const { data: obligations } = useSuspenseQuery(firmFiscalOptions());
+  const qc = useQueryClient();
+  const review = useServerFn(reviewFiscalFiling);
+  const verification = useMutation({
+    mutationFn: (id: string) => review({ data: { id } }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["fiscal"] });
+      toast.success("Déclaration marquée comme vérifiée.");
+    },
+    onError: () => toast.error("La déclaration n’a pas pu être vérifiée."),
+  });
+  const date = (d: string) => day(new Date(`${d}T00:00:00Z`));
+  return (
+    <>
+      <h2 className="mt-10 text-lg font-medium">FISCALIS 360 — suivi fiscal des clients</h2>
+      <p className="page-intro">
+        Obligations saisies par les clients. Les échéances sont des repères calculés sur leurs saisies ; une
+        déclaration n’est « vérifiée » qu’après votre contrôle des pièces déposées.
+      </p>
+      {obligations.length === 0 ? (
+        <p className="mt-4 text-sm text-muted-foreground">Aucune obligation fiscale enregistrée pour le moment.</p>
+      ) : (
+        obligations.map((o) => {
+          const open = fiscalDeadlines(o, o.fiscal_filings.map((f) => f.due_date), new Date());
+          return (
+            <article className="border-b border-border py-4" key={o.id} data-testid="firm-fiscal">
+              <h3 className="text-sm font-medium">
+                {o.kind} · {o.periodicity} · {o.company || "Entreprise non renseignée"}
+              </h3>
+              {open.map((d) => (
+                <p className="mt-1 text-xs text-muted-foreground" key={d.date}>
+                  Échéance du {date(d.date)} : {d.status.toLowerCase()}, non déclarée
+                </p>
+              ))}
+              {[...o.fiscal_filings]
+                .sort((a, b) => b.due_date.localeCompare(a.due_date))
+                .slice(0, 6)
+                .map((f) => (
+                  <p className="mt-1 text-xs text-muted-foreground" key={f.id}>
+                    Échéance du {date(f.due_date)} : déclarée le {date(f.declared_on)} selon le client ·{" "}
+                    {f.reviewed_at ? (
+                      <strong>vérifiée par le cabinet</strong>
+                    ) : (
+                      <button
+                        type="button"
+                        className="text-primary underline"
+                        disabled={verification.isPending}
+                        onClick={() => {
+                          if (window.confirm("Marquer cette déclaration comme vérifiée ? Cette mention est définitive.")) {
+                            verification.mutate(f.id);
+                          }
+                        }}
+                      >
+                        Marquer comme vérifiée
+                      </button>
+                    )}
+                  </p>
+                ))}
+              {o.folderId ? <MissionExchange missionId={o.folderId} side="cabinet" /> : null}
+            </article>
+          );
+        })
+      )}
+    </>
   );
 }
