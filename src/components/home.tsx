@@ -69,6 +69,8 @@ export function Home({ country }: { country?: OhadaCountry }) {
   const t = useT();
   // The Côte d’Ivoire page is the firm's home market: only the other countries get the remote-support notice.
   const abroad = country && country.code !== "ci" ? country : undefined;
+  // The owner asked for less text on country pages: they keep headings, links and logos, and drop the explanatory paragraphs.
+  const brief = Boolean(country);
   return (
     <SiteShell>
       <section className="hero cabinet-hero">
@@ -87,12 +89,14 @@ export function Home({ country }: { country?: OhadaCountry }) {
           <h1 className="cabinet-promise">
             {t("L’expertise africaine.")}<br />
             {t("La puissance du digital.")}</h1>
-          <p className="hero-description">
-            {t("Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une relation en ligne.")}</p>
+          {abroad ? null : (
+            <p className="hero-description">
+              {t("Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une relation en ligne.")}</p>
+          )}
           {abroad ? (
             <p className="hero-description" data-testid="country-notice">
               {inCountry(
-                t("Entreprises {pays} : le droit OHADA est commun aux 17 États membres. Le cabinet, établi en Côte d’Ivoire, vous accompagne en ligne ; les règles fiscales et sociales propres à votre pays sont examinées lors de la qualification de votre demande."),
+                t("Entreprises {pays} : accompagnement en ligne depuis la Côte d’Ivoire. Règles fiscales et sociales locales examinées au cas par cas."),
                 t(abroad.place),
               )}
             </p>
@@ -152,7 +156,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
               <article className="reference-service" key={s.slug}>
                 <s.icon />
                 <h3>{t(s.title)}</h3>
-                <p>{t(s.text)}</p>
+                {brief ? null : <p>{t(s.text)}</p>}
                 <Button variant="link" asChild>
                   <Link to="/services/$slug" params={{ slug: s.slug }}>
                     {t("En savoir plus")}{" "}<ArrowRight />
@@ -163,6 +167,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
           </div>
         </div>
       </section>
+      {brief ? null : (
       <section className="cabinet-values">
         <div className="container-main cabinet-values-inner">
           <div className="cabinet-values-heading">
@@ -197,13 +202,16 @@ export function Home({ country }: { country?: OhadaCountry }) {
           ))}
         </div>
       </section>
+      )}
       <section className="client-360">
         <div className="container-main client-360-inner">
           <div>
             <div className="eyebrow">{t("LEGALIS CLIENT 360")}</div>
             <h2>{t("Votre espace client pour suivre vos missions, où que vous soyez.")}</h2>
-            <p>
-              {t("Une relation de confiance, un espace personnel. Retrouvez vos demandes et votre entreprise dans un même lieu.")}</p>
+            {brief ? null : (
+              <p>
+                {t("Une relation de confiance, un espace personnel. Retrouvez vos demandes et votre entreprise dans un même lieu.")}</p>
+            )}
           </div>
           <div>
             <ul>
@@ -283,6 +291,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
           </ul>
         </div>
       </section>
+      {brief ? null : (
       <section className="reference-section">
         <div className="container-main cabinet-reach">
           <h2>
@@ -301,6 +310,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
           </div>
         </div>
       </section>
+      )}
     </SiteShell>
   );
 }
