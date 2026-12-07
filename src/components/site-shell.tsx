@@ -19,10 +19,12 @@ export function Brand() {
   );
 }
 const nav = [
-  { to: "/", label: "Accueil" },
-  { to: "/services", label: "Services" },
-  { to: "/offres", label: "Solutions" },
   { to: "/a-propos", label: "Le cabinet" },
+  { to: "/expertises", label: "Expertises" },
+  { to: "/services", label: "Services" },
+  { to: "/innovations", label: "Innovations" },
+  { to: "/ressources", label: "Ressources" },
+  { to: "/offres", label: "Tarifs" },
   { to: "/contact", label: "Contact" },
 ] as const;
 export function SiteShell({ children }: { children: ReactNode }) {

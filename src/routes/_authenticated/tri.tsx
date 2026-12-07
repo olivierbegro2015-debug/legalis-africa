@@ -3,7 +3,7 @@ import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tan
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle2, RefreshCw, ShieldAlert, FolderOpen } from "lucide-react";
+import { CalendarCheck, CheckCircle2, RefreshCw, ShieldAlert, FolderOpen } from "lucide-react";
 import { toast } from "sonner";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { pageHead } from "@/lib/catalog";
 import { triageOptions } from "@/lib/triage-queries";
 import { confirmSummary, regenerateSummary } from "@/lib/triage.functions";
+import { startMonthlyFollowup } from "@/lib/monthly-control.functions";
+import { MONTHLY_CONTROL_SLUG } from "@/lib/portal-dashboard";
 
 export const Route = createFileRoute("/_authenticated/tri")({
   loader: ({ context }) => context.queryClient.ensureQueryData(triageOptions()),
@@ -88,6 +90,12 @@ function Triage() {
             Chaque nouvelle demande reçoit un résumé automatique. Relisez-le, corrigez-le si
             nécessaire, puis confirmez-le : il ne vaut ni qualification ni avis professionnel.
           </p>
+          <Button variant="outline" asChild>
+            <Link to="/suivi-mensuel">
+              <CalendarCheck />
+              Suivi mensuel des clients
+            </Link>
+          </Button>
           <div className="portal-stats">
             <div className="portal-stat">
               <strong>{data.missions.length}</strong>
@@ -142,6 +150,15 @@ function TriageRow({ mission }: { mission: TriageMission }) {
       else toast.error("Le résumé n’a pas pu être produit. Réessayez plus tard.");
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Résumé impossible."),
+  });
+  const follow = useServerFn(startMonthlyFollowup);
+  const followMutation = useMutation({
+    mutationFn: () => follow({ data: { mission_id: mission.id } }),
+    onSuccess: async () => {
+      await Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["monthly-controls"] })]);
+      toast.success("Client placé en suivi mensuel : la campagne du mois est ouverte.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Suivi impossible."),
   });
   const status = record?.status ?? "sans résumé";
   const confirmed = record?.status === "confirmé";
@@ -206,6 +223,16 @@ function TriageRow({ mission }: { mission: TriageMission }) {
           <RefreshCw />
           {regenerateMutation.isPending ? "Résumé en cours…" : "Générer à nouveau"}
         </Button>
+        {mission.service_slug !== MONTHLY_CONTROL_SLUG ? (
+          <Button
+            variant="outline"
+            onClick={() => followMutation.mutate()}
+            disabled={followMutation.isPending}
+          >
+            <CalendarCheck />
+            Placer ce client en suivi mensuel
+          </Button>
+        ) : null}
       </div>
     </article>
   );

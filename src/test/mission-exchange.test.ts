@@ -43,3 +43,65 @@ describe("rendez-vous à distance souhaité", () => {
     expect(meetingWish("2026-12-01T09:30:00Z", now)).toBeNull();
   });
 });
+
+describe("diagnostic en ligne", () => {
+  it("additionne les tarifs « à partir de » : consultation 50 000, contrat 50 000, conformité 100 000", async () => {
+    const { recommend } = await import("@/lib/diagnostic");
+    const r = recommend(["decision", "contrat", "conformite"]);
+    expect(r.recommended.map((s) => s.slug)).toEqual([
+      "consultation-juridique",
+      "analyse-contractuelle",
+      "diagnostic-conformite",
+    ]);
+    expect(r.from).toBe(200000);
+    expect(r.onQuote).toBe(0);
+  });
+
+  it("laisse sur devis les prestations sans tarif et propose une offre dès trois domaines", async () => {
+    const { recommend } = await import("@/lib/diagnostic");
+    expect(recommend(["fiscal"])).toMatchObject({ from: 0, onQuote: 1, suggestOffer: false });
+    expect(recommend(["decision", "fiscal", "compta"])).toMatchObject({
+      from: 50000,
+      onQuote: 2,
+      suggestOffer: true,
+    });
+    expect(recommend([]).recommended).toEqual([]);
+  });
+});
+
+describe("tableau de bord du client", () => {
+  it("ne compte que les données réelles : missions en cours, documents, rendez-vous à venir, actions", async () => {
+    const { portalDashboard } = await import("@/lib/portal-dashboard");
+    const base = { company: "A", service_slug: "consultation-juridique", preferred_slot: null, documents: 0 };
+    const d = portalDashboard(
+      [
+        { ...base, id: "1", title: "Bail", status: "à qualifier", documents: 2, preferred_slot: "2026-12-10T09:00:00Z" },
+        { ...base, id: "2", title: "Statuts", status: "livré", documents: 1, preferred_slot: "2026-12-10T09:00:00Z" },
+        { ...base, id: "3", title: "Contrat", status: "devis émis", preferred_slot: "2026-12-01T09:00:00Z" },
+        { ...base, id: "4", title: "Contrôle", status: "pièces attendues", service_slug: "controle-mensuel" },
+      ],
+      [
+        {
+          id: "c1",
+          company: "A",
+          status: "ouvert",
+          items: [
+            { id: "i1", label: "Relevés", status: "attendu", note: "" },
+            { id: "i2", label: "Paie", status: "reçu", note: "" },
+            { id: "i3", label: "TVA", status: "anomalie", note: "Montant incohérent" },
+          ],
+        },
+        { id: "c0", company: "A", status: "rapport publié", items: [{ id: "i0", label: "Relevés", status: "manquant", note: "" }] },
+      ],
+      new Date("2026-12-06T12:00:00Z"),
+    );
+    expect(d.active).toBe(3);
+    expect(d.documents).toBe(3);
+    expect(d.meetings).toBe(1);
+    expect(d.actions.map((a) => `${a.kind}: ${a.detail}`)).toEqual([
+      "Pièce à déposer: Relevés",
+      "Anomalie à corriger: TVA",
+      "Devis à examiner: Contrat",
+    ]);
+  });
+});

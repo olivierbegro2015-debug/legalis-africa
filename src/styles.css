@@ -1930,3 +1930,198 @@
   font-size: 14px;
   line-height: 1.8;
 }
+
+/* LEGALIS 2.0: six expertises, ecosystem, client dashboard, monthly control, diagnostic result. */
+.reference-services-6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ecosystem-section {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.ecosystem-section .section-heading h2,
+.ecosystem-section .section-heading a {
+  color: var(--primary-foreground);
+}
+.ecosystem-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.ecosystem-list article {
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 22px 20px;
+  background: var(--background);
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ecosystem-list h3 {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+.ecosystem-list p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  flex: 1;
+}
+.ecosystem-list a,
+.ecosystem-list span {
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold-ink);
+}
+.ecosystem-list a svg {
+  width: 14px;
+  height: 14px;
+}
+.portal-stats-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.portal-company {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  max-width: 320px;
+  margin-top: 20px;
+}
+.portal-company select {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  padding: 0 10px;
+  font-size: 13px;
+}
+.portal-actions,
+.monthly-control ul,
+.diagnostic-result {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.portal-actions li {
+  display: grid;
+  gap: 2px;
+  border-left: 2px solid var(--gold);
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.portal-actions strong {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.portal-actions em,
+.monthly-control em {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.monthly-control {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+.monthly-control header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.monthly-control h3 {
+  font-size: 15px;
+  text-transform: capitalize;
+}
+.monthly-control li,
+.diagnostic-result li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.monthly-control li > div,
+.diagnostic-result li > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.monthly-control small,
+.diagnostic-result small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.monthly-control li[data-status="manquant"] .status-tag,
+.monthly-control li[data-status="anomalie"] .status-tag {
+  color: var(--destructive);
+  border-color: var(--destructive);
+}
+.monthly-report {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--muted);
+  border-radius: 6px;
+  display: grid;
+  gap: 8px;
+}
+.monthly-report h4 {
+  font-size: 13px;
+}
+.monthly-report p {
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.diagnostic-total {
+  margin: 22px 0 14px;
+  font-size: 15px;
+}
+.diagnostic-total strong {
+  color: var(--gold-ink);
+}
+@media (max-width: 1150px) {
+  .nav-links {
+    gap: 13px;
+  }
+  .ecosystem-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .reference-services-6,
+  .portal-stats-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .ecosystem-list {
+    grid-template-columns: 1fr;
+  }
+}
+/* The "Pourquoi" sentence sits on two lines above the three values. */
+.cabinet-values-inner {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cabinet-values-heading {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .cabinet-values-inner {
+    grid-template-columns: 1fr;
+  }
+  .cabinet-values .cabinet-values-heading h2 {
+    max-width: none;
+    font-size: 21px;
+  }
+}

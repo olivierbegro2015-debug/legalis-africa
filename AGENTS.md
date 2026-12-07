@@ -57,3 +57,8 @@ use the editor.
 - Trigger functions (`create_client_profile`, `log_mission_event`, `assign_reviewer_role`) have EXECUTE revoked from PUBLIC/anon/authenticated; a new trigger function gets the same revoke, since triggers fire without it.
 - `has_role` answers only for the caller (`_user_id = auth.uid()`), so it cannot be used to look up someone else's role; policies always pass `auth.uid()`.
 - The assistant route sends the model one user message built by `assistantInput`; client-reported assistant turns are quoted as data, never sent with the assistant role.
+- A monthly control is a request folder (`service_slug` `controle-mensuel`) plus a `monthly_controls` row and its items, created only by the definer function `open_monthly_control_for`; this reuses messages, documents and history instead of a second document channel.
+- The month's campaign is opened on demand by `ensure_monthly_controls` when the client or the firm loads their list (idempotent, one per client and month), not by a scheduled job: nothing runs when nobody looks.
+- A monthly report reaches the client only when a reviewer publishes it (`validated_by` must be the caller); no draft report is stored, and clients have read-only access to controls and items.
+- Client dashboard figures and the diagnostic estimate come from pure functions (`portal-dashboard.ts`, `diagnostic.ts`) over real rows and catalogue prices; never hard-code counts or scores.
+- Ecosystem platforms are listed from `src/lib/ecosystem.ts` as separate products; a listing never implies a data exchange.

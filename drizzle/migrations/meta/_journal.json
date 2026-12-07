@@ -78,6 +78,13 @@
       "when": 1796600562709,
       "tag": "0010_has_role_own_only",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796601363335,
+      "tag": "0011_monthly_controls",
+      "breakpoints": true
     }
   ]
 }

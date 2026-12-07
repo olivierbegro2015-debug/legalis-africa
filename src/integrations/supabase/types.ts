@@ -213,6 +213,121 @@ export type Database = {
         }
         Relationships: []
       }
+      monthly_control_items: {
+        Row: {
+          control_id: string
+          domain: string
+          id: string
+          label: string
+          note: string
+          position: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          control_id: string
+          domain: string
+          id?: string
+          label: string
+          note?: string
+          position?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          control_id?: string
+          domain?: string
+          id?: string
+          label?: string
+          note?: string
+          position?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monthly_control_items_control_id_fkey"
+            columns: ["control_id"]
+            isOneToOne: false
+            referencedRelation: "monthly_controls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      monthly_controls: {
+        Row: {
+          company: string
+          created_at: string
+          id: string
+          mission_id: string
+          period: string
+          report: string
+          status: string
+          user_id: string
+          validated_at: string | null
+          validated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          created_at?: string
+          id?: string
+          mission_id: string
+          period: string
+          report?: string
+          status?: string
+          user_id: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          id?: string
+          mission_id?: string
+          period?: string
+          report?: string
+          status?: string
+          user_id?: string
+          validated_at?: string | null
+          validated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monthly_controls_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      monthly_followups: {
+        Row: {
+          active: boolean
+          company: string
+          created_at: string
+          started_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          company?: string
+          created_at?: string
+          started_by?: string | null
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          company?: string
+          created_at?: string
+          started_by?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company: string
@@ -309,12 +424,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ensure_monthly_controls: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      open_monthly_control_for: {
+        Args: { _company: string; _period: string; _user_id: string }
+        Returns: undefined
+      }
+      start_monthly_followup: {
+        Args: { _mission_id: string }
+        Returns: undefined
       }
     }
     Enums: {

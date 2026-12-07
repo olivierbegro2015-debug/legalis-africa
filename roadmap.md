@@ -48,3 +48,10 @@
 - [x] Assistant réservé aux clients connectés (choix du propriétaire) ; essayé connecté et non connecté.
 - [x] Accueil : « L’exigence de l’accompagnement professionnel, un accompagnement à votre mesure. » dans la section « Pourquoi » (emplacement demandé au propriétaire).
 - [x] Problème critique de l’analyse corrigé : l’assistant refuse toute demande sans client connecté.
+- [x] Accueil : « L’exigence d’un accompagnement professionnel, » puis à la ligne « un accompagnement à votre mesure. » ; vérifié sur ordinateur et téléphone.
+- [x] Plan 2.0, étape 1 — accueil et menu : nouveau titre, six expertises, solutions technologiques, page Innovations, menu Le cabinet / Expertises / Services / Innovations / Ressources / Tarifs / Contact.
+- [x] Plan 2.0, étape 2 — CLIENT 360 : tableau de bord réel (missions en cours, documents, rendez-vous, actions), filtre par entreprise, prochaines actions ; essayé avec un client d’essai.
+- [x] Plan 2.0, étape 3 — diagnostic : situations cochées, prestations recommandées et première estimation « à partir de » ; essayé (200 000 FCFA pour consultation + contrat + conformité).
+- [x] Plan 2.0, étape 4 — contrôle mensuel : client placé en suivi depuis le tri, campagne du mois ouverte automatiquement, pièces contrôlées, rapport validé et publié par le cabinet ; essayé de bout en bout.
+- [ ] Plan 2.0, suite : relances par e-mail (domaine d’envoi à vérifier), devis et factures, signature, paiement, liaisons E-DFE / FISCALIS 360 / DJELI IA (accès à fournir), pages Secteurs, Academy, Partenaires, modules métiers 4 à 20.
+- [ ] Mention « Lauréats PAES 2026 CDC CI CAPITAL » : à confirmer par le propriétaire avant affichage.

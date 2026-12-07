@@ -19,6 +19,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
 import { Route as ExpertisesRouteImport } from './routes/expertises'
+import { Route as InnovationsRouteImport } from './routes/innovations'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as OffresRouteImport } from './routes/offres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -28,6 +29,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
@@ -87,6 +89,11 @@ const ExpertisesRoute = ExpertisesRouteImport.update({
   path: '/expertises',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InnovationsRoute = InnovationsRouteImport.update({
+  id: '/innovations',
+  path: '/innovations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
@@ -133,6 +140,12 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSuiviMensuelRoute =
+  AuthenticatedSuiviMensuelRouteImport.update({
+    id: '/suivi-mensuel',
+    path: '/suivi-mensuel',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTriRoute = AuthenticatedTriRouteImport.update({
   id: '/tri',
   path: '/tri',
@@ -189,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -198,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
@@ -218,6 +233,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -226,6 +242,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
@@ -248,6 +265,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
   '/expertises': typeof ExpertisesRoute
+  '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -257,6 +275,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
   '/pays/ci': typeof PaysCiRoute
@@ -279,6 +298,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/innovations'
     | '/mentions-legales'
     | '/offres'
     | '/reset-password'
@@ -288,6 +308,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/espace-client'
     | '/profil'
+    | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
     | '/pays/ci'
@@ -308,6 +329,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/innovations'
     | '/mentions-legales'
     | '/offres'
     | '/reset-password'
@@ -316,6 +338,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/espace-client'
     | '/profil'
+    | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
     | '/pays/ci'
@@ -337,6 +360,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/diagnostic'
     | '/expertises'
+    | '/innovations'
     | '/mentions-legales'
     | '/offres'
     | '/reset-password'
@@ -346,6 +370,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_authenticated/espace-client'
     | '/_authenticated/profil'
+    | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
     | '/api/assistant'
     | '/pays/ci'
@@ -368,6 +393,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DiagnosticRoute: typeof DiagnosticRoute
   ExpertisesRoute: typeof ExpertisesRoute
+  InnovationsRoute: typeof InnovationsRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   OffresRoute: typeof OffresRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -455,6 +481,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpertisesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/innovations': {
+      id: '/innovations'
+      path: '/innovations'
+      fullPath: '/innovations'
+      preLoaderRoute: typeof InnovationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentions-legales': {
       id: '/mentions-legales'
       path: '/mentions-legales'
@@ -516,6 +549,13 @@ declare module '@tanstack/react-router' {
       path: '/profil'
       fullPath: '/profil'
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/suivi-mensuel': {
+      id: '/_authenticated/suivi-mensuel'
+      path: '/suivi-mensuel'
+      fullPath: '/suivi-mensuel'
+      preLoaderRoute: typeof AuthenticatedSuiviMensuelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/tri': {
@@ -587,12 +627,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,
 }
 
@@ -624,6 +666,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DiagnosticRoute: DiagnosticRoute,
   ExpertisesRoute: ExpertisesRoute,
+  InnovationsRoute: InnovationsRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   OffresRoute: OffresRoute,
   ResetPasswordRoute: ResetPasswordRoute,

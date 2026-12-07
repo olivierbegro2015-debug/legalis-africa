@@ -1,5 +1,6 @@
 import { useLang, useT } from "@/lib/i18n-context";
 import { localeOf } from "@/lib/i18n";
+import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -10,6 +11,7 @@ import {
   CircleHelp,
   UserRound,
   ListChecks,
+  CalendarCheck,
 } from "lucide-react";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
@@ -19,12 +21,16 @@ import { profileOptions } from "@/lib/profile-queries";
 import { reviewerAccessOptions } from "@/lib/triage-queries";
 import { formatPrice, pageHead, services } from "@/lib/catalog";
 import { MissionActions } from "@/components/mission-actions";
+import { MonthlyControls } from "@/components/monthly-controls";
+import { myControlsOptions } from "@/lib/monthly-control-queries";
+import { portalDashboard } from "@/lib/portal-dashboard";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(missionOptions()),
       context.queryClient.ensureQueryData(profileOptions()),
+      context.queryClient.ensureQueryData(myControlsOptions()),
     ]);
   },
   head: ({ match }) =>
@@ -36,7 +42,18 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
 function Portal() {
   const t = useT();
   const lang = useLang();
-  const { data: missions } = useSuspenseQuery(missionOptions());
+  const { data: allMissions } = useSuspenseQuery(missionOptions());
+  const { data: allControls } = useSuspenseQuery(myControlsOptions());
+  // One account can follow several companies: the dashboard can be narrowed to one of them.
+  const [company, setCompany] = useState("");
+  const companies = [...new Set(allMissions.map((m) => m.company).filter(Boolean))].sort();
+  const missions = company ? allMissions.filter((m) => m.company === company) : allMissions;
+  const controls = company ? allControls.filter((c) => c.company === company) : allControls;
+  const dashboard = portalDashboard(
+    missions.map((m) => ({ ...m, documents: m.mission_documents[0]?.count ?? 0 })),
+    controls.map((c) => ({ ...c, items: c.monthly_control_items })),
+    new Date(),
+  );
   const { data: profile } = useSuspenseQuery(profileOptions());
   const { data: access } = useQuery(reviewerAccessOptions());
   const router = useRouter();
@@ -66,11 +83,18 @@ function Portal() {
                 {t("Mon profil")}</Link>
             </Button>
             {access?.reviewer ? (
-              <Button variant="ghost" asChild>
-                <Link to="/tri">
-                  <ListChecks />
-                  {t("Tri des demandes")}</Link>
-              </Button>
+              <>
+                <Button variant="ghost" asChild>
+                  <Link to="/tri">
+                    <ListChecks />
+                    {t("Tri des demandes")}</Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                  <Link to="/suivi-mensuel">
+                    <CalendarCheck />
+                    {t("Suivi mensuel")}</Link>
+                </Button>
+              </>
             ) : null}
             <Button variant="ghost" asChild>
               <Link to="/sankofa-one">{t("SANKOFA ONE")}</Link>
@@ -92,21 +116,55 @@ function Portal() {
             <h1 className="page-title">{t("Bonjour")}{" "}{profile.display_name || "et bienvenue"}.</h1>
             <p className="page-intro">
               {t("Votre espace personnel, vos demandes, votre accompagnement.")}</p>
-            <div className="portal-stats">
+            {companies.length > 1 ? (
+              <label className="portal-company">
+                {t("Entreprise affichée")}
+                <select value={company} onChange={(e) => setCompany(e.target.value)}>
+                  <option value="">{t("Toutes mes entreprises")}</option>
+                  {companies.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            <div className="portal-stats portal-stats-4">
               <div className="portal-stat">
-                <strong>{t(missions.length)}</strong>
-                <span>{t("Demandes enregistrées")}</span>
+                <strong data-testid="stat-active">{dashboard.active}</strong>
+                <span>{t("Missions en cours")}</span>
               </div>
               <div className="portal-stat">
-                <strong>{t(missions.filter((m) => m.status === "à qualifier").length)}</strong>
-                <span>{t("À qualifier")}</span>
+                <strong data-testid="stat-documents">{dashboard.documents}</strong>
+                <span>{t("Documents déposés")}</span>
               </div>
               <div className="portal-stat">
-                <strong>{t(missions.filter((m) => m.status === "livré").length)}</strong>
-                <span>{t("Missions livrées")}</span>
+                <strong data-testid="stat-meetings">{dashboard.meetings}</strong>
+                <span>{t("Rendez-vous à venir")}</span>
+              </div>
+              <div className="portal-stat">
+                <strong data-testid="stat-actions">{dashboard.actions.length}</strong>
+                <span>{t("Actions à faire")}</span>
               </div>
             </div>
             <div className="section-heading">
+              <h2 className="text-xl">{t("Mes prochaines actions")}</h2>
+            </div>
+            {dashboard.actions.length === 0 ? (
+              <p className="price-note">{t("Aucune action n’est attendue de votre part pour le moment.")}</p>
+            ) : (
+              <ul className="portal-actions">
+                {dashboard.actions.map((a) => (
+                  <li key={a.key}>
+                    <strong>{t(a.kind)}</strong>
+                    <span>{t(a.detail)}</span>
+                    {a.note ? <em>{a.note}</em> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {controls.length > 0 ? <MonthlyControls controls={controls} /> : null}
+            <div className="section-heading mt-10">
               <h2 className="text-xl">{t("Mes demandes")}</h2>
               <Button asChild>
                 <Link to="/contact">

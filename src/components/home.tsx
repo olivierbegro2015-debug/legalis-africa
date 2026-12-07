@@ -17,9 +17,12 @@ import {
   UserRound,
   LockKeyhole,
   MessageCircle,
+  UsersRound,
+  ClipboardCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
+import { EcosystemList } from "@/components/ecosystem-list";
 import photo from "@/assets/olivier-begro-serieux.jpg.asset.json";
 
 const expertises = [
@@ -40,6 +43,18 @@ const expertises = [
     icon: ChartNoAxesColumnIncreasing,
     slug: "externalisation-comptable",
     text: "Préparation comptable SYSCOHADA, suivi des justificatifs et tableaux de bord selon votre lettre de mission.",
+  },
+  {
+    title: "RH & Social",
+    icon: UsersRound,
+    slug: "conseil-social-rh",
+    text: "Contrats de travail, obligations sociales et questions RH : un cadre clair pour vos équipes.",
+  },
+  {
+    title: "Conformité",
+    icon: ClipboardCheck,
+    slug: "diagnostic-conformite",
+    text: "Un bilan de vos obligations juridiques, fiscales, comptables et sociales, avec un plan d’action.",
   },
   {
     title: "Conseil & gouvernance",
@@ -65,8 +80,8 @@ export function Home() {
           <div className="eyebrow">
             {t("CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA")}</div>
           <h1 className="cabinet-promise">
-            {t("Toute l’expertise de votre entreprise.")}<br />
-            {t("En ligne, au même endroit.")}</h1>
+            {t("L’expertise africaine.")}<br />
+            {t("La puissance du digital.")}</h1>
           <p className="hero-description">
             {t("Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une relation en ligne.")}</p>
           <div className="hero-actions">
@@ -80,8 +95,8 @@ export function Home() {
               </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link to="/services">
-                {t("Découvrir les services")}{" "}<ArrowRight />
+              <Link to="/diagnostic">
+                {t("Faire mon diagnostic")}{" "}<ArrowRight />
               </Link>
             </Button>
           </div>
@@ -115,10 +130,8 @@ export function Home() {
         <div className="container-main">
           <div className="section-heading">
             <div>
-              <div className="eyebrow">{t("NOS SERVICES")}</div>
-              <h2>
-                {t("Un accompagnement complet et intégré")}<br />
-                {t("pour la croissance de votre entreprise en Afrique.")}</h2>
+              <div className="eyebrow">{t("NOS DOMAINES D’EXPERTISE")}</div>
+              <h2>{t("Un partenaire unique pour votre entreprise.")}</h2>
             </div>
             <Button variant="link" asChild>
               <Link to="/services">
@@ -126,7 +139,7 @@ export function Home() {
               </Link>
             </Button>
           </div>
-          <div className="reference-services">
+          <div className="reference-services reference-services-6">
             {expertises.map((s) => (
               <article className="reference-service" key={s.slug}>
                 <s.icon />
@@ -144,9 +157,12 @@ export function Home() {
       </section>
       <section className="cabinet-values">
         <div className="container-main cabinet-values-inner">
-          <div>
+          <div className="cabinet-values-heading">
             <div className="eyebrow">{t("POURQUOI LEGALIS AFRICA ?")}</div>
-            <h2>{t("L’exigence de l’accompagnement professionnel, un accompagnement à votre mesure.")}</h2>
+            <h2>
+              {t("L’exigence d’un accompagnement professionnel,")}<br />
+              {t("un accompagnement à votre mesure.")}
+            </h2>
           </div>
           {[
             {
@@ -186,7 +202,9 @@ export function Home() {
               {[
                 "Demandes de mission centralisées",
                 "Référence et accusé de réception automatiques",
-                "Historique des états de vos demandes",
+                "Messagerie et documents par dossier",
+                "Tableau de bord et prochaines actions",
+                "Contrôle mensuel et rapport du cabinet",
                 "Profil personnel et entreprise",
               ].map((text) => (
                 <li key={text}>
@@ -222,6 +240,22 @@ export function Home() {
               {t("Nouvelle consultation")}<ArrowRight />
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="reference-section ecosystem-section">
+        <div className="container-main">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">{t("ÉCOSYSTÈME")}</div>
+              <h2>{t("Nos solutions technologiques")}</h2>
+            </div>
+            <Button variant="link" asChild>
+              <Link to="/innovations">
+                {t("Découvrir les innovations")}{" "}<ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          <EcosystemList />
         </div>
       </section>
       <section className="reference-section">

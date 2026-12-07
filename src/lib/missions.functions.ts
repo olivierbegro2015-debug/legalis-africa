@@ -9,7 +9,7 @@ export const listMissions = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
       .from("missions")
-      .select("*, mission_events(id, label, created_at)")
+      .select("*, mission_events(id, label, created_at), mission_documents(count)")
       .eq("user_id", context.userId)
       .order("created_at", { ascending: false })
       .limit(100);
