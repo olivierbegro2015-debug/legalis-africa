@@ -216,6 +216,39 @@ export type Database = {
         }
         Relationships: []
       }
+      document_reminders: {
+        Row: {
+          control_id: string
+          id: string
+          sent_at: string
+          step: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          control_id: string
+          id?: string
+          sent_at?: string
+          step: number
+          user_id: string
+        }
+        Update: {
+          control_id?: string
+          id?: string
+          sent_at?: string
+          step?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_reminders_control_id_fkey"
+            columns: ["control_id"]
+            isOneToOne: false
+            referencedRelation: "monthly_controls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fiscal_filings: {
         Row: {
           created_at: string
@@ -1089,6 +1122,45 @@ export type Database = {
           target_id?: string | null
         }
         Relationships: []
+      }
+      time_entries: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          minutes: number
+          mission_id: string
+          role: string
+          worked_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          minutes: number
+          mission_id: string
+          role: string
+          worked_on?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          minutes?: number
+          mission_id?: string
+          role?: string
+          worked_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "time_entries_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {

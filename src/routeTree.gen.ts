@@ -46,6 +46,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
 import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
+import { Route as ApiPublicJobsDocumentRemindersRouteImport } from './routes/api/public/jobs/document-reminders'
 import { Route as ApiPublicOpsAlertTestRouteImport } from './routes/api/public/ops/alert-test'
 import { Route as ApiPublicPaymentsCinetpayRouteImport } from './routes/api/public/payments/cinetpay'
 import { Route as ApiPublicPaymentsWaveRouteImport } from './routes/api/public/payments/wave'
@@ -246,6 +247,12 @@ const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
   path: '/api/documents/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsDocumentRemindersRoute =
+  ApiPublicJobsDocumentRemindersRouteImport.update({
+    id: '/api/public/jobs/document-reminders',
+    path: '/api/public/jobs/document-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicOpsAlertTestRoute = ApiPublicOpsAlertTestRouteImport.update({
   id: '/api/public/ops/alert-test',
   path: '/api/public/ops/alert-test',
@@ -321,6 +328,7 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
@@ -365,6 +373,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
@@ -412,6 +421,7 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/jobs/document-reminders': typeof ApiPublicJobsDocumentRemindersRoute
   '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
@@ -503,6 +514,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
@@ -549,6 +561,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/jobs/document-reminders'
     | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
@@ -583,6 +596,7 @@ export interface RootRouteChildren {
   PaysCodeRoute: typeof PaysCodeRoute
   ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
+  ApiPublicJobsDocumentRemindersRoute: typeof ApiPublicJobsDocumentRemindersRoute
   ApiPublicOpsAlertTestRoute: typeof ApiPublicOpsAlertTestRoute
   ApiPublicPaymentsCinetpayRoute: typeof ApiPublicPaymentsCinetpayRoute
   ApiPublicPaymentsWaveRoute: typeof ApiPublicPaymentsWaveRoute
@@ -853,6 +867,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/document-reminders': {
+      id: '/api/public/jobs/document-reminders'
+      path: '/api/public/jobs/document-reminders'
+      fullPath: '/api/public/jobs/document-reminders'
+      preLoaderRoute: typeof ApiPublicJobsDocumentRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ops/alert-test': {
       id: '/api/public/ops/alert-test'
       path: '/api/public/ops/alert-test'
@@ -975,6 +996,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaysCodeRoute: PaysCodeRoute,
   ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
+  ApiPublicJobsDocumentRemindersRoute: ApiPublicJobsDocumentRemindersRoute,
   ApiPublicOpsAlertTestRoute: ApiPublicOpsAlertTestRoute,
   ApiPublicPaymentsCinetpayRoute: ApiPublicPaymentsCinetpayRoute,
   ApiPublicPaymentsWaveRoute: ApiPublicPaymentsWaveRoute,

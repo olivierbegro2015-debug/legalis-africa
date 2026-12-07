@@ -127,3 +127,6 @@
 - [x] Accueil : « Un accompagnement sur mesure » à la place de « Un conseil à votre mesure » (et « Périmètre d’accompagnement sur mesure » dans les offres).
 - [x] Inscription : parcours vérifié sur le site publié (formulaire et service en état de marche, aucune tentative reçue) ; messages d'échec plus précis (mot de passe trop faible, trop de tentatives, adresse non confirmée).
 - [x] Audit lot 2 : titre de niveau 1 sur les écrans « Accès réservé ».
+- [x] 3.4 : relances documentaires du contrôle mensuel — 3, 7 et 14 jours puis arrêt, texte validé par le propriétaire, un e-mail par client et par jour, alerte au cabinet à la dernière ; règles testées, envoi réel non essayé (aucun contrôle mensuel ouvert).
+- [x] 3.4 : rentabilité par client — temps saisis par demande sur la page de tri, grille horaire du propriétaire, marge sur paiements confirmés ; calcul testé, écran non essayé avec un compte du cabinet.
+- [x] Liste SYSCOHADA (21 points) en aide-mémoire sur la page de suivi mensuel du cabinet, invisible du client ; comptes à relire par le cabinet.

@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { template as convocation } from './convocation'
+import { template as documentReminder } from './document-reminder'
 import { template as firmAlert } from './firm-alert'
 import { template as partnerDecision } from './partner-decision'
 
@@ -24,4 +25,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'firm-alert': firmAlert,
   'partner-decision': partnerDecision,
   convocation,
+  'document-reminder': documentReminder,
 }

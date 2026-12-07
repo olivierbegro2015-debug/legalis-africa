@@ -1,3 +1,4 @@
+import { SYSCOHADA_CHECKLIST } from "@/lib/syscohada";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -119,6 +120,30 @@ function Followups() {
           <Button variant="outline" asChild>
             <Link to="/tri">Placer un client en suivi depuis le tri des demandes</Link>
           </Button>
+          <details className="mt-6 text-sm" data-testid="syscohada-checklist">
+            <summary className="cursor-pointer font-medium">
+              Aide-mémoire du cabinet : liste de contrôle SYSCOHADA
+            </summary>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Réservée au cabinet, jamais visible du client. Liste indicative à relire : elle ne remplace pas la
+              revue professionnelle.
+            </p>
+            {SYSCOHADA_CHECKLIST.map((part) => (
+              <div key={part.title} className="mt-4">
+                <h2 className="text-base font-medium">{part.title}</h2>
+                {part.groups.map((g) => (
+                  <div key={g.title} className="mt-3">
+                    <h3 className="text-sm font-medium">{g.title}</h3>
+                    <ul className="mt-1 list-disc space-y-1 ps-5">
+                      {g.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </details>
           {data.controls.length === 0 ? (
             <div className="empty-state mt-6">
               <FolderOpen size={35} />

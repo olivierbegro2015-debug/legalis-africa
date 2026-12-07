@@ -2,6 +2,7 @@ import { MissionExchange } from "@/components/mission-exchange";
 import { FirmPayments } from "@/components/mission-payments";
 import { FirmOverview } from "@/components/firm-overview";
 import { AuditTrail } from "@/components/audit-trail";
+import { MissionTime, Profitability } from "@/components/profitability";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -128,6 +129,7 @@ function Triage() {
             </div>
           </div>
           <FirmOverview missions={data.missions} />
+          <Profitability missions={data.missions} />
           <AuditTrail />
           {data.missions.length === 0 ? (
             <div className="empty-state">
@@ -247,6 +249,7 @@ function TriageRow({ mission, me }: { mission: TriageMission; me: string }) {
         </p>
       ) : null}
       <FirmPayments missionId={mission.id} />
+      <MissionTime missionId={mission.id} />
       <MissionExchange missionId={mission.id} side="cabinet" />
       <div className="mt-4 flex flex-wrap gap-3">
         <Button

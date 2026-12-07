@@ -20,3 +20,5 @@
 - "Ils nous font confiance" shows only `TRUSTED_CLIENTS` (`trusted-clients.ts`): companies named by the owner, with the logo he supplied or the name as text.
 - Assignment: `mission_assignments` holds one responsible reviewer per request; a reviewer can only assign themselves (policy), and `auto_assign_mission` assigns new requests while exactly one reviewer exists. Kept off `missions` so client-readable rows carry no firm-internal data.
 - CinetPay notifications need a valid `x-token` (`validCinetpayToken`, `CINETPAY_SECRET_KEY`) before any lookup, and the provider is offered only with all three keys; the state is still re-asked from CinetPay.
+- Document reminders: one daily managed schedule calls `/api/public/jobs/document-reminders`; the rhythm is pure in `document-reminders.ts`, and the `document_reminders` ledger row is claimed before sending so no reminder goes twice.
+- Profitability (`profitability.ts`): pure, from reviewer-only `time_entries` and the owner's rate grid; margin counts only provider-confirmed payments. The SYSCOHADA checklist (`syscohada.ts`) renders only in the firm's monthly view.
