@@ -46,6 +46,7 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
 import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
+import { Route as ApiPublicOpsAlertTestRouteImport } from './routes/api/public/ops/alert-test'
 import { Route as ApiPublicPaymentsCinetpayRouteImport } from './routes/api/public/payments/cinetpay'
 import { Route as ApiPublicPaymentsWaveRouteImport } from './routes/api/public/payments/wave'
 import { Route as ApiPublicSankofaHealthRouteImport } from './routes/api/public/sankofa/health'
@@ -245,6 +246,11 @@ const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
   path: '/api/documents/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOpsAlertTestRoute = ApiPublicOpsAlertTestRouteImport.update({
+  id: '/api/public/ops/alert-test',
+  path: '/api/public/ops/alert-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsCinetpayRoute =
   ApiPublicPaymentsCinetpayRouteImport.update({
     id: '/api/public/payments/cinetpay',
@@ -315,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
@@ -358,6 +365,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
@@ -404,6 +412,7 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/ops/alert-test': typeof ApiPublicOpsAlertTestRoute
   '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
   '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
@@ -450,6 +459,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
@@ -493,6 +503,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
@@ -538,6 +549,7 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/ops/alert-test'
     | '/api/public/payments/cinetpay'
     | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
@@ -571,6 +583,7 @@ export interface RootRouteChildren {
   PaysCiRoute: typeof PaysCiRoute
   ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
+  ApiPublicOpsAlertTestRoute: typeof ApiPublicOpsAlertTestRoute
   ApiPublicPaymentsCinetpayRoute: typeof ApiPublicPaymentsCinetpayRoute
   ApiPublicPaymentsWaveRoute: typeof ApiPublicPaymentsWaveRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
@@ -840,6 +853,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ops/alert-test': {
+      id: '/api/public/ops/alert-test'
+      path: '/api/public/ops/alert-test'
+      fullPath: '/api/public/ops/alert-test'
+      preLoaderRoute: typeof ApiPublicOpsAlertTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/cinetpay': {
       id: '/api/public/payments/cinetpay'
       path: '/api/public/payments/cinetpay'
@@ -955,6 +975,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaysCiRoute: PaysCiRoute,
   ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
+  ApiPublicOpsAlertTestRoute: ApiPublicOpsAlertTestRoute,
   ApiPublicPaymentsCinetpayRoute: ApiPublicPaymentsCinetpayRoute,
   ApiPublicPaymentsWaveRoute: ApiPublicPaymentsWaveRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,

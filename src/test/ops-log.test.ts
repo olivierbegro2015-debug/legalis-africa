@@ -46,3 +46,17 @@ describe("journal du site", () => {
     expect(isProductionHost("id-preview--6b5abf61-9b04-4953-8a7b-bcbbed1b8415.lovable.app")).toBe(false);
   });
 });
+
+describe("essai d’alerte", () => {
+  it("n’accepte qu’une signature récente faite avec la clé", async () => {
+    const { createHmac } = await import("node:crypto");
+    const { opsSignatureValid } = await import("@/lib/ops-log.server");
+    const now = new Date("2026-12-07T12:00:00Z");
+    const t = String(now.getTime() / 1000);
+    const sign = (secret: string, time: string) => `t=${time},v1=${createHmac("sha256", secret).update(`alert-test:${time}`).digest("hex")}`;
+    expect(opsSignatureValid(sign("clef", t), "clef", now)).toBe(true);
+    expect(opsSignatureValid(sign("autre", t), "clef", now)).toBe(false);
+    expect(opsSignatureValid(sign("clef", String(Number(t) - 900)), "clef", now)).toBe(false);
+    expect(opsSignatureValid("", "clef", now)).toBe(false);
+  });
+});
