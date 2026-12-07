@@ -183,6 +183,13 @@
       "when": 1796642271958,
       "tag": "0025_payment_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796646350081,
+      "tag": "0026_no_self_review",
+      "breakpoints": true
     }
   ]
 }

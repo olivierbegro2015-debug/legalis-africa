@@ -111,8 +111,10 @@ export const decideApplication = createServerFn({ method: "POST" })
       .from("user_roles").select("role").eq("user_id", context.userId).eq("role", "reviewer").maybeSingle();
     if (roleError || !role) throw new Error("Cette décision est réservée au cabinet.");
     const { data: previous, error: readError } = await context.supabase
-      .from("partner_applications").select("status, decided_at").eq("id", data.id).maybeSingle();
+      .from("partner_applications").select("status, decided_at, user_id").eq("id", data.id).maybeSingle();
     if (readError || !previous) throw new Error("La demande de partenariat n’a pas pu être chargée.");
+    // Also refused by the row-level rule: nobody decides on their own request.
+    if (previous.user_id === context.userId) throw new Error("Vous ne pouvez pas décider de votre propre demande.");
     if (previous.status === data.status) return { ok: true, notification: "not_needed" as const };
     let update = context.supabase
       .from("partner_applications")
