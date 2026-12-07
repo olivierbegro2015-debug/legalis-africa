@@ -107,3 +107,4 @@
 - [x] Document « Améliorations prioritaires » : vidéo des tutoriels déjà chargée à la demande (rien à changer) ; contrôle des délais ajouté à la page de tri.
 - [ ] Back-office (3.4), lots suivants : suivi des prospects, affectation des missions, relances documentaires, rentabilité, impayés, rapport mensuel intégré.
 - [ ] Paiement sécurisé : construit (CinetPay et Wave), en attente des clés marchandes du cabinet puis d'un essai en mode test chez chaque prestataire. Adresses de notification à déclarer : /api/public/payments/cinetpay et /api/public/payments/wave.
+- [ ] Wave Business en premier (choix du 7 déc. 2026) : enregistrer la clé d'API et le secret de notification Wave, puis essai en mode test ; CinetPay ensuite.
