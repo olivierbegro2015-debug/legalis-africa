@@ -23,7 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
 import { EcosystemList } from "@/components/ecosystem-list";
-import photo from "@/assets/olivier-begro-serieux.jpg.asset.json";
+import photo from "@/assets/olivier-begro-alliance.jpg.asset.json";
 
 const expertises = [
   {

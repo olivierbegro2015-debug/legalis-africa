@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/catalog";
 import { useT } from "@/lib/i18n-context";
 import { TUTORIALS } from "@/lib/tutorials";
 import guide from "@/assets/guides/guide-utilisation.docx.asset.json";
-import video from "@/assets/videos/tutoriel-legalis-africa.mp4.asset.json";
+import video from "@/assets/videos/tutoriel-legalis-africa-fiscalis.mp4.asset.json";
 import poster from "@/assets/videos/tutoriel-legalis-africa-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/aide")({
@@ -31,7 +31,7 @@ function Help() {
         <div className="container-main max-w-4xl">
           <div className="mb-7" data-testid="tutorial-video">
             <h2 className="mb-2 text-lg font-semibold">{t("Tutoriel vidéo")}</h2>
-            <p className="mb-4">{t("Le site en un peu plus d’une minute, de la création du compte au suivi de vos dossiers. Vidéo en français.")}</p>
+            <p className="mb-4">{t("Le site en une minute et demie, de la création du compte à FISCALIS 360. Vidéo en français.")}</p>
             <video
               className="aspect-video w-full rounded-lg bg-black"
               controls
