@@ -64,4 +64,6 @@ use the editor.
 - Ecosystem platforms are listed from `src/lib/ecosystem.ts` as separate products; a listing never implies a data exchange.
 - A company's legal file (`legal_files`) is written only by its owner and read-only for reviewers; legal dates shown from it come from `annualMeeting` in `legal-file.ts` and are labelled indicative, since the firm confirms them per company form.
 - `/contact` accepts `objet` and `entreprise` search values to prefill a request started from another screen; the request still goes through the normal qualification path.
-- Contract statuses and alerts are derived on each view by `contracts.ts`, never stored or scheduled; labelled indicative.
+- Contract statuses/alerts: derived on view by `contracts.ts`, never stored or scheduled.
+- New tables inherit broad default rights (anon too): end each migration with `REVOKE ALL ... FROM PUBLIC, anon, authenticated` then exact grants.
+- Signed contracts: append-only `contract_documents`, private bucket, served only by `/api/contract-documents/$id`; templates are clause outlines, not legal text.

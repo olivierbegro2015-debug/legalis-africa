@@ -1,15 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
-import { ArrowRight, Plus } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { ArrowRight, FileText, Paperclip, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/catalog";
-import { CONTRACT_KINDS, contractDeadline, DEFAULT_NOTICE_DAYS } from "@/lib/contracts";
+import { supabase } from "@/integrations/supabase/client";
+import { CONTRACT_TEMPLATES } from "@/lib/contract-templates";
+import {
+  CONTRACT_KINDS,
+  contractDeadline,
+  DEFAULT_NOTICE_DAYS,
+  SIGNED_COPY_BUCKET,
+  signedCopyRefusal,
+} from "@/lib/contracts";
+import { documentPath } from "@/lib/mission-exchange";
+import { openPrivateFile } from "@/lib/open-private-file";
 import { contractsOptions } from "@/lib/contracts-queries";
-import { deleteContract, saveContract } from "@/lib/contracts.functions";
+import { deleteContract, recordSignedCopy, saveContract } from "@/lib/contracts.functions";
 import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 
@@ -27,6 +37,7 @@ export const Route = createFileRoute("/_authenticated/contrats")({
 });
 
 type Contract = Awaited<ReturnType<typeof import("@/lib/contracts.functions").listContracts>>[number];
+type Preset = { kind: (typeof CONTRACT_KINDS)[number]; title: string };
 
 function ContractsError() {
   const t = useT();
@@ -48,6 +59,14 @@ function Contracts() {
   const t = useT();
   const { data: contracts } = useSuspenseQuery(contractsOptions());
   const [adding, setAdding] = useState(contracts.length === 0);
+  // Starting from a model opens the form with the model's type and title already filled in.
+  const [preset, setPreset] = useState<Preset | null>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+  const startFromTemplate = (p: Preset) => {
+    setPreset(p);
+    setAdding(true);
+    requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   return (
     <SiteShell>
       <PageBanner
@@ -60,9 +79,17 @@ function Contracts() {
             <ContractCard key={c.id} contract={c} />
           ))}
           {adding ? (
-            <div className="legal-file">
+            <div className="legal-file" ref={formRef}>
               <h2>{t("Ajouter un contrat")}</h2>
-              <ContractForm contract={null} onSaved={() => setAdding(false)} />
+              <ContractForm
+                key={preset?.title ?? "blank"}
+                contract={null}
+                preset={preset}
+                onSaved={() => {
+                  setAdding(false);
+                  setPreset(null);
+                }}
+              />
             </div>
           ) : (
             <Button variant="outline" onClick={() => setAdding(true)}>
@@ -70,6 +97,34 @@ function Contracts() {
               {t("Ajouter un contrat")}
             </Button>
           )}
+          <h2 className="mt-10 text-xl">{t("Modèles de contrats")}</h2>
+          <p className="price-note mb-4">
+            {t("Trames indicatives des clauses à prévoir. Elles ne constituent pas un contrat : le cabinet rédige et valide le texte adapté à votre situation.")}
+          </p>
+          {CONTRACT_TEMPLATES.map((m) => (
+            <details className="contract-template" key={m.title} data-testid={`template-${m.title}`}>
+              <summary>{t(m.title)}</summary>
+              <h3>{t("Clauses à prévoir")}</h3>
+              <ul>
+                {m.clauses.map((c) => (
+                  <li key={c}>{t(c)}</li>
+                ))}
+              </ul>
+              <div className="contract-template-actions">
+                <Button variant="outline" onClick={() => startFromTemplate({ kind: m.kind, title: m.title })}>
+                  {t("Utiliser ce modèle")}
+                </Button>
+                <Button variant="link" asChild>
+                  <Link
+                    to="/contact"
+                    search={{ service: "analyse-contractuelle", objet: `Rédaction — ${m.title}` }}
+                  >
+                    {t("Demander la rédaction au cabinet")}
+                  </Link>
+                </Button>
+              </div>
+            </details>
+          ))}
           <p className="price-note mt-8">
             {t("Repères indicatifs calculés à partir des dates que vous avez saisies. Seul le contrat fait foi ; le cabinet confirme les échéances lors de l’analyse.")}
           </p>
@@ -140,17 +195,20 @@ function ContractCard({ contract: c }: { contract: Contract }) {
           <Button variant="link" onClick={() => setEditing(true)}>
             {t("Modifier le contrat")}
           </Button>
-          <Button
-            variant="link"
-            disabled={removal.isPending}
-            onClick={() => {
-              if (window.confirm(t("Supprimer ce contrat du registre ?"))) removal.mutate();
-            }}
-          >
-            {t("Supprimer")}
-          </Button>
+          {c.contract_documents.length === 0 ? (
+            <Button
+              variant="link"
+              disabled={removal.isPending}
+              onClick={() => {
+                if (window.confirm(t("Supprimer ce contrat du registre ?"))) removal.mutate();
+              }}
+            >
+              {t("Supprimer")}
+            </Button>
+          ) : null}
         </>
       )}
+      <SignedCopies contract={c} />
       <div className="legal-operations mt-3">
         <Link
           to="/contact"
@@ -167,7 +225,97 @@ function ContractCard({ contract: c }: { contract: Contract }) {
   );
 }
 
-function ContractForm({ contract: c, onSaved }: { contract: Contract | null; onSaved: () => void }) {
+/** Signed copies of one contract: private files, added once and never changed or removed. */
+function SignedCopies({ contract: c }: { contract: Contract }) {
+  const t = useT();
+  const lang = useLang();
+  const qc = useQueryClient();
+  const input = useRef<HTMLInputElement>(null);
+  const record = useServerFn(recordSignedCopy);
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      const refusal = signedCopyRefusal(file);
+      if (refusal) throw new Error(refusal);
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) throw new Error("Votre session a expiré. Reconnectez-vous.");
+      const path = documentPath(auth.user.id, c.id, crypto.randomUUID(), file.name);
+      const { error } = await supabase.storage
+        .from(SIGNED_COPY_BUCKET)
+        .upload(path, file, { contentType: file.type });
+      if (error) throw new Error("Le contrat signé n’a pas pu être déposé.");
+      await record({
+        data: {
+          contract_id: c.id,
+          file_name: file.name.slice(0, 200),
+          storage_path: path,
+          size_bytes: file.size,
+          content_type: file.type as never,
+        },
+      });
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["contracts"] });
+      toast.success(t("Contrat signé déposé."));
+    },
+    onError: (e) =>
+      toast.error(t(e instanceof Error ? e.message : "Le contrat signé n’a pas pu être déposé.")),
+  });
+  const open = (id: string, name: string) =>
+    openPrivateFile(`/api/contract-documents/${id}`, name).catch((e: unknown) =>
+      toast.error(t(e instanceof Error ? e.message : "Le document n’a pas pu être ouvert.")),
+    );
+  return (
+    <div className="contract-signed" data-testid="contract-signed">
+      <h3>{t("Contrat signé")}</h3>
+      {c.contract_documents.length === 0 ? (
+        <p className="exchange-note">{t("Aucun contrat signé déposé.")}</p>
+      ) : (
+        <ul className="exchange-documents">
+          {c.contract_documents.map((d) => (
+            <li key={d.id}>
+              <button type="button" onClick={() => open(d.id, d.file_name)}>
+                <FileText />
+                <span>{d.file_name}</span>
+              </button>
+              <small className="exchange-note">
+                {new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "short" }).format(new Date(d.created_at))}
+              </small>
+            </li>
+          ))}
+        </ul>
+      )}
+      <input
+        ref={input}
+        type="file"
+        hidden
+        accept=".pdf,.jpg,.jpeg,.png"
+        aria-label={t("Choisir le contrat signé")}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) upload.mutate(file);
+        }}
+      />
+      <Button variant="outline" size="sm" disabled={upload.isPending} onClick={() => input.current?.click()}>
+        <Paperclip />
+        {t(upload.isPending ? "Dépôt en cours…" : "Déposer le contrat signé")}
+      </Button>
+      <p className="exchange-note">
+        {t("Fichier privé (PDF, JPG ou PNG, 10 Mo au plus) : seuls vous et le cabinet pouvez l’ouvrir. Un dépôt ne peut pas être retiré, et le contrat reste alors au registre.")}
+      </p>
+    </div>
+  );
+}
+
+function ContractForm({
+  contract: c,
+  preset = null,
+  onSaved,
+}: {
+  contract: Contract | null;
+  preset?: Preset | null;
+  onSaved: () => void;
+}) {
   const t = useT();
   const qc = useQueryClient();
   const save = useServerFn(saveContract);
@@ -204,11 +352,11 @@ function ContractForm({ contract: c, onSaved }: { contract: Contract | null; onS
     <form className="form-stack" onSubmit={submit}>
       <label className="field-label">
         {t("Intitulé du contrat")}
-        <input name="title" required maxLength={180} defaultValue={c?.title ?? ""} />
+        <input name="title" required maxLength={180} defaultValue={c?.title ?? preset?.title ?? ""} />
       </label>
       <label className="field-label">
         {t("Type de contrat")}
-        <select name="kind" defaultValue={c?.kind ?? CONTRACT_KINDS[0]}>
+        <select name="kind" defaultValue={c?.kind ?? preset?.kind ?? CONTRACT_KINDS[0]}>
           {CONTRACT_KINDS.map((k) => (
             <option key={k} value={k}>
               {t(k)}

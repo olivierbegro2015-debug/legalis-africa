@@ -50,3 +50,32 @@ describe("actions automatiques tirées du registre", () => {
     ]);
   });
 });
+
+describe("dépôt du contrat signé", () => {
+  it("n’accepte que PDF, JPG ou PNG, non vides, jusqu’à 10 Mo", async () => {
+    const { signedCopyRefusal } = await import("@/lib/contracts");
+    const MB = 1024 * 1024;
+    expect(signedCopyRefusal({ size: 2 * MB, type: "application/pdf" })).toBeNull();
+    expect(signedCopyRefusal({ size: 10 * MB, type: "image/png" })).toBeNull();
+    expect(signedCopyRefusal({ size: 10 * MB + 1, type: "application/pdf" })).toBe("Ce fichier dépasse 10 Mo.");
+    expect(signedCopyRefusal({ size: 0, type: "image/jpeg" })).toBe("Ce fichier est vide.");
+    expect(
+      signedCopyRefusal({
+        size: MB,
+        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      }),
+    ).toBe("Format non accepté. Utilisez un fichier PDF, JPG ou PNG.");
+  });
+});
+
+describe("modèles de contrats", () => {
+  it("chaque modèle correspond à un type du registre et liste ses clauses", async () => {
+    const { CONTRACT_TEMPLATES } = await import("@/lib/contract-templates");
+    const { CONTRACT_KINDS } = await import("@/lib/contracts");
+    expect(CONTRACT_TEMPLATES.length).toBeGreaterThan(0);
+    for (const m of CONTRACT_TEMPLATES) {
+      expect(CONTRACT_KINDS).toContain(m.kind);
+      expect(m.clauses.length).toBeGreaterThanOrEqual(5);
+    }
+  });
+});

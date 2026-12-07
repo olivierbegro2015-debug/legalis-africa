@@ -63,4 +63,6 @@
 - [x] Plan 2.0, module 5 (première partie) — registre des contrats : échéances et préavis calculés (préavis de 90 jours par défaut), demande d’analyse préremplie, vue du cabinet ; essayé avec un client d’essai (la vue du cabinet n’a été essayée que pour le refus d’accès).
 - [x] « Tout automatisé au maximum » pour les contrats : statut calculé seul, alertes de préavis remontées dans les prochaines actions du client ; essayé.
 - [ ] « Tout automatisé au maximum », suite : rappels par e-mail des échéances (adresse d’envoi du cabinet à vérifier), automatismes des modules à venir.
-- [ ] Module 5, suite : modèles de contrats, dépôt du contrat signé dans le registre, signature électronique (prestataire à choisir).
+- [x] Module 5, suite — modèles de contrats (quatre trames de clauses, à faire valider par le cabinet) et dépôt privé du contrat signé (PDF, JPG ou PNG, 10 Mo, sans retrait possible) ; essayé avec deux clients d’essai, un visiteur et un compte cabinet temporaire.
+- [ ] Module 5, reste : texte complet des modèles rédigé par le cabinet, signature électronique (prestataire à choisir).
+- [ ] Droits des tables plus anciennes (profils, demandes, contrôles mensuels, fiches juridiques…) : protégées par les règles par ligne, mais les droits généraux restent larges ; à resserrer comme pour les contrats si le propriétaire le souhaite.

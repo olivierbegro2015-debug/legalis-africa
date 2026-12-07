@@ -2228,3 +2228,37 @@
 .contract-check input {
   width: auto;
 }
+.contract-signed {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 6px;
+}
+.contract-template {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 13px;
+}
+.contract-template summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+}
+.contract-template h3 {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 12px 0 6px;
+}
+.contract-template ul {
+  list-style: disc;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+}
+.contract-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}

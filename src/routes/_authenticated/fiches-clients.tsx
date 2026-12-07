@@ -8,6 +8,8 @@ import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
 import { firmContractsOptions } from "@/lib/contracts-queries";
+import { openPrivateFile } from "@/lib/open-private-file";
+import { toast } from "sonner";
 
 // Internal page of the firm, in French only: the legal files clients keep for their companies.
 export const Route = createFileRoute("/_authenticated/fiches-clients")({
@@ -106,7 +108,7 @@ function FirmLegalFiles() {
           )}
           <h2 className="mt-10 text-lg font-medium">Échéances de contrats des clients</h2>
           <p className="page-intro">
-            Contrats à durée déterminée saisis par les clients. Les dates de préavis sont des repères
+            Contrats à échéance ou avec contrat signé déposé par les clients. Les dates de préavis sont des repères
             calculés sur leurs saisies ; seul le contrat fait foi.
           </p>
           {contracts.length === 0 ? (
@@ -126,6 +128,20 @@ function FirmLegalFiles() {
                       ? ` · Fin le ${day(d.end)} · préavis au plus tard le ${day(d.noticeBy)}`
                       : ""}
                   </p>
+                  {c.contract_documents.map((d) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      className="mt-1 block text-xs text-primary underline"
+                      onClick={() =>
+                        openPrivateFile(`/api/contract-documents/${d.id}`, d.file_name).catch(() =>
+                          toast.error("Le document n’a pas pu être ouvert."),
+                        )
+                      }
+                    >
+                      Contrat signé : {d.file_name}
+                    </button>
+                  ))}
                 </article>
               );
             })

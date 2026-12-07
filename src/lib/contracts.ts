@@ -65,3 +65,19 @@ export function contractActions(
   }
   return actions;
 }
+
+/** Signed copies are kept in their own private store, apart from request documents. */
+export const SIGNED_COPY_BUCKET = "contract-documents";
+export const MAX_SIGNED_COPY_BYTES = 10 * 1024 * 1024;
+/** A signed contract is a final document: only formats that cannot be edited casually are accepted. */
+export const SIGNED_COPY_TYPES = ["application/pdf", "image/jpeg", "image/png"] as const;
+
+/** French reason a signed copy is refused, or null when it can be deposited. */
+export function signedCopyRefusal(file: { size: number; type: string }): string | null {
+  if (!(SIGNED_COPY_TYPES as readonly string[]).includes(file.type)) {
+    return "Format non accepté. Utilisez un fichier PDF, JPG ou PNG.";
+  }
+  if (file.size <= 0) return "Ce fichier est vide.";
+  if (file.size > MAX_SIGNED_COPY_BYTES) return "Ce fichier dépasse 10 Mo.";
+  return null;
+}

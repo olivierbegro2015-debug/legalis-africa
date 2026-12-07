@@ -1,9 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { CONTRACT_KINDS } from "@/lib/contracts";
+import { CONTRACT_KINDS, MAX_SIGNED_COPY_BYTES, SIGNED_COPY_TYPES } from "@/lib/contracts";
 
-const FIELDS = "id, company, title, counterparty, kind, start_date, end_date, notice_days, auto_renewal";
+const FIELDS =
+  "id, company, title, counterparty, kind, start_date, end_date, notice_days, auto_renewal, contract_documents(id, file_name, created_at)";
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
 
 export const listContracts = createServerFn({ method: "GET" })
@@ -69,7 +70,27 @@ export const deleteContract = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Every client's contracts that have an end date, for the firm, read-only. Row-level rules return nothing to anyone else. */
+/** Records a signed copy already placed in the caller's private folder. Row-level rules check the contract is theirs and the folder matches. */
+export const recordSignedCopy = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    z.object({
+      contract_id: z.string().uuid(),
+      file_name: z.string().trim().min(1).max(200),
+      storage_path: z.string().min(10).max(400),
+      size_bytes: z.number().int().positive().max(MAX_SIGNED_COPY_BYTES),
+      content_type: z.enum(SIGNED_COPY_TYPES),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("contract_documents")
+      .insert({ ...data, user_id: context.userId });
+    if (error) throw new Error("Le contrat signé n’a pas pu être déposé.");
+    return { ok: true };
+  });
+
+/** Every client's contracts that have an end date or a signed copy, for the firm, read-only. Row-level rules return nothing to anyone else. */
 export const listFirmContracts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -83,9 +104,8 @@ export const listFirmContracts = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("client_contracts")
       .select(FIELDS)
-      .not("end_date", "is", null)
-      .order("end_date")
+      .order("end_date", { nullsFirst: false })
       .limit(500);
     if (error) throw new Error("Impossible de charger les contrats.");
-    return data;
+    return data.filter((c) => c.end_date !== null || c.contract_documents.length > 0);
   });

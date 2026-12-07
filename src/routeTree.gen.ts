@@ -38,6 +38,7 @@ import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
 import { Route as PaysCiRouteImport } from './routes/pays.ci'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
 import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
 import { Route as ApiPublicSankofaHealthRouteImport } from './routes/api/public/sankofa/health'
 import { Route as ApiPublicSankofaOpenapiRouteImport } from './routes/api/public/sankofa/openapi'
@@ -191,6 +192,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ApiContractDocumentsIdRoute = ApiContractDocumentsIdRouteImport.update({
+  id: '/api/contract-documents/$id',
+  path: '/api/contract-documents/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
   id: '/api/documents/$id',
   path: '/api/documents/$id',
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
@@ -274,6 +281,7 @@ export interface FileRoutesByTo {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
+  '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
@@ -310,6 +318,7 @@ export interface FileRoutesById {
   '/pays/ci': typeof PaysCiRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
+  '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
@@ -346,6 +355,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
+    | '/api/contract-documents/$id'
     | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services'
+    | '/api/contract-documents/$id'
     | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/pays/ci'
     | '/services/$slug'
     | '/services/'
+    | '/api/contract-documents/$id'
     | '/api/documents/$id'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
@@ -441,6 +453,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
   PaysCiRoute: typeof PaysCiRoute
+  ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
@@ -652,6 +665,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/api/contract-documents/$id': {
+      id: '/api/contract-documents/$id'
+      path: '/api/contract-documents/$id'
+      fullPath: '/api/contract-documents/$id'
+      preLoaderRoute: typeof ApiContractDocumentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/documents/$id': {
       id: '/api/documents/$id'
       path: '/api/documents/$id'
@@ -741,6 +761,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAssistantRoute: ApiAssistantRoute,
   PaysCiRoute: PaysCiRoute,
+  ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,

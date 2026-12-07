@@ -60,6 +60,48 @@ export type Database = {
         }
         Relationships: []
       }
+      contract_documents: {
+        Row: {
+          content_type: string
+          contract_id: string
+          created_at: string
+          file_name: string
+          id: string
+          size_bytes: number
+          storage_path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_type: string
+          contract_id: string
+          created_at?: string
+          file_name: string
+          id?: string
+          size_bytes: number
+          storage_path: string
+          user_id?: string
+        }
+        Update: {
+          content_type?: string
+          contract_id?: string
+          created_at?: string
+          file_name?: string
+          id?: string
+          size_bytes?: number
+          storage_path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_documents_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "client_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_files: {
         Row: {
           company: string
