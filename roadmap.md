@@ -109,3 +109,9 @@
 - [ ] Paiement sécurisé : construit (CinetPay et Wave), en attente des clés marchandes du cabinet puis d'un essai en mode test chez chaque prestataire. Adresses de notification à déclarer : /api/public/payments/cinetpay et /api/public/payments/wave.
 - [x] Wave Business : clés enregistrées, ouverture de la page de paiement Wave vérifiée sans payer (7 déc. 2026).
 - [ ] Wave : publier, déclarer l'adresse de notification dans le portail Wave, puis un vrai paiement d'essai par le propriétaire. CinetPay ensuite.
+- [x] Journal structuré des erreurs et alertes e-mail sans donnée sensible ; essai d'alerte protégé par une clé dédiée.
+- [x] Sécurité : nul ne valide sa propre demande de partenariat ni sa propre déclaration fiscale (analyse approfondie du 7 déc. 2026).
+- [x] Document « Améliorations prioritaires » 3.1 et 3.2 : liens SANKOFA ONE / E-DFE, robots et plan du site recontrôlés ; prestations, tarifs, diagnostic et contact ouverts sans compte ; récupération de compte en place.
+- [x] 3.4 : rapport du mois et paiements en attente sur la page de tri (calculés sur les lignes réelles) ; essayé avec un compte et un dossier temporaires, supprimés.
+- [ ] 3.4, suite : suivi des prospects, affectation des missions, relances documentaires, rentabilité par client, rapport intégré juridique/fiscal/comptable/RH — règles du cabinet nécessaires (équipe, texte des relances, coûts horaires).
+- [ ] 3.3, suite : plusieurs entreprises par compte avec dossiers séparés, contrôles comptables SYSCOHADA, documents RH des salariés — contenus métier à valider par le cabinet.
