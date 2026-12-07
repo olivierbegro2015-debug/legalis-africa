@@ -90,9 +90,9 @@
 - [x] Présentation Google : LEGALIS AFRICA est un « cabinet d’accompagnement juridique, fiscal et comptable », jamais un « cabinet de conseil ».
 - [x] Écosystème : « E-DFE » au lieu de « E-DFE AFRICA ».
 - [x] FISCALIS 360 : module de conformité fiscale dans l'espace client (échéances calculées, alertes au tableau de bord, dossier de pièces, vérification par le cabinet), en cinq langues, tutoriel et guide Word mis à jour ; essayé avec un client d'essai côté client et côté cabinet. Rappels fiscaux par e-mail : pas encore.
-- [ ] Tutoriel vidéo : plan approuvé avec voix off française (ElevenLabs refusé par le propriétaire : voix OpenAI) ; réalisation lancée le 7 déc. 2026 (captures dans les Fichiers, dossier videos/captures) ; reste à l'ajouter en haut de la page « Tutoriels » puis publier.
+- [x] Tutoriel vidéo (78 s, voix off française OpenAI, captures réelles avec données fictives) en haut de la page « Tutoriels » ; fichier dans les Fichiers (videos/tutoriel-legalis-africa.mp4).
 - [x] Mention « Edit with Lovable » masquée sur le site publié (7 déc. 2026).
 - [x] WhatsApp : bouton de discussion vers le 07 77 34 61 36 (choix du propriétaire ; pas de messages automatiques).
-- [ ] Hors connexion : pages déjà ouvertes consultables sans réseau sur le site publié ; à vérifier après publication.
+- [x] Hors connexion : en ligne sur legalisafrica1.com (pages déjà ouvertes consultables sans réseau) ; lecture sans réseau non essayée sur un vrai téléphone.
 - [ ] Boutiques d'applications (App Store / Google Play) : pas possible dans ce projet ; le site s'installe depuis le navigateur.
 - [ ] USSD : nécessite un code USSD attribué par un opérateur ou un agrégateur (contrat du cabinet) ; rien à construire avant.
