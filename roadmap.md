@@ -89,4 +89,5 @@
 - [x] Tutoriels : page « Tutoriels » en cinq langues et guide Word (français) à télécharger.
 - [ ] Tutoriel vidéo : plan à faire approuver par le propriétaire, puis réalisation et ajout à la page « Tutoriels ».
 - [x] Présentation Google : LEGALIS AFRICA est un « cabinet d’accompagnement juridique, fiscal et comptable », jamais un « cabinet de conseil ».
-- [ ] Écosystème : écrire « E-DFE » au lieu de « E-DFE AFRICA » ; FISCALIS 360 à intégrer à LEGALIS AFRICA (portée à préciser avec le propriétaire).
+- [x] Écosystème : « E-DFE » au lieu de « E-DFE AFRICA ».
+- [ ] FISCALIS 360 à intégrer à LEGALIS AFRICA : en attente de la réponse du propriétaire sur la forme voulue.
