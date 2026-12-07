@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useT } from "@/lib/i18n-context";
 import { ecosystem } from "@/lib/ecosystem";
 
@@ -15,9 +15,14 @@ export function EcosystemList() {
             <Link to={e.to}>
               {t("Découvrir la solution")} <ArrowRight />
             </Link>
-          ) : (
+          ) : e.href ? null : (
             <span>{t("Plateforme distincte")}</span>
           )}
+          {e.href ? (
+            <a href={e.href} target="_blank" rel="noopener noreferrer" data-testid={`open-${e.name}`}>
+              {t("Ouvrir le site")} {e.name} <ArrowUpRight />
+            </a>
+          ) : null}
         </article>
       ))}
     </div>

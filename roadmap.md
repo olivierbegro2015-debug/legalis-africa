@@ -97,3 +97,4 @@
 - [x] Hors connexion : en ligne sur legalisafrica1.com (pages déjà ouvertes consultables sans réseau) ; lecture sans réseau non essayée sur un vrai téléphone.
 - [ ] Boutiques d'applications (App Store / Google Play) : pas possible dans ce projet ; le site s'installe depuis le navigateur.
 - [ ] USSD : nécessite un code USSD attribué par un opérateur ou un agrégateur (contrat du cabinet) ; rien à construire avant.
+- [ ] Portrait d'accueil : ajouter une alliance au doigt, visage et pose inchangés.

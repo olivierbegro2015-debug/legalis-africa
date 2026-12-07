@@ -1,3 +1,4 @@
+import { EDFE_URL } from "@/lib/ecosystem";
 import { useT } from "@/lib/i18n-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -167,7 +168,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="footer-bottom">
             <span>{t("© 2026 LEGALIS AFRICA. Tous droits réservés.")}</span>
             <span>
-              {t("Côte d’Ivoire · Expertise OHADA ·")}{" "}<Link to="/sankofa-one">{t("Découvrir SANKOFA ONE")}</Link>
+              {t("Côte d’Ivoire · Expertise OHADA ·")}{" "}<Link to="/sankofa-one">{t("Découvrir SANKOFA ONE")}</Link>{" · "}
+              <a href={EDFE_URL} target="_blank" rel="noopener noreferrer">E-DFE</a>
             </span>
           </div>
         </div>
