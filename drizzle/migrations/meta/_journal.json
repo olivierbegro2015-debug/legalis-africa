@@ -127,6 +127,13 @@
       "when": 1796625919331,
       "tag": "0017_governance_decisions",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796626312554,
+      "tag": "0018_governance_convocations",
+      "breakpoints": true
     }
   ]
 }

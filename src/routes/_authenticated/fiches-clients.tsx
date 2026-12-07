@@ -8,7 +8,7 @@ import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
 import { firmContractsOptions } from "@/lib/contracts-queries";
-import { decisionStatus } from "@/lib/governance";
+import { convocationStatus, decisionStatus } from "@/lib/governance";
 import { firmDecisionsOptions } from "@/lib/governance-queries";
 import { openPrivateFile } from "@/lib/open-private-file";
 import { toast } from "sonner";
@@ -168,7 +168,9 @@ function FirmLegalFiles() {
             decisions.map((d) => (
               <article className="border-b border-border py-4" key={d.id} data-testid="firm-decision">
                 <h3 className="text-sm font-medium">
-                  {d.title} · {d.kind} · {decisionStatus(d.decision_date, d.minutes_done, new Date())}
+                  {d.title} · {d.kind} · {[decisionStatus(d.decision_date, d.minutes_done, new Date()), convocationStatus(d, new Date())]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {d.company || "Entreprise non renseignée"} · {day(new Date(`${d.decision_date}T00:00:00Z`))}

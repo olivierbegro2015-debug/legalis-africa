@@ -3,7 +3,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { DECISION_KINDS } from "@/lib/governance";
 
-const FIELDS = "id, company, kind, title, decision_date, minutes_done";
+const FIELDS =
+  "id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on";
 
 export const listDecisions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -28,6 +29,11 @@ export const saveDecision = createServerFn({ method: "POST" })
       title: z.string().trim().min(1).max(180),
       decision_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       minutes_done: z.boolean(),
+      meeting_time: z.string().regex(/^(\d{2}:\d{2})?$/),
+      meeting_place: z.string().trim().max(240),
+      agenda: z.string().trim().max(3000),
+      convener: z.string().trim().max(180),
+      convocation_sent_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
     }),
   )
   .handler(async ({ data, context }) => {

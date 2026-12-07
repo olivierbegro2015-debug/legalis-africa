@@ -156,11 +156,16 @@ export type Database = {
       }
       governance_decisions: {
         Row: {
+          agenda: string
           company: string
+          convener: string
+          convocation_sent_on: string | null
           created_at: string
           decision_date: string
           id: string
           kind: string
+          meeting_place: string
+          meeting_time: string
           minutes_done: boolean
           title: string
           updated_at: string
@@ -168,22 +173,32 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          agenda?: string
           company?: string
+          convener?: string
+          convocation_sent_on?: string | null
           created_at?: string
           decision_date: string
           id?: string
           kind: string
+          meeting_place?: string
+          meeting_time?: string
           minutes_done?: boolean
           title: string
           updated_at?: string
           user_id?: string
         }
         Update: {
+          agenda?: string
           company?: string
+          convener?: string
+          convocation_sent_on?: string | null
           created_at?: string
           decision_date?: string
           id?: string
           kind?: string
+          meeting_place?: string
+          meeting_time?: string
           minutes_done?: boolean
           title?: string
           updated_at?: string

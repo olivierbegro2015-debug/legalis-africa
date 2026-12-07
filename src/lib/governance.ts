@@ -11,6 +11,18 @@ export const DECISION_KINDS = [
 /** A meeting this close is flagged so it can be prepared. */
 export const PREPARE_DAYS = 30;
 
+/**
+ * Days before a meeting by which its notice should have gone out. An indicative marker only:
+ * the firm confirms the real notice period for the company's form and articles.
+ */
+export const CONVOCATION_DAYS = 15;
+
+const CONVENED = new Set<string>([DECISION_KINDS[0], DECISION_KINDS[1], DECISION_KINDS[4]]);
+/** Meetings that people are called to; a sole partner's or a manager's decision has no notice. */
+export const needsConvocation = (kind: string) => CONVENED.has(kind);
+
+export type ConvocationStatus = "Convocation envoyée" | "Convocation à envoyer" | "Repère d’envoi dépassé";
+
 export type DecisionStatus = "Réunion à venir" | "Procès-verbal à établir" | "Procès-verbal établi";
 
 const DAY = 86_400_000;
@@ -24,9 +36,33 @@ export function decisionStatus(decisionDate: string, minutesDone: boolean, today
     : "Procès-verbal à établir";
 }
 
-/** What the client should do next about their decisions: prepare a meeting coming up, or have missing minutes drawn up. */
+/** The indicative day by which the notice of a meeting should be sent. */
+export const convocationDeadline = (decisionDate: string) =>
+  new Date(new Date(`${decisionDate}T00:00:00Z`).getTime() - CONVOCATION_DAYS * DAY);
+
+/** Where the notice of a meeting stands, from the dates alone. None when the decision has no notice or the meeting is past. */
+export function convocationStatus(
+  d: { kind: string; decision_date: string; minutes_done: boolean; convocation_sent_on: string | null },
+  today: Date,
+): ConvocationStatus | null {
+  if (!needsConvocation(d.kind)) return null;
+  if (d.convocation_sent_on) return "Convocation envoyée";
+  if (decisionStatus(d.decision_date, d.minutes_done, today) !== "Réunion à venir") return null;
+  return convocationDeadline(d.decision_date).getTime() < utcDay(today)
+    ? "Repère d’envoi dépassé"
+    : "Convocation à envoyer";
+}
+
+/** What the client should do next about their decisions: send a notice, prepare a meeting coming up, or have missing minutes drawn up. */
 export function governanceActions(
-  decisions: { id: string; title: string; decision_date: string; minutes_done: boolean }[],
+  decisions: {
+    id: string;
+    title: string;
+    kind: string;
+    decision_date: string;
+    minutes_done: boolean;
+    convocation_sent_on: string | null;
+  }[],
   today: Date,
 ): { key: string; kind: string; detail: string; date: Date }[] {
   const actions = [];
@@ -36,7 +72,13 @@ export function governanceActions(
     if (status === "Procès-verbal à établir") {
       actions.push({ key: d.id, kind: "Procès-verbal à établir", detail: d.title, date });
     } else if (status === "Réunion à venir" && date.getTime() - utcDay(today) <= PREPARE_DAYS * DAY) {
-      actions.push({ key: d.id, kind: "Réunion à préparer", detail: d.title, date });
+      // The notice comes first: once it is recorded as sent, the meeting itself is what remains to prepare.
+      const notice = convocationStatus(d, today);
+      if (notice && notice !== "Convocation envoyée") {
+        actions.push({ key: d.id, kind: "Convocation à envoyer", detail: d.title, date: convocationDeadline(d.decision_date) });
+      } else {
+        actions.push({ key: d.id, kind: "Réunion à préparer", detail: d.title, date });
+      }
     }
   }
   return actions;

@@ -2264,6 +2264,19 @@
   display: grid;
   gap: 4px;
 }
+.draft-text {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--muted);
+  border-radius: 6px;
+  padding: 14px;
+  margin-top: 10px;
+  max-height: 420px;
+  overflow: auto;
+  text-align: start;
+}
 .contract-template-actions {
   display: flex;
   flex-wrap: wrap;

@@ -7,7 +7,16 @@ import { toast } from "sonner";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/catalog";
-import { DECISION_KINDS, decisionStatus } from "@/lib/governance";
+import { downloadText } from "@/lib/download-text";
+import {
+  CONVOCATION_DAYS,
+  convocationDeadline,
+  convocationStatus,
+  DECISION_KINDS,
+  decisionStatus,
+  needsConvocation,
+} from "@/lib/governance";
+import { convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
 import { decisionsOptions } from "@/lib/governance-queries";
 import { deleteDecision, saveDecision } from "@/lib/governance.functions";
 import { localeOf } from "@/lib/i18n";
@@ -48,6 +57,12 @@ function Governance() {
   const t = useT();
   const { data: decisions } = useSuspenseQuery(decisionsOptions());
   const [adding, setAdding] = useState(decisions.length === 0);
+  const [presetKind, setPresetKind] = useState<string>(DECISION_KINDS[0]);
+  const startFromTemplate = (kind: string) => {
+    setPresetKind(kind);
+    setAdding(true);
+    requestAnimationFrame(() => document.getElementById("nouvelle-decision")?.scrollIntoView({ behavior: "smooth" }));
+  };
   return (
     <SiteShell>
       <PageBanner
@@ -60,9 +75,9 @@ function Governance() {
             <DecisionCard key={d.id} decision={d} />
           ))}
           {adding ? (
-            <div className="legal-file">
+            <div className="legal-file" id="nouvelle-decision">
               <h2>{t("Ajouter une décision")}</h2>
-              <DecisionForm decision={null} onSaved={() => setAdding(false)} />
+              <DecisionForm key={presetKind} decision={null} kind={presetKind} onSaved={() => setAdding(false)} />
             </div>
           ) : (
             <Button variant="outline" onClick={() => setAdding(true)}>
@@ -70,7 +85,35 @@ function Governance() {
               {t("Ajouter une décision")}
             </Button>
           )}
+          <h2 className="mt-10 text-lg font-medium">{t("Modèles de procès-verbaux")}</h2>
+          {MINUTES_TEMPLATES.map((m) => (
+            <details className="contract-template" key={m.kind} data-testid={`minutes-template-${m.kind}`}>
+              <summary>{t(m.kind)}</summary>
+              <h3>{t("Rubriques à prévoir")}</h3>
+              <ul>
+                {m.sections.map((section) => (
+                  <li key={section}>{t(section)}</li>
+                ))}
+              </ul>
+              <div className="contract-template-actions">
+                <Button variant="outline" onClick={() => startFromTemplate(m.kind)}>
+                  {t("Utiliser ce modèle")}
+                </Button>
+                <Button variant="link" asChild>
+                  <Link to="/contact" search={{ service: "gouvernance-ohada", objet: `Procès-verbal — ${m.kind}` }}>
+                    {t("Demander la rédaction au cabinet")}
+                  </Link>
+                </Button>
+              </div>
+            </details>
+          ))}
           <p className="price-note mt-8">
+            {t("Les projets de convocation et les trames de procès-verbaux sont préremplis à partir de vos saisies, en français. Ils sont indicatifs : le cabinet les rédige et les valide selon la forme et les statuts de votre société avant tout envoi ou signature.")}
+          </p>
+          <p className="price-note">
+            {t("Le repère d’envoi de la convocation ({n} jours avant la réunion) est indicatif ; la forme ou les statuts de la société peuvent prévoir un autre délai.").replace("{n}", String(CONVOCATION_DAYS))}
+          </p>
+          <p className="price-note">
             {t("Ce registre est un outil de suivi tenu à partir de vos saisies. Il ne remplace pas les registres légaux ni les procès-verbaux signés, que le cabinet établit et valide.")}
           </p>
           <Button variant="link" asChild>
@@ -107,10 +150,26 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
     },
     onError: () => toast.error(t("La décision n’a pas pu être enregistrée.")),
   });
+  const sent = useMutation({
+    mutationFn: () =>
+      save({
+        data: {
+          ...d,
+          kind: d.kind as (typeof DECISION_KINDS)[number],
+          convocation_sent_on: new Date().toISOString().slice(0, 10),
+        },
+      }),
+    onSuccess: async () => {
+      await done();
+      toast.success(t("Décision enregistrée."));
+    },
+    onError: () => toast.error(t("La décision n’a pas pu être enregistrée.")),
+  });
   const status = decisionStatus(d.decision_date, d.minutes_done, new Date());
-  const day = new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${d.decision_date}T00:00:00Z`),
-  );
+  const notice = convocationStatus(d, new Date());
+  const format = (date: Date) =>
+    new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "long", timeZone: "UTC" }).format(date);
+  const day = format(new Date(`${d.decision_date}T00:00:00Z`));
   return (
     <article className="legal-file" data-testid={`decision-${d.title}`}>
       <header>
@@ -136,7 +195,23 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
               <dt>{t("Entreprise")}</dt>
               <dd>{d.company || t("Non renseigné")}</dd>
             </div>
+            {notice ? (
+              <div>
+                <dt>{t("Convocation")}</dt>
+                <dd data-testid="convocation-status">
+                  {t(notice)} ·{" "}
+                  {d.convocation_sent_on
+                    ? format(new Date(`${d.convocation_sent_on}T00:00:00Z`))
+                    : `${t("repère indicatif")} : ${format(convocationDeadline(d.decision_date))}`}
+                </dd>
+              </div>
+            ) : null}
           </dl>
+          {notice && notice !== "Convocation envoyée" ? (
+            <Button variant="link" disabled={sent.isPending} onClick={() => sent.mutate()}>
+              {t("La convocation est envoyée")}
+            </Button>
+          ) : null}
           {status === "Procès-verbal à établir" ? (
             <Button variant="link" disabled={minutes.isPending} onClick={() => minutes.mutate()}>
               {t("Le procès-verbal est établi")}
@@ -156,6 +231,12 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
           </Button>
         </>
       )}
+      {!editing && needsConvocation(d.kind) && status === "Réunion à venir" ? (
+        <DraftDocument title="Projet de convocation" text={convocationDraft(d)} file="projet-convocation.txt" />
+      ) : null}
+      {!editing && status !== "Procès-verbal établi" ? (
+        <DraftDocument title="Trame de procès-verbal" text={minutesDraft(d)} file="trame-proces-verbal.txt" />
+      ) : null}
       {status !== "Procès-verbal établi" ? (
         <div className="legal-operations mt-3">
           <Link
@@ -175,7 +256,44 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
   );
 }
 
-function DecisionForm({ decision: d, onSaved }: { decision: Decision | null; onSaved: () => void }) {
+/** A prefilled draft the client can read, copy or save; it is rebuilt from the register each time, never stored. */
+function DraftDocument({ title, text, file }: { title: string; text: string; file: string }) {
+  const t = useT();
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(t("Texte copié."));
+    } catch {
+      toast.error(t("Le texte n’a pas pu être copié."));
+    }
+  };
+  return (
+    <details className="contract-template" data-testid={`draft-${title}`}>
+      <summary>{t(title)}</summary>
+      <pre className="draft-text" lang="fr" dir="ltr">
+        {text}
+      </pre>
+      <div className="contract-template-actions">
+        <Button variant="outline" onClick={copy}>
+          {t("Copier le texte")}
+        </Button>
+        <Button variant="outline" onClick={() => void downloadText(text, file)}>
+          {t("Télécharger")}
+        </Button>
+      </div>
+    </details>
+  );
+}
+
+function DecisionForm({
+  decision: d,
+  kind,
+  onSaved,
+}: {
+  decision: Decision | null;
+  kind?: string;
+  onSaved: () => void;
+}) {
   const t = useT();
   const qc = useQueryClient();
   const save = useServerFn(saveDecision);
@@ -190,6 +308,11 @@ function DecisionForm({ decision: d, onSaved }: { decision: Decision | null; onS
           title: text("title"),
           decision_date: text("decision_date"),
           minutes_done: f.get("minutes_done") === "on",
+          meeting_time: text("meeting_time").slice(0, 5),
+          meeting_place: text("meeting_place"),
+          agenda: text("agenda"),
+          convener: text("convener"),
+          convocation_sent_on: text("convocation_sent_on") || null,
         },
       });
     },
@@ -212,7 +335,7 @@ function DecisionForm({ decision: d, onSaved }: { decision: Decision | null; onS
       </label>
       <label className="field-label">
         {t("Type de décision")}
-        <select name="kind" defaultValue={d?.kind ?? DECISION_KINDS[0]}>
+        <select name="kind" defaultValue={d?.kind ?? kind ?? DECISION_KINDS[0]}>
           {DECISION_KINDS.map((k) => (
             <option key={k} value={k}>
               {t(k)}
@@ -227,6 +350,26 @@ function DecisionForm({ decision: d, onSaved }: { decision: Decision | null; onS
       <label className="field-label">
         {t("Entreprise")}
         <input name="company" maxLength={180} defaultValue={d?.company ?? ""} />
+      </label>
+      <label className="field-label">
+        {t("Heure de la réunion")}
+        <input name="meeting_time" type="time" defaultValue={d?.meeting_time ?? ""} />
+      </label>
+      <label className="field-label">
+        {t("Lieu de la réunion")}
+        <input name="meeting_place" maxLength={240} defaultValue={d?.meeting_place ?? ""} />
+      </label>
+      <label className="field-label">
+        {t("Ordre du jour (un point par ligne)")}
+        <textarea name="agenda" rows={4} maxLength={3000} defaultValue={d?.agenda ?? ""} />
+      </label>
+      <label className="field-label">
+        {t("Convocation faite par (nom et qualité)")}
+        <input name="convener" maxLength={180} defaultValue={d?.convener ?? ""} />
+      </label>
+      <label className="field-label">
+        {t("Convocation envoyée le")}
+        <input name="convocation_sent_on" type="date" defaultValue={d?.convocation_sent_on ?? ""} />
       </label>
       <label className="contract-check">
         <input name="minutes_done" type="checkbox" defaultChecked={d?.minutes_done ?? false} />
