@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Home } from "@/components/home";
 import { pageHead } from "@/lib/catalog";
+import { COMPANY } from "@/lib/legal";
 import photo from "@/assets/droit-technologie-afrique.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
@@ -11,8 +12,8 @@ export const Route = createFileRoute("/")({
       ...head,
       meta: [
         ...head.meta,
-        { property: "og:image", content: photo.url },
-        { name: "twitter:image", content: photo.url },
+        { property: "og:image", content: new URL(photo.url, COMPANY.site).href },
+        { name: "twitter:image", content: new URL(photo.url, COMPANY.site).href },
       ],
       scripts: [
         {
