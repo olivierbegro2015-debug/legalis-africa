@@ -98,3 +98,4 @@
 - [ ] Boutiques d'applications (App Store / Google Play) : pas possible dans ce projet ; le site s'installe depuis le navigateur.
 - [ ] USSD : nécessite un code USSD attribué par un opérateur ou un agrégateur (contrat du cabinet) ; rien à construire avant.
 - [x] Portrait d'accueil : alliance ajoutée à l'annulaire, visage et pose inchangés.
+- [ ] Tutoriel vidéo : reprise en cours (section « Pièces fiscales » entière, accueil avec l'alliance) ; à la livraison, contrôler, remplacer la vidéo de la page « Tutoriels » puis publier.
