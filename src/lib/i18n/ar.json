@@ -1000,5 +1000,14 @@
   "Conditions des offres": "شروط العروض",
   "Les montants affichés sont des prix de départ ; le prix définitif figure dans le devis.": "المبالغ المعروضة أسعار ابتدائية؛ السعر النهائي يرد في عرض الأسعار.",
   "Le devis précise le périmètre, les volumes, la fréquence, la durée et les exclusions.": "يحدد عرض الأسعار النطاق والأحجام والوتيرة والمدة والاستثناءات.",
-  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "الرسوم الرسمية المحتملة تُذكر في عرض الأسعار، إضافةً إلى الأتعاب."
+  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "الرسوم الرسمية المحتملة تُذكر في عرض الأسعار، إضافةً إلى الأتعاب.",
+  "Payer par Mobile Money ou carte (CinetPay)": "الدفع عبر Mobile Money أو البطاقة (CinetPay)",
+  "Payer avec Wave": "الدفع عبر Wave",
+  "Paiement confirmé": "تم تأكيد الدفع",
+  "Le paiement n’a pas pu être préparé.": "تعذّر تجهيز الدفع.",
+  "Le paiement en ligne n’est pas encore activé. Le cabinet vous indiquera comment régler ce montant.": "الدفع عبر الإنترنت غير مفعّل بعد. سيخبرك المكتب بطريقة تسديد هذا المبلغ.",
+  "Vous payez sur la page sécurisée du prestataire. Le paiement n’apparaît ici qu’après sa confirmation.": "تدفع على الصفحة الآمنة لمزوّد الخدمة. لا يظهر الدفع هنا إلا بعد تأكيده.",
+  "Ce moyen de paiement n’est pas activé.": "وسيلة الدفع هذه غير مفعّلة.",
+  "Le prestataire de paiement n’a pas répondu. Réessayez plus tard.": "لم يستجب مزوّد الدفع. حاول لاحقًا.",
+  "Ce paiement n’est plus à régler.": "هذا الدفع لم يعد مستحقًا."
 }

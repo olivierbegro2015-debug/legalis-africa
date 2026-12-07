@@ -1000,5 +1000,14 @@
   "Conditions des offres": "Terms of the plans",
   "Les montants affichés sont des prix de départ ; le prix définitif figure dans le devis.": "The amounts shown are starting prices; the final price is set out in the quotation.",
   "Le devis précise le périmètre, les volumes, la fréquence, la durée et les exclusions.": "The quotation sets out the scope, volumes, frequency, duration and exclusions.",
-  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "Any official fees are shown in the quotation, in addition to the firm’s fees."
+  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "Any official fees are shown in the quotation, in addition to the firm’s fees.",
+  "Payer par Mobile Money ou carte (CinetPay)": "Pay by Mobile Money or card (CinetPay)",
+  "Payer avec Wave": "Pay with Wave",
+  "Paiement confirmé": "Payment confirmed",
+  "Le paiement n’a pas pu être préparé.": "The payment could not be prepared.",
+  "Le paiement en ligne n’est pas encore activé. Le cabinet vous indiquera comment régler ce montant.": "Online payment is not yet enabled. The firm will tell you how to settle this amount.",
+  "Vous payez sur la page sécurisée du prestataire. Le paiement n’apparaît ici qu’après sa confirmation.": "You pay on the provider’s secure page. The payment appears here only once it is confirmed.",
+  "Ce moyen de paiement n’est pas activé.": "This payment method is not enabled.",
+  "Le prestataire de paiement n’a pas répondu. Réessayez plus tard.": "The payment provider did not respond. Please try again later.",
+  "Ce paiement n’est plus à régler.": "This payment is no longer due."
 }

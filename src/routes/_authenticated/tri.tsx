@@ -1,4 +1,5 @@
 import { MissionExchange } from "@/components/mission-exchange";
+import { FirmPayments } from "@/components/mission-payments";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -223,6 +224,7 @@ function TriageRow({ mission }: { mission: TriageMission }) {
           — à confirmer au client par message
         </p>
       ) : null}
+      <FirmPayments missionId={mission.id} />
       <MissionExchange missionId={mission.id} side="cabinet" />
       <div className="mt-4 flex flex-wrap gap-3">
         <Button

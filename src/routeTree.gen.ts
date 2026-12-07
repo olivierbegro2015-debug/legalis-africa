@@ -46,6 +46,8 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
 import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
+import { Route as ApiPublicPaymentsCinetpayRouteImport } from './routes/api/public/payments/cinetpay'
+import { Route as ApiPublicPaymentsWaveRouteImport } from './routes/api/public/payments/wave'
 import { Route as ApiPublicSankofaHealthRouteImport } from './routes/api/public/sankofa/health'
 import { Route as ApiPublicSankofaOpenapiRouteImport } from './routes/api/public/sankofa/openapi'
 import { Route as ApiPublicSankofaWebhookRouteImport } from './routes/api/public/sankofa/webhook'
@@ -243,6 +245,17 @@ const ApiDocumentsIdRoute = ApiDocumentsIdRouteImport.update({
   path: '/api/documents/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsCinetpayRoute =
+  ApiPublicPaymentsCinetpayRouteImport.update({
+    id: '/api/public/payments/cinetpay',
+    path: '/api/public/payments/cinetpay',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPaymentsWaveRoute = ApiPublicPaymentsWaveRouteImport.update({
+  id: '/api/public/payments/wave',
+  path: '/api/public/payments/wave',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSankofaHealthRoute = ApiPublicSankofaHealthRouteImport.update({
   id: '/api/public/sankofa/health',
   path: '/api/public/sankofa/health',
@@ -302,6 +315,8 @@ export interface FileRoutesByFullPath {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
+  '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -343,6 +358,8 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
+  '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -387,6 +404,8 @@ export interface FileRoutesById {
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
   '/api/documents/$id': typeof ApiDocumentsIdRoute
+  '/api/public/payments/cinetpay': typeof ApiPublicPaymentsCinetpayRoute
+  '/api/public/payments/wave': typeof ApiPublicPaymentsWaveRoute
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
@@ -431,6 +450,8 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/payments/cinetpay'
+    | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -472,6 +493,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/payments/cinetpay'
+    | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -515,6 +538,8 @@ export interface FileRouteTypes {
     | '/services/'
     | '/api/contract-documents/$id'
     | '/api/documents/$id'
+    | '/api/public/payments/cinetpay'
+    | '/api/public/payments/wave'
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
@@ -546,6 +571,8 @@ export interface RootRouteChildren {
   PaysCiRoute: typeof PaysCiRoute
   ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
+  ApiPublicPaymentsCinetpayRoute: typeof ApiPublicPaymentsCinetpayRoute
+  ApiPublicPaymentsWaveRoute: typeof ApiPublicPaymentsWaveRoute
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
   ApiPublicSankofaWebhookRoute: typeof ApiPublicSankofaWebhookRoute
@@ -813,6 +840,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDocumentsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/cinetpay': {
+      id: '/api/public/payments/cinetpay'
+      path: '/api/public/payments/cinetpay'
+      fullPath: '/api/public/payments/cinetpay'
+      preLoaderRoute: typeof ApiPublicPaymentsCinetpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/wave': {
+      id: '/api/public/payments/wave'
+      path: '/api/public/payments/wave'
+      fullPath: '/api/public/payments/wave'
+      preLoaderRoute: typeof ApiPublicPaymentsWaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sankofa/health': {
       id: '/api/public/sankofa/health'
       path: '/api/public/sankofa/health'
@@ -914,6 +955,8 @@ const rootRouteChildren: RootRouteChildren = {
   PaysCiRoute: PaysCiRoute,
   ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
+  ApiPublicPaymentsCinetpayRoute: ApiPublicPaymentsCinetpayRoute,
+  ApiPublicPaymentsWaveRoute: ApiPublicPaymentsWaveRoute,
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,
   ApiPublicSankofaWebhookRoute: ApiPublicSankofaWebhookRoute,

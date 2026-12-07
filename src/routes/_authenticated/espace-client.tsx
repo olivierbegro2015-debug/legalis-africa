@@ -18,6 +18,7 @@ import {
 import { fiscalActions } from "@/lib/fiscalis";
 import { fiscalOptions } from "@/lib/fiscalis-queries";
 import { MissionExchange } from "@/components/mission-exchange";
+import { MissionPayments } from "@/components/mission-payments";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { missionOptions } from "@/lib/mission-queries";
@@ -277,6 +278,7 @@ function Portal() {
                         </p>
                       ))}
                     </div>
+                    <MissionPayments missionId={m.id} />
                     <MissionActions mission={m} />
                     <MissionExchange missionId={m.id} side="client" />
                   </div>

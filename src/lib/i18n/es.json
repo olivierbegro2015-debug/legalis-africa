@@ -1000,5 +1000,14 @@
   "Conditions des offres": "Condiciones de las ofertas",
   "Les montants affichés sont des prix de départ ; le prix définitif figure dans le devis.": "Los importes indicados son precios de partida; el precio definitivo figura en el presupuesto.",
   "Le devis précise le périmètre, les volumes, la fréquence, la durée et les exclusions.": "El presupuesto detalla el alcance, los volúmenes, la frecuencia, la duración y las exclusiones.",
-  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "Las posibles tasas oficiales se indican en el presupuesto, además de los honorarios."
+  "Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.": "Las posibles tasas oficiales se indican en el presupuesto, además de los honorarios.",
+  "Payer par Mobile Money ou carte (CinetPay)": "Pagar con Mobile Money o tarjeta (CinetPay)",
+  "Payer avec Wave": "Pagar con Wave",
+  "Paiement confirmé": "Pago confirmado",
+  "Le paiement n’a pas pu être préparé.": "No se pudo preparar el pago.",
+  "Le paiement en ligne n’est pas encore activé. Le cabinet vous indiquera comment régler ce montant.": "El pago en línea aún no está activado. El despacho le indicará cómo abonar este importe.",
+  "Vous payez sur la page sécurisée du prestataire. Le paiement n’apparaît ici qu’après sa confirmation.": "Usted paga en la página segura del proveedor. El pago solo aparece aquí tras su confirmación.",
+  "Ce moyen de paiement n’est pas activé.": "Este medio de pago no está activado.",
+  "Le prestataire de paiement n’a pas répondu. Réessayez plus tard.": "El proveedor de pago no respondió. Inténtelo más tarde.",
+  "Ce paiement n’est plus à régler.": "Este pago ya no está pendiente."
 }

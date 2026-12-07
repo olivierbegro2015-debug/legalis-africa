@@ -9,3 +9,4 @@
 - Indexable pages are listed once in `src/lib/public-pages.ts`; the root head (canonical, hreflang, og:url, noindex) and the sitemap both read it, always on the firm's domain, so a new public page is added there and anything unlisted is noindex.
 - `createMission` returns the already-saved request when the same one is sent again within `DUPLICATE_WINDOW_MINUTES` (`isRepeatedRequest`), so a double send never opens a second folder or alert.
 - Triage delay figures (`triage-delays.ts`) are pure and computed from the listed requests; no waiting threshold is hard-coded, since the firm has not set one.
+- Payments (`payments*.ts`): only a reviewer opens or cancels a `payment_requests` row (definer RPCs); a request turns "payé" only in `settleAttempt`, from the provider's own answer fetched server-side with the firm's keys, never from a browser return or a webhook body. A provider is offered only when its keys are stored, so nothing is simulated.

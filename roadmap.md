@@ -106,4 +106,4 @@
 - [x] Essai réel du formulaire de contact (7 déc. 2026) : demande enregistrée, une seule alerte e-mail, pas de doublon ; demande d'essai supprimée.
 - [x] Document « Améliorations prioritaires » : vidéo des tutoriels déjà chargée à la demande (rien à changer) ; contrôle des délais ajouté à la page de tri.
 - [ ] Back-office (3.4), lots suivants : suivi des prospects, affectation des missions, relances documentaires, rentabilité, impayés, rapport mensuel intégré.
-- [ ] Paiement sécurisé : attend le choix d'un prestataire local par le propriétaire et ses accès marchands.
+- [ ] Paiement sécurisé : construit (CinetPay et Wave), en attente des clés marchandes du cabinet puis d'un essai en mode test chez chaque prestataire. Adresses de notification à déclarer : /api/public/payments/cinetpay et /api/public/payments/wave.

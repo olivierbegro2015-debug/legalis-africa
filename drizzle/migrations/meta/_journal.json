@@ -176,6 +176,13 @@
       "when": 1796637333882,
       "tag": "0024_fiscalis_360",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796642271958,
+      "tag": "0025_payment_requests",
+      "breakpoints": true
     }
   ]
 }

@@ -855,6 +855,99 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_attempts: {
+        Row: {
+          checked_at: string | null
+          created_at: string
+          id: string
+          payment_request_id: string
+          provider: string
+          provider_ref: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          created_at?: string
+          id?: string
+          payment_request_id: string
+          provider: string
+          provider_ref?: string | null
+          status?: string
+        }
+        Update: {
+          checked_at?: string | null
+          created_at?: string
+          id?: string
+          payment_request_id?: string
+          provider?: string
+          provider_ref?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_attempts_payment_request_id_fkey"
+            columns: ["payment_request_id"]
+            isOneToOne: false
+            referencedRelation: "payment_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_requests: {
+        Row: {
+          amount: number
+          cancelled_at: string | null
+          created_at: string
+          created_by: string
+          currency: string
+          id: string
+          label: string
+          mission_id: string
+          paid_at: string | null
+          paid_via: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          cancelled_at?: string | null
+          created_at?: string
+          created_by: string
+          currency?: string
+          id?: string
+          label: string
+          mission_id: string
+          paid_at?: string | null
+          paid_via?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          cancelled_at?: string | null
+          created_at?: string
+          created_by?: string
+          currency?: string
+          id?: string
+          label?: string
+          mission_id?: string
+          paid_at?: string | null
+          paid_via?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_requests_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           company: string
@@ -951,6 +1044,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cancel_payment_request: { Args: { _id: string }; Returns: boolean }
       ensure_monthly_controls: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -974,6 +1068,10 @@ export type Database = {
           meeting_count: number
           send_id: string
         }[]
+      }
+      request_payment: {
+        Args: { _amount: number; _label: string; _mission_id: string }
+        Returns: string
       }
       review_fiscal_filing: { Args: { _filing_id: string }; Returns: boolean }
       save_attendance: {
