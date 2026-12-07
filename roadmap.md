@@ -132,3 +132,6 @@
 - [x] Liste SYSCOHADA (21 points) en aide-mémoire sur la page de suivi mensuel du cabinet, invisible du client ; comptes à relire par le cabinet.
 - [x] Drapeau de chaque pays OHADA dans la liste des pays en haut et sur la page du pays.
 - [x] En-tête : choix du pays et de la langue sur la même ligne que le logo LEGALIS ; vérifié de 360 à 1600 px.
+- [x] Phrase « cahier des charges » retirée de la page des offres (cinq langues).
+- [x] 3.4 : rapport intégré par client (juridique, fiscal, comptable, RH, reste à encaisser) en tête de la page « Fiches juridiques » du cabinet ; calcul testé, écran non essayé avec un compte du cabinet.
+- [ ] Restent : suivi des prospects, plusieurs entreprises par compte, documents RH des salariés (règles du cabinet nécessaires).

@@ -79,7 +79,7 @@ function Offers() {
             </ul>
           </div>
           <p className="price-note">
-            {t("Hypothèses tarifaires du cahier des charges, non offres contractuelles définitives. Volumes, fréquence, exclusions, durée et frais à valider dans le devis.")}</p>
+            {t("Tarifs indicatifs, non offres contractuelles définitives. Volumes, fréquence, exclusions, durée et frais à valider dans le devis.")}</p>
         </div>
       </section>
     </SiteShell>

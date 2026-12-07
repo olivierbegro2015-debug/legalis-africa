@@ -1,3 +1,4 @@
+import { ClientReport, clientReportOptions } from "@/components/client-report";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { FolderOpen, ShieldAlert } from "lucide-react";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/_authenticated/fiches-clients")({
       context.queryClient.ensureQueryData(firmContractsOptions()),
       context.queryClient.ensureQueryData(firmDecisionsOptions()),
       context.queryClient.ensureQueryData(firmFiscalOptions()),
+      context.queryClient.ensureQueryData(clientReportOptions()),
     ]),
   head: () => ({
     ...pageHead(
@@ -94,6 +96,8 @@ function FirmLegalFiles() {
             Informations saisies par les clients pour leurs entreprises. L’échéance d’assemblée est
             un repère (six mois après la clôture) à confirmer selon la forme sociale et les statuts.
           </p>
+          <ClientReport />
+          <h2 className="mt-10 text-lg font-medium">Fiches juridiques</h2>
           {data.files.length === 0 ? (
             <div className="empty-state mt-6">
               <FolderOpen size={35} />

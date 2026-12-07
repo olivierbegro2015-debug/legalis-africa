@@ -22,3 +22,4 @@
 - CinetPay notifications need a valid `x-token` (`validCinetpayToken`, `CINETPAY_SECRET_KEY`) before any lookup, and the provider is offered only with all three keys; the state is still re-asked from CinetPay.
 - Document reminders: one daily managed schedule calls `/api/public/jobs/document-reminders`; the rhythm is pure in `document-reminders.ts`, and the `document_reminders` ledger row is claimed before sending so no reminder goes twice.
 - Profitability (`profitability.ts`): pure, from reviewer-only `time_entries` and the owner's rate grid; margin counts only provider-confirmed payments. The SYSCOHADA checklist (`syscohada.ts`) renders only in the firm's monthly view.
+- Integrated client report (`client-report.ts`): pure, reuses `contractActions`, `fiscalActions` and `missionDomain`, so the firm's per-client view never disagrees with the client's own alerts.

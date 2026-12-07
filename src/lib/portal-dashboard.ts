@@ -16,7 +16,7 @@ export type DashControl = {
 };
 export type DashAction = { key: string; kind: string; detail: string; note: string };
 
-const FINISHED = ["livré", "clôturé", "annulé", "rejeté"];
+export const FINISHED = ["livré", "clôturé", "annulé", "rejeté"];
 export const MONTHLY_CONTROL_SLUG = "controle-mensuel";
 
 export function portalDashboard(missions: DashMission[], controls: DashControl[], now: Date) {

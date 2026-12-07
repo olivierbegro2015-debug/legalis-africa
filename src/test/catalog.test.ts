@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { services, formatPrice } from "@/lib/catalog";
-describe("Grille indicative du cahier des charges", () => {
+describe("Grille tarifaire indicative", () => {
   it("consultation : à partir de 50 000 FCFA", () =>
     expect(services.find((s) => s.slug === "consultation-juridique")?.price).toBe(50000));
   it("analyse de contrat : à partir de 50 000 FCFA", () =>
