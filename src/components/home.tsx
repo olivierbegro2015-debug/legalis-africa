@@ -24,6 +24,7 @@ import { SiteShell } from "@/components/site-shell";
 import { EcosystemList } from "@/components/ecosystem-list";
 import { TRUSTED_CLIENTS } from "@/lib/trusted-clients";
 import { inCountry, type OhadaCountry } from "@/lib/ohada";
+import { OhadaFlag } from "@/components/ohada-flag";
 import photo from "@/assets/olivier-begro-alliance.jpg.asset.json";
 
 const expertises = [
@@ -83,6 +84,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
         <div className="hero-overlay" />
         <div className="container-main hero-inner">
           <div className="eyebrow">
+            {country ? <OhadaFlag code={country.code} className="eyebrow-flag" /> : null}
             {abroad
               ? `${t("CABINET JURIDIQUE, FISCAL & COMPTABLE")} · ${t(abroad.name).toUpperCase()} & OHADA`
               : t("CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA")}</div>

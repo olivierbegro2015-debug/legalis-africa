@@ -1,34 +1,37 @@
-import { MapPin } from "lucide-react";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { ChevronDown, MapPin } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useT } from "@/lib/i18n-context";
 import { OHADA_COUNTRIES, ohadaCountry } from "@/lib/ohada";
+import { OhadaFlag } from "@/components/ohada-flag";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
-/** Header list of the 17 OHADA country pages, beside the language choice. */
+/** Header list of the 17 OHADA country pages, each with its flag, beside the language choice. */
 export function CountrySwitcher() {
   const t = useT();
-  const navigate = useNavigate();
   const pathname = useLocation({ select: (l) => l.pathname });
-  const current = pathname.startsWith("/pays/") ? (ohadaCountry(pathname.slice(6).replace(/\/$/, ""))?.code ?? "") : "";
+  const current = pathname.startsWith("/pays/") ? ohadaCountry(pathname.slice(6).replace(/\/$/, "")) : undefined;
   return (
-    <label className="lang-switch country-switch">
-      <MapPin aria-hidden="true" />
-      <span className="sr-only">{t("Page de votre pays")}</span>
-      <select
-        value={current}
-        aria-label={t("Page de votre pays")}
-        data-testid="country-switch"
-        onChange={(e) => {
-          const country = ohadaCountry(e.target.value);
-          if (country) void navigate({ to: "/pays/$code", params: { code: country.code } });
-        }}
-      >
-        <option value="">{t("Pays OHADA")}</option>
+    <DropdownMenu>
+      <DropdownMenuTrigger className="lang-switch country-switch" data-testid="country-switch" aria-label={t("Page de votre pays")} title={t("Page de votre pays")}>
+        {current ? <OhadaFlag code={current.code} /> : <MapPin aria-hidden="true" />}
+        <span className="country-switch-name">{current ? t(current.name) : t("Pays OHADA")}</span>
+        <ChevronDown aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="max-h-[70vh] overflow-y-auto">
         {OHADA_COUNTRIES.map((c) => (
-          <option key={c.code} value={c.code}>
-            {t(c.name)}
-          </option>
+          <DropdownMenuItem key={c.code} asChild>
+            <Link to="/pays/$code" params={{ code: c.code }} data-testid={`country-${c.code}`}>
+              <OhadaFlag code={c.code} />
+              <span>{t(c.name)}</span>
+            </Link>
+          </DropdownMenuItem>
         ))}
-      </select>
-    </label>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

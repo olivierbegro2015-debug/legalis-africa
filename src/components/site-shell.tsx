@@ -63,12 +63,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </Link>
       )}
       <header className="bg-background">
-        <div className="top-bar">
-          <div className="container-main">
-            <CountrySwitcher />
-            <LanguageSwitcher />
-          </div>
-        </div>
         <div className="container-main nav-main">
           <Brand />
           <nav className="nav-links" aria-label={t("Navigation principale")}>
@@ -78,10 +72,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+          <div className="nav-choices">
+            <CountrySwitcher />
+            <LanguageSwitcher />
+          </div>
           <Button variant="outline" className="nav-client" asChild>
-            <Link to="/espace-client">
+            <Link to="/espace-client" aria-label={t("Espace client")}>
               <LockKeyhole />
-              {t("Espace client")}</Link>
+              <span className="nav-client-label">{t("Espace client")}</span>
+            </Link>
           </Button>
           <Button className="nav-consultation" asChild>
             <Link to="/contact">

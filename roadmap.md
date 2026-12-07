@@ -130,3 +130,5 @@
 - [x] 3.4 : relances documentaires du contrôle mensuel — 3, 7 et 14 jours puis arrêt, texte validé par le propriétaire, un e-mail par client et par jour, alerte au cabinet à la dernière ; règles testées, envoi réel non essayé (aucun contrôle mensuel ouvert).
 - [x] 3.4 : rentabilité par client — temps saisis par demande sur la page de tri, grille horaire du propriétaire, marge sur paiements confirmés ; calcul testé, écran non essayé avec un compte du cabinet.
 - [x] Liste SYSCOHADA (21 points) en aide-mémoire sur la page de suivi mensuel du cabinet, invisible du client ; comptes à relire par le cabinet.
+- [x] Drapeau de chaque pays OHADA dans la liste des pays en haut et sur la page du pays.
+- [x] En-tête : choix du pays et de la langue sur la même ligne que le logo LEGALIS ; vérifié de 360 à 1600 px.
