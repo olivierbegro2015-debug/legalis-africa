@@ -38,6 +38,7 @@ import { Route as AuthenticatedFiscalis360RouteImport } from './routes/_authenti
 import { Route as AuthenticatedGouvernanceRouteImport } from './routes/_authenticated/gouvernance'
 import { Route as AuthenticatedPartenairesCabinetRouteImport } from './routes/_authenticated/partenaires-cabinet'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedProspectsRouteImport } from './routes/_authenticated/prospects'
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
@@ -206,6 +207,11 @@ const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedProspectsRoute = AuthenticatedProspectsRouteImport.update({
+  id: '/prospects',
+  path: '/prospects',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSuiviMensuelRoute =
   AuthenticatedSuiviMensuelRouteImport.update({
     id: '/suivi-mensuel',
@@ -320,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/prospects': typeof AuthenticatedProspectsRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -365,6 +372,7 @@ export interface FileRoutesByTo {
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
+  '/prospects': typeof AuthenticatedProspectsRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -413,6 +421,7 @@ export interface FileRoutesById {
   '/_authenticated/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/_authenticated/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/prospects': typeof AuthenticatedProspectsRoute
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -461,6 +470,7 @@ export interface FileRouteTypes {
     | '/gouvernance'
     | '/partenaires-cabinet'
     | '/profil'
+    | '/prospects'
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
@@ -506,6 +516,7 @@ export interface FileRouteTypes {
     | '/gouvernance'
     | '/partenaires-cabinet'
     | '/profil'
+    | '/prospects'
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
@@ -553,6 +564,7 @@ export interface FileRouteTypes {
     | '/_authenticated/gouvernance'
     | '/_authenticated/partenaires-cabinet'
     | '/_authenticated/profil'
+    | '/_authenticated/prospects'
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
     | '/api/assistant'
@@ -811,6 +823,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/prospects': {
+      id: '/_authenticated/prospects'
+      path: '/prospects'
+      fullPath: '/prospects'
+      preLoaderRoute: typeof AuthenticatedProspectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/suivi-mensuel': {
       id: '/_authenticated/suivi-mensuel'
       path: '/suivi-mensuel'
@@ -936,6 +955,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGouvernanceRoute: typeof AuthenticatedGouvernanceRoute
   AuthenticatedPartenairesCabinetRoute: typeof AuthenticatedPartenairesCabinetRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedProspectsRoute: typeof AuthenticatedProspectsRoute
   AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
 }
@@ -950,6 +970,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGouvernanceRoute: AuthenticatedGouvernanceRoute,
   AuthenticatedPartenairesCabinetRoute: AuthenticatedPartenairesCabinetRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedProspectsRoute: AuthenticatedProspectsRoute,
   AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,
 }

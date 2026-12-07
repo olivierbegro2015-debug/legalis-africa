@@ -232,6 +232,13 @@
       "when": 1796650010409,
       "tag": "0032_time_entries",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796651441963,
+      "tag": "0033_prospects",
+      "breakpoints": true
     }
   ]
 }

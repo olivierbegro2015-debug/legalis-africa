@@ -13,6 +13,7 @@ export const RETURN_PATHS = [
   "/dossier-juridique",
   "/suivi-mensuel",
   "/fiches-clients",
+  "/prospects",
   "/contact",
 ] as const;
 export type ReturnPath = (typeof RETURN_PATHS)[number];

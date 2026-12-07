@@ -1053,5 +1053,6 @@
   "Pays OHADA": "OHADA countries",
   "Ce mot de passe est trop faible ou figure dans une fuite connue. Choisissez-en un autre, plus long.": "This password is too weak or appears in a known leak. Choose another, longer one.",
   "Trop de tentatives. Patientez quelques minutes avant de réessayer.": "Too many attempts. Wait a few minutes before trying again.",
-  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "Your address is not confirmed yet. Click the link received by email."
+  "Votre adresse n’est pas encore confirmée. Cliquez sur le lien reçu par e-mail.": "Your address is not confirmed yet. Click the link received by email.",
+  "Prospects": "Prospects"
 }

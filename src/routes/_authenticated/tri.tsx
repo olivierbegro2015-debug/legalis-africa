@@ -96,6 +96,9 @@ function Triage() {
             Chaque nouvelle demande reçoit un résumé automatique. Relisez-le, corrigez-le si
             nécessaire, puis confirmez-le : il ne vaut ni qualification ni avis professionnel.
           </p>
+          <Button variant="outline" asChild className="me-3">
+            <Link to="/prospects">Suivi des prospects</Link>
+          </Button>
           <Button variant="outline" asChild>
             <Link to="/suivi-mensuel">
               <CalendarCheck />

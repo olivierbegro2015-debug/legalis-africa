@@ -135,3 +135,4 @@
 - [x] Phrase « cahier des charges » retirée de la page des offres (cinq langues).
 - [x] 3.4 : rapport intégré par client (juridique, fiscal, comptable, RH, reste à encaisser) en tête de la page « Fiches juridiques » du cabinet ; calcul testé, écran non essayé avec un compte du cabinet.
 - [ ] Restent : suivi des prospects, plusieurs entreprises par compte, documents RH des salariés (règles du cabinet nécessaires).
+- [x] 3.4 : suivi des prospects du cabinet (statut, prochaine action datée, retards en tête) ; règles testées, écran non essayé avec un compte du cabinet. Statuts par défaut à confirmer par le propriétaire.

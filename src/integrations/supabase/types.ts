@@ -1073,6 +1073,58 @@ export type Database = {
         }
         Relationships: []
       }
+      prospects: {
+        Row: {
+          company: string
+          contact_name: string
+          created_at: string
+          created_by: string
+          email: string
+          id: string
+          need: string
+          next_action: string
+          next_action_on: string | null
+          notes: string
+          phone: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          contact_name?: string
+          created_at?: string
+          created_by?: string
+          email?: string
+          id?: string
+          need?: string
+          next_action?: string
+          next_action_on?: string | null
+          notes?: string
+          phone?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string
+          contact_name?: string
+          created_at?: string
+          created_by?: string
+          email?: string
+          id?: string
+          need?: string
+          next_action?: string
+          next_action_on?: string | null
+          notes?: string
+          phone?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reviewer_emails: {
         Row: {
           created_at: string
