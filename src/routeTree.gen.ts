@@ -41,7 +41,7 @@ import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
-import { Route as PaysCiRouteImport } from './routes/pays.ci'
+import { Route as PaysCodeRouteImport } from './routes/pays.$code'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiContractDocumentsIdRouteImport } from './routes/api/contract-documents.$id'
@@ -221,9 +221,9 @@ const ApiAssistantRoute = ApiAssistantRouteImport.update({
   path: '/api/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PaysCiRoute = PaysCiRouteImport.update({
-  id: '/pays/ci',
-  path: '/pays/ci',
+const PaysCodeRoute = PaysCodeRouteImport.update({
+  id: '/pays/$code',
+  path: '/pays/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -316,7 +316,7 @@ export interface FileRoutesByFullPath {
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
-  '/pays/ci': typeof PaysCiRoute
+  '/pays/$code': typeof PaysCodeRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
@@ -360,7 +360,7 @@ export interface FileRoutesByTo {
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
-  '/pays/ci': typeof PaysCiRoute
+  '/pays/$code': typeof PaysCodeRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
@@ -407,7 +407,7 @@ export interface FileRoutesById {
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
-  '/pays/ci': typeof PaysCiRoute
+  '/pays/$code': typeof PaysCodeRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/': typeof ServicesIndexRoute
   '/api/contract-documents/$id': typeof ApiContractDocumentsIdRoute
@@ -454,7 +454,7 @@ export interface FileRouteTypes {
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
-    | '/pays/ci'
+    | '/pays/$code'
     | '/services/$slug'
     | '/services/'
     | '/api/contract-documents/$id'
@@ -498,7 +498,7 @@ export interface FileRouteTypes {
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
-    | '/pays/ci'
+    | '/pays/$code'
     | '/services/$slug'
     | '/services'
     | '/api/contract-documents/$id'
@@ -544,7 +544,7 @@ export interface FileRouteTypes {
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
     | '/api/assistant'
-    | '/pays/ci'
+    | '/pays/$code'
     | '/services/$slug'
     | '/services/'
     | '/api/contract-documents/$id'
@@ -580,7 +580,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
-  PaysCiRoute: typeof PaysCiRoute
+  PaysCodeRoute: typeof PaysCodeRoute
   ApiContractDocumentsIdRoute: typeof ApiContractDocumentsIdRoute
   ApiDocumentsIdRoute: typeof ApiDocumentsIdRoute
   ApiPublicOpsAlertTestRoute: typeof ApiPublicOpsAlertTestRoute
@@ -818,11 +818,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pays/ci': {
-      id: '/pays/ci'
-      path: '/pays/ci'
-      fullPath: '/pays/ci'
-      preLoaderRoute: typeof PaysCiRouteImport
+    '/pays/$code': {
+      id: '/pays/$code'
+      path: '/pays/$code'
+      fullPath: '/pays/$code'
+      preLoaderRoute: typeof PaysCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -972,7 +972,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAssistantRoute: ApiAssistantRoute,
-  PaysCiRoute: PaysCiRoute,
+  PaysCodeRoute: PaysCodeRoute,
   ApiContractDocumentsIdRoute: ApiContractDocumentsIdRoute,
   ApiDocumentsIdRoute: ApiDocumentsIdRoute,
   ApiPublicOpsAlertTestRoute: ApiPublicOpsAlertTestRoute,

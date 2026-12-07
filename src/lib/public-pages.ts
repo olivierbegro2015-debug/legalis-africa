@@ -1,5 +1,6 @@
 import { services } from "@/lib/catalog";
 import { COMPANY } from "@/lib/legal";
+import { OHADA_COUNTRIES } from "@/lib/ohada";
 
 /** Pages search engines may index. Anything else (sign-in, private spaces, unknown addresses) is marked noindex. */
 export const PUBLIC_PAGES = [
@@ -15,7 +16,6 @@ export const PUBLIC_PAGES = [
   "/innovations",
   "/partenaires",
   "/sankofa-one",
-  "/pays/ci",
   "/confidentialite",
   "/mentions-legales",
   "/cgu",
@@ -25,6 +25,7 @@ export const PUBLIC_PAGES = [
 export const publicPaths = (): string[] => [
   ...PUBLIC_PAGES,
   ...services.map((s) => `/services/${s.slug}`),
+  ...OHADA_COUNTRIES.map((c) => `/pays/${c.code}`),
 ];
 
 const clean = (pathname: string) => (pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);

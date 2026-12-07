@@ -1,6 +1,7 @@
 import { MissionExchange } from "@/components/mission-exchange";
 import { FirmPayments } from "@/components/mission-payments";
 import { FirmOverview } from "@/components/firm-overview";
+import { AuditTrail } from "@/components/audit-trail";
 import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -123,6 +124,7 @@ function Triage() {
             </div>
           </div>
           <FirmOverview missions={data.missions} />
+          <AuditTrail />
           {data.missions.length === 0 ? (
             <div className="empty-state">
               <FolderOpen size={35} />

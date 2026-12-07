@@ -115,3 +115,8 @@
 - [x] 3.4 : rapport du mois et paiements en attente sur la page de tri (calculés sur les lignes réelles) ; essayé avec un compte et un dossier temporaires, supprimés.
 - [ ] 3.4, suite : suivi des prospects, affectation des missions, relances documentaires, rentabilité par client, rapport intégré juridique/fiscal/comptable/RH — règles du cabinet nécessaires (équipe, texte des relances, coûts horaires).
 - [ ] 3.3, suite : plusieurs entreprises par compte avec dossiers séparés, contrôles comptables SYSCOHADA, documents RH des salariés — contenus métier à valider par le cabinet.
+- [x] Journal d'audit des actions sensibles (écrit par la base, lu par le cabinet sur la page de tri) ; écriture essayée en base. Affichage sur la page de tri et trace d'ouverture de document à contrôler avec un compte du cabinet.
+- [x] Analyse approfondie du 7 déc. : liste des adresses du cabinet et rôles fermés en écriture ; rôle du cabinet réservé à une adresse confirmée par lien ou Google.
+- [x] Une page par pays OHADA (17), choix du pays en haut à côté de la langue ; vérifié ordinateur et téléphone.
+- [x] « Ils nous font confiance » avec six logos reçus.
+- [ ] Logos de House and Business Company et HR Talents Partners, et logo SMET sans filigrane : à fournir par le propriétaire.

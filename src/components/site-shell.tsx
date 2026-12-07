@@ -1,6 +1,7 @@
 import { EDFE_URL } from "@/lib/ecosystem";
 import { useT } from "@/lib/i18n-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { CountrySwitcher } from "@/components/country-switcher";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Linkedin, LockKeyhole, Mail, Menu, MessageCircle, Phone, X, Sparkles } from "lucide-react";
@@ -62,6 +63,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </Link>
       )}
       <header className="bg-background">
+        <div className="top-bar">
+          <div className="container-main">
+            <CountrySwitcher />
+            <LanguageSwitcher />
+          </div>
+        </div>
         <div className="container-main nav-main">
           <Brand />
           <nav className="nav-links" aria-label={t("Navigation principale")}>
@@ -71,7 +78,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <LanguageSwitcher />
           <Button variant="outline" className="nav-client" asChild>
             <Link to="/espace-client">
               <LockKeyhole />

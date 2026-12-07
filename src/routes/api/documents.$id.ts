@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { DOCUMENT_BUCKET } from "@/lib/mission-exchange";
 import { signedInUserId } from "@/lib/request-auth.server";
+import { logEvent } from "@/lib/ops-log.server";
 
 // Sends one document to the signed-in person asking for it. Access is checked on every request, as that person,
 // so no link exists that could be passed on or keep working after access is withdrawn.
@@ -32,6 +33,12 @@ export const Route = createFileRoute("/api/documents/$id")({
           .from(DOCUMENT_BUCKET)
           .download(doc.storage_path);
         if (error || !file) return new Response("Document introuvable.", { status: 404 });
+        // The opening is written to the audit journal by the database, as the caller; a failed trace is journalised.
+        const { error: traceError } = await supabase.rpc("log_document_opened", {
+          _document_id: id.data,
+          _signed_copy: false,
+        });
+        if (traceError) logEvent("warn", "audit_trace_failed", { route: "/api/documents/$id" });
         return new Response(file, {
           headers: {
             "Content-Type": doc.content_type,

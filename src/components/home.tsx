@@ -22,6 +22,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { SiteShell } from "@/components/site-shell";
 import { EcosystemList } from "@/components/ecosystem-list";
+import { TRUSTED_CLIENTS } from "@/lib/trusted-clients";
+import { inCountry, type OhadaCountry } from "@/lib/ohada";
 import photo from "@/assets/olivier-begro-alliance.jpg.asset.json";
 
 const expertises = [
@@ -63,8 +65,10 @@ const expertises = [
   },
 ];
 
-export function Home() {
+export function Home({ country }: { country?: OhadaCountry }) {
   const t = useT();
+  // The Côte d’Ivoire page is the firm's home market: only the other countries get the remote-support notice.
+  const abroad = country && country.code !== "ci" ? country : undefined;
   return (
     <SiteShell>
       <section className="hero cabinet-hero">
@@ -77,12 +81,22 @@ export function Home() {
         <div className="hero-overlay" />
         <div className="container-main hero-inner">
           <div className="eyebrow">
-            {t("CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA")}</div>
+            {abroad
+              ? `${t("CABINET JURIDIQUE, FISCAL & COMPTABLE")} · ${t(abroad.name).toUpperCase()} & OHADA`
+              : t("CABINET JURIDIQUE, FISCAL & COMPTABLE · CÔTE D’IVOIRE & OHADA")}</div>
           <h1 className="cabinet-promise">
             {t("L’expertise africaine.")}<br />
             {t("La puissance du digital.")}</h1>
           <p className="hero-description">
             {t("Un accompagnement juridique, fiscal et comptable pour les entreprises, investisseurs et entrepreneurs en Afrique. L’exigence du conseil professionnel, la simplicité d’une relation en ligne.")}</p>
+          {abroad ? (
+            <p className="hero-description" data-testid="country-notice">
+              {inCountry(
+                t("Entreprises {pays} : le droit OHADA est commun aux 17 États membres. Le cabinet, établi en Côte d’Ivoire, vous accompagne en ligne ; les règles fiscales et sociales propres à votre pays sont examinées lors de la qualification de votre demande."),
+                t(abroad.place),
+              )}
+            </p>
+          ) : null}
           <div className="hero-actions">
             <Button variant="gold" size="lg" asChild>
               <Link to="/contact">
@@ -99,7 +113,7 @@ export function Home() {
               <Globe2 />
               <div>
                 <strong>{t("Accessible à distance")}</strong>
-                <span>{t("En Côte d’Ivoire et au-delà")}</span>
+                <span>{abroad ? `${t(abroad.name)} · OHADA` : t("En Côte d’Ivoire et au-delà")}</span>
               </div>
             </div>
             <div>
@@ -250,6 +264,23 @@ export function Home() {
             </Button>
           </div>
           <EcosystemList />
+        </div>
+      </section>
+      <section className="reference-section" data-testid="trusted-clients">
+        <div className="container-main">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">{t("ILS NOUS FONT CONFIANCE")}</div>
+              <h2>{t("Des entreprises accompagnées par le cabinet")}</h2>
+            </div>
+          </div>
+          <ul className="trusted-clients">
+            {TRUSTED_CLIENTS.map((client) => (
+              <li key={client.name} style={client.bg ? { background: client.bg } : undefined}>
+                {client.logo ? <img src={client.logo} alt={client.name} loading="lazy" /> : <span>{client.name}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <section className="reference-section">

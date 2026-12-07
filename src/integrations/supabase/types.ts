@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_role: string
+          context: string
+          created_at: string
+          detail: string
+          entity_id: string | null
+          entity_type: string
+          id: string
+          subject_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_role: string
+          context?: string
+          created_at?: string
+          detail?: string
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+          subject_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_role?: string
+          context?: string
+          created_at?: string
+          detail?: string
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+          subject_id?: string | null
+        }
+        Relationships: []
+      }
       client_contracts: {
         Row: {
           auto_renewal: boolean
@@ -1056,6 +1096,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      log_document_opened: {
+        Args: { _document_id: string; _signed_copy: boolean }
+        Returns: undefined
+      }
       open_fiscal_folder: { Args: { _company: string }; Returns: string }
       open_monthly_control_for: {
         Args: { _company: string; _period: string; _user_id: string }
@@ -1084,6 +1128,18 @@ export type Database = {
       }
       start_monthly_followup: {
         Args: { _mission_id: string }
+        Returns: undefined
+      }
+      write_audit: {
+        Args: {
+          _action: string
+          _actor: string
+          _context: string
+          _detail: string
+          _entity_id: string
+          _entity_type: string
+          _subject: string
+        }
         Returns: undefined
       }
     }
