@@ -13,3 +13,27 @@ export function meetingWish(local: string, now: Date): string | null {
   if (Number.isNaN(when.getTime()) || when.getTime() <= now.getTime()) return null;
   return when.toISOString();
 }
+
+/** A request sent twice (double click, page sent again) within this delay is the same request, not a second one. */
+export const DUPLICATE_WINDOW_MINUTES = 10;
+
+type RequestText = { service_slug: string; title: string; company: string; description: string };
+const same = (a: string, b: string) => a.trim() === b.trim();
+
+/** True when `sent` repeats `saved`: same service and same texts, saved less than the delay ago and still open. */
+export function isRepeatedRequest(
+  sent: RequestText,
+  saved: RequestText & { created_at: string; status: string },
+  now: Date,
+): boolean {
+  const age = now.getTime() - new Date(saved.created_at).getTime();
+  return (
+    saved.status === OPEN_FOR_CLIENT &&
+    age >= 0 &&
+    age < DUPLICATE_WINDOW_MINUTES * 60_000 &&
+    sent.service_slug === saved.service_slug &&
+    same(sent.title, saved.title) &&
+    same(sent.company, saved.company) &&
+    same(sent.description, saved.description)
+  );
+}

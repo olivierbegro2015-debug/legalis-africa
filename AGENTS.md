@@ -70,3 +70,5 @@ use the editor.
 - Governance rules: pure, in `governance.ts`.
 - Governance drafts: on demand, French, unstored.
 - Attendance sheets: saved whole via invoker RPC `save_attendance`.
+- Indexable pages are listed once in `src/lib/public-pages.ts`; the root head (canonical, hreflang, og:url, noindex) and the sitemap both read it, always on the firm's domain, so a new public page is added there and anything unlisted is noindex.
+- `createMission` returns the already-saved request when the same one is sent again within `DUPLICATE_WINDOW_MINUTES` (`isRepeatedRequest`), so a double send never opens a second folder or alert.

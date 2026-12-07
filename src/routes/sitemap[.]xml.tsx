@@ -1,32 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { services } from "@/lib/catalog";
+import { publicAddress, publicPaths } from "@/lib/public-pages";
 import { LANGS } from "@/lib/i18n";
-
-const PAGES = [
-  "/",
-  "/services",
-  "/offres",
-  "/a-propos",
-  "/contact",
-  "/diagnostic",
-  "/ressources",
-  "/aide",
-  "/innovations",
-  "/partenaires",
-  "/sankofa-one",
-  "/confidentialite",
-  "/mentions-legales",
-  "/cgu",
-];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: ({ request }) => {
-        const origin = new URL(request.url).origin;
-        const paths = [...PAGES, ...services.map((s) => `/services/${s.slug}`)];
-        const address = (path: string, lang: string) =>
-          `${origin}${path}${lang === "fr" ? "" : `?lang=${lang}`}`;
+      GET: () => {
+        // Addresses are always on the firm's own domain, whatever host served the request.
+        const paths = publicPaths();
+        const address = publicAddress;
         const entries = paths.flatMap((path) =>
           LANGS.map(([lang]) => {
             const alternates = LANGS.map(

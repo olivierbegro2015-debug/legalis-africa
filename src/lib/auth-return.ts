@@ -1,6 +1,6 @@
 import { COMPANY } from "@/lib/legal";
 
-/** Private pages a visitor may be sent back to after signing in; anything else falls back to the client space. */
+/** Pages a visitor may be sent back to after signing in (private pages, and the request form so a draft is not lost); anything else falls back to the client space. */
 export const RETURN_PATHS = [
   "/espace-client",
   "/espace-partenaire",
@@ -13,6 +13,7 @@ export const RETURN_PATHS = [
   "/dossier-juridique",
   "/suivi-mensuel",
   "/fiches-clients",
+  "/contact",
 ] as const;
 export type ReturnPath = (typeof RETURN_PATHS)[number];
 

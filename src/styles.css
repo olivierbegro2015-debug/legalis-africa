@@ -2354,3 +2354,55 @@
   width: 26px;
   height: 26px;
 }
+
+/* Audit lot 1 — accessibility and tablet layout. */
+/* Small gold labels: the darker gold keeps them readable (WCAG AA) on light backgrounds. */
+:root {
+  --gold-label: oklch(0.47 0.095 80);
+}
+.eyebrow,
+.cabinet-hero .eyebrow,
+.reference-section .eyebrow {
+  color: var(--gold-label);
+}
+/* On the night-blue sections the light gold is the readable one. */
+.ecosystem-section .eyebrow,
+.client-360 .eyebrow,
+.cta-band .eyebrow,
+.footer .eyebrow {
+  color: var(--gold);
+}
+/* Tablets (761–1150px): the full menu does not fit, so the menu button replaces it as on phones. */
+@media (min-width: 761px) and (max-width: 1150px) {
+  .nav-links,
+  .nav-main > .nav-client {
+    display: none;
+  }
+  .lang-switch {
+    margin-inline-start: auto;
+  }
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 28px 22px;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .mobile-nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+  }
+}
+/* Offers: columns may shrink, and stack on tablets instead of overflowing the page. */
+.offer-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+}

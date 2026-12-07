@@ -1,6 +1,7 @@
 import { useLang, useT } from "@/lib/i18n-context";
 import { LANGS, langDir } from "@/lib/i18n";
 import { pageSetup } from "@/lib/lang";
+import { isIndexable, publicAddress } from "@/lib/public-pages";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -23,7 +24,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 function NotFoundComponent() {
   const t = useT();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">{t("Page introuvable")}</h2>
@@ -37,7 +38,7 @@ function NotFoundComponent() {
             {t("Retour à l’accueil")}</Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -76,23 +77,28 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const PRIVATE_PATHS = ["/auth", "/reset-password", "/espace-client", "/profil", "/tri"];
-
-function languageLinks(origin: string | undefined, pathname: string, langParam: string | null) {
-  if (!origin || PRIVATE_PATHS.some((p) => pathname.startsWith(p))) return [];
-  const page = `${origin}${pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname}`;
-  const address = (lang: string) => (lang === "fr" ? page : `${page}?lang=${lang}`);
+/** Canonical and language links for an indexable page; nothing for sign-in, private or unknown pages. */
+function languageLinks(pathname: string, langParam: string | null) {
+  if (!isIndexable(pathname)) return [];
   return [
-    { rel: "canonical", href: address(langParam ?? "fr") },
-    ...LANGS.map(([lang]) => ({ rel: "alternate", hrefLang: lang, href: address(lang) })),
-    { rel: "alternate", hrefLang: "x-default", href: page },
+    { rel: "canonical", href: publicAddress(pathname, langParam ?? "fr") },
+    ...LANGS.map(([lang]) => ({ rel: "alternate", hrefLang: lang, href: publicAddress(pathname, lang) })),
+    { rel: "alternate", hrefLang: "x-default", href: publicAddress(pathname, "fr") },
   ];
+}
+
+/** og:url for an indexable page; robots noindex for every other page. */
+function indexingMeta(pathname: string, langParam: string | null) {
+  return isIndexable(pathname)
+    ? [{ property: "og:url", content: publicAddress(pathname, langParam ?? "fr") }]
+    : [{ name: "robots", content: "noindex, nofollow" }];
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // The page language is decided once here, the same way on the server and in the browser.
-  beforeLoad: () => pageSetup(),
-  head: ({ match, matches }) => ({
+  // `path` is the address really asked for, so an unknown address is never mistaken for the home page.
+  beforeLoad: ({ location }) => ({ ...pageSetup(), path: location.pathname }),
+  head: ({ match }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -114,6 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0b1f33" },
       { name: "apple-mobile-web-app-title", content: "LEGALIS AFRICA" },
+      ...indexingMeta(match.context.path, match.context.langParam),
     ],
     links: [
       {
@@ -124,11 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       // One address per page and per language for search engines.
-      ...languageLinks(
-        match.context.origin,
-        matches[matches.length - 1]?.pathname ?? "/",
-        match.context.langParam,
-      ),
+      ...languageLinks(match.context.path, match.context.langParam),
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap",

@@ -7,11 +7,17 @@ import { ArrowUpRight, Linkedin, LockKeyhole, Mail, Menu, MessageCircle, Phone, 
 import { COMPANY } from "@/lib/legal";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/legalis-logo-rond.png.asset.json";
-export function Brand() {
+export function Brand({ lazy = false }: { lazy?: boolean }) {
   const t = useT();
   return (
     <Link to="/" className="brand">
-      <img src={logo.url} alt={t("Logo officiel LEGALIS AFRICA")} />
+      <img
+        src={logo.url}
+        alt={t("Logo officiel LEGALIS AFRICA")}
+        width={56}
+        height={56}
+        {...(lazy ? { loading: "lazy" as const } : {})}
+      />
       <div>
         <div className="brand-name">{t("LEGALIS AFRICA")}</div>
         <div className="brand-sub">{t("JURIDIQUE · FISCAL · COMPTABLE")}</div>
@@ -105,7 +111,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="container-main">
           <div className="footer-grid">
             <div>
-              <Brand />
+              <Brand lazy />
               <p className="mt-4 max-w-sm">
                 {t("L’expertise juridique, fiscale et comptable au service de votre entreprise. Un cabinet ancré en Afrique, accessible en ligne.")}</p>
               <h4 className="mt-5">{t("Suivre LEGALIS AFRICA")}</h4>

@@ -2,7 +2,7 @@ import { MEETING_MODES, meetingWish } from "@/lib/mission-rules";
 import { useT } from "@/lib/i18n-context";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
@@ -25,6 +25,9 @@ export const Route = createFileRoute("/contact")({
       "Décrivez votre besoin au cabinet LEGALIS AFRICA et demandez une consultation ou une mission d’accompagnement.", match.context.lang),
   component: Contact,
 });
+/** What a signed-out visitor typed, kept in this browser tab only until they come back signed in. */
+const DRAFT_KEY = "legalis-contact-draft";
+const DRAFT_FIELDS = ["title", "company", "description", "preferred_slot", "meeting_mode"] as const;
 function Contact() {
   const t = useT();
   const { service, objet, entreprise } = Route.useSearch();
@@ -35,6 +38,31 @@ function Contact() {
   const create = useServerFn(createMission);
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const formRef = useRef<HTMLFormElement>(null);
+  // Back from sign-in: put the visitor's text back so nothing has to be typed again.
+  useEffect(() => {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    const form = formRef.current;
+    if (!raw || !form) return;
+    try {
+      const draft = JSON.parse(raw) as Record<string, unknown>;
+      for (const name of DRAFT_FIELDS) {
+        const field = form.elements.namedItem(name);
+        const value = draft[name];
+        if (
+          typeof value === "string" &&
+          (field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement ||
+            field instanceof HTMLSelectElement)
+        )
+          field.value = value;
+      }
+      const wanted = draft["service"];
+      if (typeof wanted === "string" && wanted) setSelected(wanted);
+    } catch {
+      sessionStorage.removeItem(DRAFT_KEY);
+    }
+  }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -43,11 +71,14 @@ function Contact() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
+      const f = new FormData(form);
       if (!user) {
+        const draft: Record<string, string> = { service: selected };
+        for (const name of DRAFT_FIELDS) draft[name] = String(f.get(name) ?? "");
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         setNeedsAuth(true);
         return;
       }
-      const f = new FormData(form);
       const wished = String(f.get("preferred_slot") ?? "");
       const slot = meetingWish(wished, new Date());
       if (wished && !slot) {
@@ -65,6 +96,8 @@ function Contact() {
         },
       });
       await qc.invalidateQueries({ queryKey: ["missions"] });
+      sessionStorage.removeItem(DRAFT_KEY);
+      setNeedsAuth(false);
       setDone(true);
     } catch {
       toast.error(t("Impossible d’enregistrer votre demande. Veuillez réessayer."));
@@ -92,7 +125,7 @@ function Contact() {
                 </Button>
               </div>
             ) : (
-              <form className="form-stack" onSubmit={submit}>
+              <form className="form-stack" onSubmit={submit} ref={formRef}>
                 <label className="field-label">
                   {t("Prestation")}<select value={selected} onChange={(e) => setSelected(e.target.value)}>
                     {!services.some((s) => s.slug === selected) && (
@@ -164,12 +197,13 @@ function Contact() {
                     {t("et souhaite que le cabinet examine ma demande.")}</span>
                 </label>
                 {needsAuth && (
-                  <div className="notice">
+                  <div className="notice" role="alert" data-testid="contact-needs-auth">
                     <strong>{t("Connectez-vous pour enregistrer votre demande.")}</strong>
                     <p className="mb-2">
-                      {t("Votre compte permet de retrouver votre demande dans votre espace privé.")}</p>
+                      {t("Votre compte permet de retrouver votre demande dans votre espace privé.")}{" "}
+                      {t("Votre texte est conservé sur cet appareil le temps de vous connecter.")}</p>
                     <Button variant="outline" asChild>
-                      <Link to="/auth">{t("Se connecter ou créer un compte")}</Link>
+                      <Link to="/auth" search={{ retour: "/contact" }}>{t("Se connecter ou créer un compte")}</Link>
                     </Button>
                   </div>
                 )}

@@ -5,7 +5,7 @@ import { draftSummaryRecord } from "@/lib/mission-summary";
 import { summarizeMission } from "@/lib/mission-summary.server";
 import { alertFirm } from "@/lib/firm-alerts.server";
 import { services } from "@/lib/catalog";
-import { CANCELLED, MEETING_MODES, OPEN_FOR_CLIENT } from "@/lib/mission-rules";
+import { CANCELLED, MEETING_MODES, OPEN_FOR_CLIENT, isRepeatedRequest } from "@/lib/mission-rules";
 export const listMissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -23,15 +23,26 @@ export const createMission = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
       service_slug: z.string().min(1).max(120),
-      title: z.string().min(3).max(180),
-      company: z.string().max(180),
-      description: z.string().min(10).max(5000),
+      title: z.string().trim().min(3).max(180),
+      company: z.string().trim().max(180),
+      description: z.string().trim().min(10).max(5000),
       // Optional wish for a remote meeting; the firm confirms it, nothing is booked automatically.
       preferred_slot: z.string().datetime().nullable().default(null),
       meeting_mode: z.enum(MEETING_MODES).nullable().default(null),
     }),
   )
   .handler(async ({ data, context }) => {
+    // The same request sent twice in a short time is answered with the one already saved:
+    // no second folder, no second alert to the firm.
+    const { data: recent } = await context.supabase
+      .from("missions")
+      .select("*")
+      .eq("user_id", context.userId)
+      .eq("service_slug", data.service_slug)
+      .order("created_at", { ascending: false })
+      .limit(5);
+    const repeated = (recent ?? []).find((saved) => isRepeatedRequest(data, saved, new Date()));
+    if (repeated) return repeated;
     const { data: mission, error } = await context.supabase
       .from("missions")
       .insert({ ...data, user_id: context.userId, status: "à qualifier" })

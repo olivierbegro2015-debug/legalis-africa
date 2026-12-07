@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/catalog";
 import { useT } from "@/lib/i18n-context";
 import { TUTORIALS } from "@/lib/tutorials";
 import guide from "@/assets/guides/guide-utilisation.docx.asset.json";
-import video from "@/assets/videos/tutoriel-legalis-africa-fiscalis.mp4.asset.json";
+import video from "@/assets/videos/tutoriel-legalis-africa-v3.mp4.asset.json";
 import poster from "@/assets/videos/tutoriel-legalis-africa-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/aide")({

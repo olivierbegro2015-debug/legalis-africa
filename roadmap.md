@@ -98,4 +98,6 @@
 - [ ] Boutiques d'applications (App Store / Google Play) : pas possible dans ce projet ; le site s'installe depuis le navigateur.
 - [ ] USSD : nécessite un code USSD attribué par un opérateur ou un agrégateur (contrat du cabinet) ; rien à construire avant.
 - [x] Portrait d'accueil : alliance ajoutée à l'annulaire, visage et pose inchangés.
-- [ ] Tutoriel vidéo : reprise en cours (section « Pièces fiscales » entière, accueil avec l'alliance) ; à la livraison, contrôler, remplacer la vidéo de la page « Tutoriels » puis publier.
+- [x] Tutoriel vidéo repris (Pièces fiscales entière, accueil avec alliance), en place sur l'aperçu ; publication à la demande du propriétaire.
+- [x] Audit lot 1 (7 déc. 2026) : menu tablette, offres à 768 px, contrastes des petits libellés, noindex des pages privées et inconnues, plan du site, brouillon et doublons du formulaire de demande. Non publié.
+- [ ] Audit lot 2 (à valider) : titre de niveau 1 sur les écrans « Accès réservé », cibles tactiles de moins de 24 px sur téléphone, og:image de partage, envoi réel d'une demande de bout en bout, relance de l'analyse de sécurité approfondie.
