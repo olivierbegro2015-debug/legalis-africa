@@ -50,7 +50,13 @@ function FirmPartners() {
   const failed = (e: unknown) => toast.error(e instanceof Error ? e.message : "Veuillez réessayer.");
   const decision = useMutation({
     mutationFn: (v: { id: string; status: "acceptée" | "refusée" }) => decide({ data: v }),
-    onSuccess: () => done("Décision enregistrée."),
+    onSuccess: async (result) => {
+      await qc.invalidateQueries({ queryKey: ["partners"] });
+      if (result.notification === "sent") toast.success("Décision enregistrée. E-mail envoyé au partenaire.");
+      else if (result.notification === "suppressed") toast.warning("Décision enregistrée. E-mail non envoyé : cette adresse ne reçoit plus les e-mails du cabinet.");
+      else if (result.notification === "failed") toast.warning("Décision enregistrée, mais l’e-mail n’a pas pu être envoyé. Contactez le partenaire séparément.");
+      else toast.success("Décision enregistrée.");
+    },
     onError: failed,
   });
   const followUp = useMutation({

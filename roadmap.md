@@ -74,7 +74,8 @@
 - [x] Module 6, quatrième partie : résolutions préparées depuis l’ordre du jour, votes non renseignés par défaut, décompte sans adoption automatique, intégration au projet de procès-verbal ; client et cabinet testés, refus d’accès croisé et d’écriture cabinet vérifiés, données d’essai supprimées.
 - [x] Publication du lot résolutions demandée ; la fin du déploiement reste à confirmer.
 - [x] Espace partenaires (choix du propriétaire : espace privé avec validation) : page publique, demande d’accès, acceptation ou retrait par le cabinet, recommandations avec accord de la personne, suivi ; essayé de bout en bout avec un compte d’essai. Isolation entre deux partenaires non rejouée avec deux comptes.
-- [ ] Partenaires : prévenir le partenaire par e-mail de la décision du cabinet ; annuaire public seulement avec noms et accords fournis par le propriétaire.
+- [x] Partenaires : e-mails d’acceptation et de retrait d’accès, sans promesse de rémunération ni motif inventé ; deux envois réels vérifiés vers le cabinet, états relus après rechargement, données d’essai supprimées.
+- [ ] Partenaires : annuaire public seulement avec noms et accords fournis par le propriétaire.
 - [x] Convocations par e-mail depuis le registre des décisions : adresses saisies par le client (30 au plus), confirmation explicite, une fois par adresse et par date ; envoi réel vérifié.
 - [x] Analyse approfondie après l’espace partenaires : un avertissement corrigé (un partenaire retiré ne voit plus ses recommandations) ; correction rejouée avec un compte partenaire retiré (page et lecture directe).
 - [ ] E-mails : l’expéditeur affiché est @sankofaone.com ; à remplacer par un domaine LEGALIS AFRICA si le propriétaire le souhaite.

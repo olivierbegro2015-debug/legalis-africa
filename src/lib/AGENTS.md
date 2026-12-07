@@ -1,3 +1,4 @@
 - Partners: an accepted `partner_applications` row (not a role) opens `partner_referrals`; reviewers alone decide and follow up, partners never see client files.
 - Firm alerts go through `alertFirm` (fixed-recipient template) after the record is saved; an alert failure never fails the user's action.
 - Convocation emails: sent only by `sendConvocation`, from the owner's own decision, to at most 30 typed addresses, keyed per decision, date, time and address so nobody gets it twice.
+- Partner decision notices use the saved application email after a reviewer-only conditional state change; acceptance and withdrawal only, deduplicated by decision timestamp, with non-blocking delivery outcomes.

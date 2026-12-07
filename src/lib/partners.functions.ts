@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { PARTNER_ACTIVITIES, REFERRAL_STATUSES } from "@/lib/partners";
+import { PARTNER_ACTIVITIES, REFERRAL_STATUSES, partnerDecisionNotice } from "@/lib/partners";
 import { alertFirm } from "@/lib/firm-alerts.server";
 
 const APPLICATION =
@@ -106,13 +106,26 @@ export const decideApplication = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ id: z.string().uuid(), status: z.enum(["acceptée", "refusée"]) }))
   .handler(async ({ data, context }) => {
-    const { data: rows, error } = await context.supabase
+    const { data: role, error: roleError } = await context.supabase
+      .from("user_roles").select("role").eq("user_id", context.userId).eq("role", "reviewer").maybeSingle();
+    if (roleError || !role) throw new Error("Cette décision est réservée au cabinet.");
+    const { data: previous, error: readError } = await context.supabase
+      .from("partner_applications").select("status, decided_at").eq("id", data.id).maybeSingle();
+    if (readError || !previous) throw new Error("La demande de partenariat n’a pas pu être chargée.");
+    if (previous.status === data.status) return { ok: true, notification: "not_needed" as const };
+    let update = context.supabase
       .from("partner_applications")
       .update({ status: data.status, decided_by: context.userId, decided_at: new Date().toISOString() })
-      .eq("id", data.id)
-      .select("id");
-    if (error || !rows?.length) throw new Error("La décision n’a pas pu être enregistrée.");
-    return { ok: true };
+      .eq("id", data.id).eq("status", previous.status);
+    update = previous.decided_at ? update.eq("decided_at", previous.decided_at) : update.is("decided_at", null);
+    // Use the conditional update so simultaneous clicks cannot send duplicate notices.
+    const saved = await update.select("id, email, contact_name, organisation, decided_at").maybeSingle();
+    if (saved.error || !saved.data) throw new Error("La décision n’a pas pu être enregistrée. Actualisez la page avant de réessayer.");
+    const notice = partnerDecisionNotice(previous.status, data.status);
+    if (!notice) return { ok: true, notification: "not_needed" as const };
+    const { notifyPartnerDecision } = await import("@/lib/partner-notifications.server");
+    const notification = await notifyPartnerDecision(saved.data, notice);
+    return { ok: true, notification };
   });
 
 export const setReferralStatus = createServerFn({ method: "POST" })

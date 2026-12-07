@@ -26,6 +26,13 @@ export function partnerAccess(application: { status: string } | null | undefined
 export const canRefer = (application: { status: string } | null | undefined) =>
   partnerAccess(application) === "acceptée";
 
+/** Only a real acceptance or withdrawal of existing access triggers a notice. */
+export function partnerDecisionNotice(previous: string, next: "acceptée" | "refusée") {
+  if (previous === next) return null;
+  if (next === "acceptée") return "accepted" as const;
+  return previous === "acceptée" ? ("revoked" as const) : null;
+}
+
 /** Figures of a partner's dashboard, counted from their real recommendations. */
 export function referralCounts(referrals: readonly { status: string }[]) {
   const count = (...statuses: string[]) => referrals.filter((r) => statuses.includes(r.status)).length;
