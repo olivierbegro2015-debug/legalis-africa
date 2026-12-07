@@ -13,7 +13,12 @@ import { services, pageHead } from "@/lib/catalog";
 import { supabase } from "@/integrations/supabase/client";
 import { createMission } from "@/lib/missions.functions";
 export const Route = createFileRoute("/contact")({
-  validateSearch: z.object({ service: z.string().optional() }),
+  // `objet` and `entreprise` prefill the request when it is started from a company's legal file.
+  validateSearch: z.object({
+    service: z.string().optional(),
+    objet: z.string().max(180).optional(),
+    entreprise: z.string().max(180).optional(),
+  }),
   head: ({ match }) =>
     pageHead(
       "Contact et demande de mission",
@@ -22,7 +27,7 @@ export const Route = createFileRoute("/contact")({
 });
 function Contact() {
   const t = useT();
-  const { service } = Route.useSearch();
+  const { service, objet, entreprise } = Route.useSearch();
   const [selected, setSelected] = useState(service || "consultation-juridique");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -106,6 +111,7 @@ function Contact() {
                     minLength={3}
                     maxLength={180}
                     name="title"
+                    defaultValue={objet ?? ""}
                     placeholder={t("Ex. Revue d’un contrat commercial")}
                   />
                 </label>
@@ -114,6 +120,7 @@ function Contact() {
                     required
                     name="company"
                     maxLength={180}
+                    defaultValue={entreprise ?? ""}
                     placeholder={t("Nom de votre entreprise")}
                   />
                 </label>

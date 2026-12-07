@@ -2125,3 +2125,87 @@
     font-size: 21px;
   }
 }
+
+/* Permanent legal file of a client's company. */
+.legal-file {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.legal-file header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.legal-file h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.legal-file header h2 {
+  margin: 0;
+}
+.legal-file h3 {
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+.legal-file dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 13px;
+}
+.legal-file dt {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.legal-calendar {
+  background: var(--muted);
+  border-left: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+}
+.legal-calendar h3 {
+  margin: 0;
+}
+.legal-calendar small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.legal-operations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.legal-operations a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--primary);
+  text-decoration: none;
+}
+.legal-operations a:hover,
+.legal-operations a:focus-visible {
+  border-color: var(--primary);
+}
+.legal-operations svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 560px) {
+  .legal-file dl,
+  .legal-operations {
+    grid-template-columns: 1fr;
+  }
+}

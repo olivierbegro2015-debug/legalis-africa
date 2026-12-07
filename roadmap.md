@@ -53,5 +53,10 @@
 - [x] Plan 2.0, étape 2 — CLIENT 360 : tableau de bord réel (missions en cours, documents, rendez-vous, actions), filtre par entreprise, prochaines actions ; essayé avec un client d’essai.
 - [x] Plan 2.0, étape 3 — diagnostic : situations cochées, prestations recommandées et première estimation « à partir de » ; essayé (200 000 FCFA pour consultation + contrat + conformité).
 - [x] Plan 2.0, étape 4 — contrôle mensuel : client placé en suivi depuis le tri, campagne du mois ouverte automatiquement, pièces contrôlées, rapport validé et publié par le cabinet ; essayé de bout en bout.
-- [ ] Plan 2.0, suite : relances par e-mail (domaine d’envoi à vérifier), devis et factures, signature, paiement, liaisons E-DFE / FISCALIS 360 / DJELI IA (accès à fournir), pages Secteurs, Academy, Partenaires, modules métiers 4 à 20.
+- [x] Plan 2.0, module 4 (première partie) — dossier juridique : fiche permanente par entreprise, calendrier annuel (assemblée six mois après la clôture, repère à confirmer), demandes d’opérations préremplies, page du cabinet « Fiches juridiques » ; essayé côté client et cabinet.
+- [ ] Module 4, suite : modèles de procès-verbaux et d’actes, suivi des formalités par le cabinet (contenus juridiques à valider par le cabinet).
+- [ ] Module 2, suite : devis automatiques et relances (règles tarifaires et adresse d’envoi nécessaires).
+- [ ] Module 3, suite : factures et paiements (prestataire à choisir), plusieurs utilisateurs par entreprise.
+- [ ] Modules 5 à 20 : contrats, gouvernance, fiscalité, comptabilité, finance, RH et paie, conformité et indice, formalités, développement, appels d’offres, recouvrement, IA juridique sourcée, organisation interne, facturation, Academy, confiance numérique.
+- [ ] Pages Secteurs, Academy, Partenaires ; liaisons E-DFE / FISCALIS 360 / DJELI IA (accès à fournir).
 - [ ] Mention « Lauréats PAES 2026 CDC CI CAPITAL » : à confirmer par le propriétaire avant affichage.

@@ -12,6 +12,7 @@ import {
   UserRound,
   ListChecks,
   CalendarCheck,
+  Scale,
 } from "lucide-react";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
@@ -78,6 +79,11 @@ function Portal() {
                 {t("Contacter le cabinet")}</Link>
             </Button>
             <Button variant="ghost" asChild>
+              <Link to="/dossier-juridique">
+                <Scale />
+                {t("Dossier juridique")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
               <Link to="/profil">
                 <UserRound />
                 {t("Mon profil")}</Link>
@@ -88,6 +94,11 @@ function Portal() {
                   <Link to="/tri">
                     <ListChecks />
                     {t("Tri des demandes")}</Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                  <Link to="/fiches-clients">
+                    <Scale />
+                    {t("Fiches juridiques")}</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link to="/suivi-mensuel">

@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      legal_files: {
+        Row: {
+          company: string
+          created_at: string
+          fiscal_year_end_month: number
+          id: string
+          legal_form: string
+          manager: string
+          rccm: string
+          share_capital: number | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          created_at?: string
+          fiscal_year_end_month?: number
+          id?: string
+          legal_form: string
+          manager?: string
+          rccm?: string
+          share_capital?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          fiscal_year_end_month?: number
+          id?: string
+          legal_form?: string
+          manager?: string
+          rccm?: string
+          share_capital?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       mission_documents: {
         Row: {
           content_type: string

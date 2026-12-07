@@ -62,3 +62,5 @@ use the editor.
 - A monthly report reaches the client only when a reviewer publishes it (`validated_by` must be the caller); no draft report is stored, and clients have read-only access to controls and items.
 - Client dashboard figures and the diagnostic estimate come from pure functions (`portal-dashboard.ts`, `diagnostic.ts`) over real rows and catalogue prices; never hard-code counts or scores.
 - Ecosystem platforms are listed from `src/lib/ecosystem.ts` as separate products; a listing never implies a data exchange.
+- A company's legal file (`legal_files`) is written only by its owner and read-only for reviewers; legal dates shown from it come from `annualMeeting` in `legal-file.ts` and are labelled indicative, since the firm confirms them per company form.
+- `/contact` accepts `objet` and `entreprise` search values to prefill a request started from another screen; the request still goes through the normal qualification path.

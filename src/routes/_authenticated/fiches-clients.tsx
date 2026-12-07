@@ -1,0 +1,104 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { FolderOpen, ShieldAlert } from "lucide-react";
+import { SiteShell } from "@/components/site-shell";
+import { Button } from "@/components/ui/button";
+import { pageHead } from "@/lib/catalog";
+import { annualMeeting } from "@/lib/legal-file";
+import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
+
+// Internal page of the firm, in French only: the legal files clients keep for their companies.
+export const Route = createFileRoute("/_authenticated/fiches-clients")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(firmLegalFilesOptions()),
+  head: () => ({
+    ...pageHead(
+      "Fiches juridiques des clients",
+      "Dossiers juridiques permanents des entreprises clientes et prochaines assemblées annuelles.",
+    ),
+  }),
+  errorComponent: ({ error }: { error: unknown }) => (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main empty-state">
+          <h3>Les fiches juridiques n’ont pas pu être chargées</h3>
+          <p>{error instanceof Error ? error.message : "Veuillez réessayer."}</p>
+        </div>
+      </section>
+    </SiteShell>
+  ),
+  notFoundComponent: () => (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main">Page introuvable.</div>
+      </section>
+    </SiteShell>
+  ),
+  component: FirmLegalFiles,
+});
+
+const day = (d: Date) =>
+  new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(d);
+
+function FirmLegalFiles() {
+  const { data } = useSuspenseQuery(firmLegalFilesOptions());
+  if (!data.allowed) {
+    return (
+      <SiteShell>
+        <section className="section">
+          <div className="container-main empty-state">
+            <ShieldAlert size={35} />
+            <h3>Accès réservé</h3>
+            <p>Cette page est réservée au cabinet.</p>
+            <Button variant="outline" asChild>
+              <Link to="/espace-client">Retour à mon espace</Link>
+            </Button>
+          </div>
+        </section>
+      </SiteShell>
+    );
+  }
+  return (
+    <SiteShell>
+      <section className="section">
+        <div className="container-main">
+          <div className="eyebrow">CABINET · DOSSIERS JURIDIQUES</div>
+          <h1 className="page-title">Fiches juridiques des clients</h1>
+          <p className="page-intro">
+            Informations saisies par les clients pour leurs entreprises. L’échéance d’assemblée est
+            un repère (six mois après la clôture) à confirmer selon la forme sociale et les statuts.
+          </p>
+          {data.files.length === 0 ? (
+            <div className="empty-state mt-6">
+              <FolderOpen size={35} />
+              <h3>Aucune fiche juridique pour le moment</h3>
+              <p>Les fiches apparaîtront ici dès qu’un client aura renseigné son entreprise.</p>
+            </div>
+          ) : (
+            data.files.map((f) => {
+              const meeting = annualMeeting(f.legal_form, f.fiscal_year_end_month, new Date());
+              return (
+                <article className="border-b border-border py-5" key={f.id}>
+                  <h2 className="text-base font-medium">
+                    {f.company} · {f.legal_form}
+                  </h2>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Capital :{" "}
+                    {f.share_capital === null
+                      ? "non renseigné"
+                      : `${new Intl.NumberFormat("fr-FR").format(f.share_capital)} FCFA`}{" "}
+                    · RCCM : {f.rccm || "non renseigné"} · Dirigeant : {f.manager || "non renseigné"}
+                  </p>
+                  <p className="mt-2 text-sm">
+                    {meeting
+                      ? `Clôture le ${day(meeting.closing)} · assemblée annuelle au plus tard le ${day(meeting.deadline)}`
+                      : "Entreprise individuelle : pas d’assemblée annuelle."}
+                  </p>
+                </article>
+              );
+            })
+          )}
+        </div>
+      </section>
+    </SiteShell>
+  );
+}

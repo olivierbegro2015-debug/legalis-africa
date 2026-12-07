@@ -27,7 +27,9 @@ import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_authenticated/dossier-juridique'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
+import { Route as AuthenticatedFichesClientsRouteImport } from './routes/_authenticated/fiches-clients'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
@@ -129,10 +131,22 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDossierJuridiqueRoute =
+  AuthenticatedDossierJuridiqueRouteImport.update({
+    id: '/dossier-juridique',
+    path: '/dossier-juridique',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEspaceClientRoute =
   AuthenticatedEspaceClientRouteImport.update({
     id: '/espace-client',
     path: '/espace-client',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFichesClientsRoute =
+  AuthenticatedFichesClientsRouteImport.update({
+    id: '/fiches-clients',
+    path: '/fiches-clients',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
@@ -210,7 +224,9 @@ export interface FileRoutesByFullPath {
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -240,7 +256,9 @@ export interface FileRoutesByTo {
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -273,7 +291,9 @@ export interface FileRoutesById {
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/_authenticated/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
@@ -306,7 +326,9 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/services'
     | '/sitemap.xml'
+    | '/dossier-juridique'
     | '/espace-client'
+    | '/fiches-clients'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -336,7 +358,9 @@ export interface FileRouteTypes {
     | '/ressources'
     | '/sankofa-one'
     | '/sitemap.xml'
+    | '/dossier-juridique'
     | '/espace-client'
+    | '/fiches-clients'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -368,7 +392,9 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/services'
     | '/sitemap.xml'
+    | '/_authenticated/dossier-juridique'
     | '/_authenticated/espace-client'
+    | '/_authenticated/fiches-clients'
     | '/_authenticated/profil'
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
@@ -537,11 +563,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dossier-juridique': {
+      id: '/_authenticated/dossier-juridique'
+      path: '/dossier-juridique'
+      fullPath: '/dossier-juridique'
+      preLoaderRoute: typeof AuthenticatedDossierJuridiqueRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/espace-client': {
       id: '/_authenticated/espace-client'
       path: '/espace-client'
       fullPath: '/espace-client'
       preLoaderRoute: typeof AuthenticatedEspaceClientRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/fiches-clients': {
+      id: '/_authenticated/fiches-clients'
+      path: '/fiches-clients'
+      fullPath: '/fiches-clients'
+      preLoaderRoute: typeof AuthenticatedFichesClientsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/profil': {
@@ -625,14 +665,18 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDossierJuridiqueRoute: typeof AuthenticatedDossierJuridiqueRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
+  AuthenticatedFichesClientsRoute: typeof AuthenticatedFichesClientsRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDossierJuridiqueRoute: AuthenticatedDossierJuridiqueRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
+  AuthenticatedFichesClientsRoute: AuthenticatedFichesClientsRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,

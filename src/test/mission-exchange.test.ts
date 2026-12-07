@@ -105,3 +105,23 @@ describe("tableau de bord du client", () => {
     ]);
   });
 });
+
+describe("calendrier juridique annuel", () => {
+  it("place l’assemblée annuelle au plus tard six mois après la clôture de l’exercice", async () => {
+    const { annualMeeting } = await import("@/lib/legal-file");
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const dec = annualMeeting("SARL", 12, new Date("2026-12-07T10:00:00Z"));
+    expect(dec && [iso(dec.closing), iso(dec.deadline)]).toEqual(["2026-12-31", "2027-06-30"]);
+    const stillOpen = annualMeeting("SA", 12, new Date("2026-06-30T23:00:00Z"));
+    expect(stillOpen && iso(stillOpen.deadline)).toBe("2026-06-30");
+    const june = annualMeeting("SAS", 6, new Date("2026-12-07T10:00:00Z"));
+    expect(june && [iso(june.closing), iso(june.deadline)]).toEqual(["2026-06-30", "2026-12-31"]);
+    const feb = annualMeeting("SARL", 8, new Date("2027-03-01T00:00:00Z"));
+    expect(feb && [iso(feb.closing), iso(feb.deadline)]).toEqual(["2027-08-31", "2028-02-29"]);
+  });
+
+  it("ne prévoit pas d’assemblée pour une entreprise individuelle", async () => {
+    const { annualMeeting } = await import("@/lib/legal-file");
+    expect(annualMeeting("Entreprise individuelle", 12, new Date("2026-12-07T10:00:00Z"))).toBeNull();
+  });
+});
