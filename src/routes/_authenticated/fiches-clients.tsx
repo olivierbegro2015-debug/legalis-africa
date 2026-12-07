@@ -6,10 +6,16 @@ import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/catalog";
 import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
+import { contractDeadline } from "@/lib/contracts";
+import { firmContractsOptions } from "@/lib/contracts-queries";
 
 // Internal page of the firm, in French only: the legal files clients keep for their companies.
 export const Route = createFileRoute("/_authenticated/fiches-clients")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(firmLegalFilesOptions()),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(firmLegalFilesOptions()),
+      context.queryClient.ensureQueryData(firmContractsOptions()),
+    ]),
   head: () => ({
     ...pageHead(
       "Fiches juridiques des clients",
@@ -41,6 +47,7 @@ const day = (d: Date) =>
 
 function FirmLegalFiles() {
   const { data } = useSuspenseQuery(firmLegalFilesOptions());
+  const { data: contracts } = useSuspenseQuery(firmContractsOptions());
   if (!data.allowed) {
     return (
       <SiteShell>
@@ -92,6 +99,32 @@ function FirmLegalFiles() {
                     {meeting
                       ? `Clôture le ${day(meeting.closing)} · assemblée annuelle au plus tard le ${day(meeting.deadline)}`
                       : "Entreprise individuelle : pas d’assemblée annuelle."}
+                  </p>
+                </article>
+              );
+            })
+          )}
+          <h2 className="mt-10 text-lg font-medium">Échéances de contrats des clients</h2>
+          <p className="page-intro">
+            Contrats à durée déterminée saisis par les clients. Les dates de préavis sont des repères
+            calculés sur leurs saisies ; seul le contrat fait foi.
+          </p>
+          {contracts.length === 0 ? (
+            <p className="mt-4 text-sm text-muted-foreground">Aucun contrat à échéance pour le moment.</p>
+          ) : (
+            contracts.map((c) => {
+              const d = contractDeadline(c.end_date, c.notice_days, new Date());
+              return (
+                <article className="border-b border-border py-4" key={c.id} data-testid="firm-contract">
+                  <h3 className="text-sm font-medium">
+                    {c.title} · {c.kind} · {d.status}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {c.company || "Entreprise non renseignée"} · Cocontractant :{" "}
+                    {c.counterparty || "non renseigné"}
+                    {d.end && d.noticeBy
+                      ? ` · Fin le ${day(d.end)} · préavis au plus tard le ${day(d.noticeBy)}`
+                      : ""}
                   </p>
                 </article>
               );

@@ -57,6 +57,10 @@
 - [ ] Module 4, suite : modèles de procès-verbaux et d’actes, suivi des formalités par le cabinet (contenus juridiques à valider par le cabinet).
 - [ ] Module 2, suite : devis automatiques et relances (règles tarifaires et adresse d’envoi nécessaires).
 - [ ] Module 3, suite : factures et paiements (prestataire à choisir), plusieurs utilisateurs par entreprise.
-- [ ] Modules 5 à 20 : contrats, gouvernance, fiscalité, comptabilité, finance, RH et paie, conformité et indice, formalités, développement, appels d’offres, recouvrement, IA juridique sourcée, organisation interne, facturation, Academy, confiance numérique.
+- [ ] Modules 6 à 20 : gouvernance, fiscalité, comptabilité, finance, RH et paie, conformité et indice, formalités, développement, appels d’offres, recouvrement, IA juridique sourcée, organisation interne, facturation, Academy, confiance numérique.
 - [ ] Pages Secteurs, Academy, Partenaires ; liaisons E-DFE / FISCALIS 360 / DJELI IA (accès à fournir).
 - [ ] Mention « Lauréats PAES 2026 CDC CI CAPITAL » : à confirmer par le propriétaire avant affichage.
+- [x] Plan 2.0, module 5 (première partie) — registre des contrats : échéances et préavis calculés (préavis de 90 jours par défaut), demande d’analyse préremplie, vue du cabinet ; essayé avec un client d’essai (la vue du cabinet n’a été essayée que pour le refus d’accès).
+- [x] « Tout automatisé au maximum » pour les contrats : statut calculé seul, alertes de préavis remontées dans les prochaines actions du client ; essayé.
+- [ ] « Tout automatisé au maximum », suite : rappels par e-mail des échéances (adresse d’envoi du cabinet à vérifier), automatismes des modules à venir.
+- [ ] Module 5, suite : modèles de contrats, dépôt du contrat signé dans le registre, signature électronique (prestataire à choisir).

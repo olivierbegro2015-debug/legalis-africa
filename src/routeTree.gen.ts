@@ -27,6 +27,7 @@ import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedContratsRouteImport } from './routes/_authenticated/contrats'
 import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_authenticated/dossier-juridique'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedFichesClientsRouteImport } from './routes/_authenticated/fiches-clients'
@@ -131,6 +132,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedContratsRoute = AuthenticatedContratsRouteImport.update({
+  id: '/contrats',
+  path: '/contrats',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDossierJuridiqueRoute =
   AuthenticatedDossierJuridiqueRouteImport.update({
     id: '/dossier-juridique',
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/contrats': typeof AuthenticatedContratsRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/contrats': typeof AuthenticatedContratsRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
@@ -291,6 +299,7 @@ export interface FileRoutesById {
   '/sankofa-one': typeof SankofaOneRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/contrats': typeof AuthenticatedContratsRoute
   '/_authenticated/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/fiches-clients': typeof AuthenticatedFichesClientsRoute
@@ -326,6 +335,7 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/services'
     | '/sitemap.xml'
+    | '/contrats'
     | '/dossier-juridique'
     | '/espace-client'
     | '/fiches-clients'
@@ -358,6 +368,7 @@ export interface FileRouteTypes {
     | '/ressources'
     | '/sankofa-one'
     | '/sitemap.xml'
+    | '/contrats'
     | '/dossier-juridique'
     | '/espace-client'
     | '/fiches-clients'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/sankofa-one'
     | '/services'
     | '/sitemap.xml'
+    | '/_authenticated/contrats'
     | '/_authenticated/dossier-juridique'
     | '/_authenticated/espace-client'
     | '/_authenticated/fiches-clients'
@@ -563,6 +575,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/contrats': {
+      id: '/_authenticated/contrats'
+      path: '/contrats'
+      fullPath: '/contrats'
+      preLoaderRoute: typeof AuthenticatedContratsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dossier-juridique': {
       id: '/_authenticated/dossier-juridique'
       path: '/dossier-juridique'
@@ -665,6 +684,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedContratsRoute: typeof AuthenticatedContratsRoute
   AuthenticatedDossierJuridiqueRoute: typeof AuthenticatedDossierJuridiqueRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedFichesClientsRoute: typeof AuthenticatedFichesClientsRoute
@@ -674,6 +694,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedContratsRoute: AuthenticatedContratsRoute,
   AuthenticatedDossierJuridiqueRoute: AuthenticatedDossierJuridiqueRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedFichesClientsRoute: AuthenticatedFichesClientsRoute,

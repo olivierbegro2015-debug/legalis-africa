@@ -64,3 +64,4 @@ use the editor.
 - Ecosystem platforms are listed from `src/lib/ecosystem.ts` as separate products; a listing never implies a data exchange.
 - A company's legal file (`legal_files`) is written only by its owner and read-only for reviewers; legal dates shown from it come from `annualMeeting` in `legal-file.ts` and are labelled indicative, since the firm confirms them per company form.
 - `/contact` accepts `objet` and `entreprise` search values to prefill a request started from another screen; the request still goes through the normal qualification path.
+- Contract statuses and notice alerts are never stored: `contractDeadline`/`contractActions` in `contracts.ts` derive them from the register on each view, so nothing is scheduled and an edit is reflected at once; they are labelled indicative.

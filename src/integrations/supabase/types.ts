@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      client_contracts: {
+        Row: {
+          auto_renewal: boolean
+          company: string
+          counterparty: string
+          created_at: string
+          end_date: string | null
+          id: string
+          kind: string
+          notice_days: number
+          start_date: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_renewal?: boolean
+          company?: string
+          counterparty?: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          kind: string
+          notice_days?: number
+          start_date?: string | null
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          auto_renewal?: boolean
+          company?: string
+          counterparty?: string
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          kind?: string
+          notice_days?: number
+          start_date?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       legal_files: {
         Row: {
           company: string

@@ -2209,3 +2209,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Contract register: status colours on the shared status tag. */
+.contract-alert {
+  border-left-color: var(--destructive);
+}
+.contract-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.contract-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.contract-check input {
+  width: auto;
+}

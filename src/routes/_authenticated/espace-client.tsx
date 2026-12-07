@@ -13,6 +13,7 @@ import {
   ListChecks,
   CalendarCheck,
   Scale,
+  FileSignature,
 } from "lucide-react";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
@@ -25,6 +26,8 @@ import { MissionActions } from "@/components/mission-actions";
 import { MonthlyControls } from "@/components/monthly-controls";
 import { myControlsOptions } from "@/lib/monthly-control-queries";
 import { portalDashboard } from "@/lib/portal-dashboard";
+import { contractActions } from "@/lib/contracts";
+import { contractsOptions } from "@/lib/contracts-queries";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
   loader: async ({ context }) => {
@@ -32,6 +35,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
       context.queryClient.ensureQueryData(missionOptions()),
       context.queryClient.ensureQueryData(profileOptions()),
       context.queryClient.ensureQueryData(myControlsOptions()),
+      context.queryClient.ensureQueryData(contractsOptions()),
     ]);
   },
   head: ({ match }) =>
@@ -55,6 +59,20 @@ function Portal() {
     controls.map((c) => ({ ...c, items: c.monthly_control_items })),
     new Date(),
   );
+  // Contract deadlines join the next actions on their own, from the client's register.
+  const { data: allContracts } = useSuspenseQuery(contractsOptions());
+  const actions = [
+    ...dashboard.actions,
+    ...contractActions(
+      company ? allContracts.filter((c) => c.company === company) : allContracts,
+      new Date(),
+    ).map((a) => ({
+      key: a.key,
+      kind: a.kind,
+      detail: a.detail,
+      note: new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "long", timeZone: "UTC" }).format(a.date),
+    })),
+  ];
   const { data: profile } = useSuspenseQuery(profileOptions());
   const { data: access } = useQuery(reviewerAccessOptions());
   const router = useRouter();
@@ -82,6 +100,11 @@ function Portal() {
               <Link to="/dossier-juridique">
                 <Scale />
                 {t("Dossier juridique")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/contrats">
+                <FileSignature />
+                {t("Contrats")}</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/profil">
@@ -154,18 +177,18 @@ function Portal() {
                 <span>{t("Rendez-vous à venir")}</span>
               </div>
               <div className="portal-stat">
-                <strong data-testid="stat-actions">{dashboard.actions.length}</strong>
+                <strong data-testid="stat-actions">{actions.length}</strong>
                 <span>{t("Actions à faire")}</span>
               </div>
             </div>
             <div className="section-heading">
               <h2 className="text-xl">{t("Mes prochaines actions")}</h2>
             </div>
-            {dashboard.actions.length === 0 ? (
+            {actions.length === 0 ? (
               <p className="price-note">{t("Aucune action n’est attendue de votre part pour le moment.")}</p>
             ) : (
               <ul className="portal-actions">
-                {dashboard.actions.map((a) => (
+                {actions.map((a) => (
                   <li key={a.key}>
                     <strong>{t(a.kind)}</strong>
                     <span>{t(a.detail)}</span>
