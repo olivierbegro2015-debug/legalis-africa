@@ -8,7 +8,8 @@ import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
 import { firmContractsOptions } from "@/lib/contracts-queries";
-import { convocationStatus, decisionStatus } from "@/lib/governance";
+import { convocationDeadline, convocationStatus, decisionStatus, needsConvocation } from "@/lib/governance";
+import { convocationDraft, minutesDraft } from "@/lib/governance-documents";
 import { firmDecisionsOptions } from "@/lib/governance-queries";
 import { openPrivateFile } from "@/lib/open-private-file";
 import { toast } from "sonner";
@@ -165,18 +166,42 @@ function FirmLegalFiles() {
           {decisions.length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">Aucune décision en attente pour le moment.</p>
           ) : (
-            decisions.map((d) => (
-              <article className="border-b border-border py-4" key={d.id} data-testid="firm-decision">
-                <h3 className="text-sm font-medium">
-                  {d.title} · {d.kind} · {[decisionStatus(d.decision_date, d.minutes_done, new Date()), convocationStatus(d, new Date())]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {d.company || "Entreprise non renseignée"} · {day(new Date(`${d.decision_date}T00:00:00Z`))}
-                </p>
-              </article>
-            ))
+            decisions.map((d) => {
+              const status = decisionStatus(d.decision_date, d.minutes_done, new Date());
+              const notice = convocationStatus(d, new Date());
+              return (
+                <article className="border-b border-border py-4" key={d.id} data-testid="firm-decision">
+                  <h3 className="text-sm font-medium">
+                    {d.title} · {d.kind} · {status}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {d.company || "Entreprise non renseignée"} · {day(new Date(`${d.decision_date}T00:00:00Z`))}
+                    {d.meeting_time ? ` à ${d.meeting_time.replace(":", " h ")}` : ""}
+                    {d.meeting_place ? ` · ${d.meeting_place}` : ""}
+                  </p>
+                  {notice ? (
+                    <p className="mt-1 text-xs text-muted-foreground" data-testid="firm-convocation">
+                      {notice} ·{" "}
+                      {d.convocation_sent_on
+                        ? `le ${day(new Date(`${d.convocation_sent_on}T00:00:00Z`))}`
+                        : `repère indicatif : ${day(convocationDeadline(d.decision_date))}`}
+                      {d.convener ? ` · convocation par ${d.convener}` : ""}
+                    </p>
+                  ) : null}
+                  {/* The client's own entries, so the firm reviews what its drafts were built from. */}
+                  {needsConvocation(d.kind) && status === "Réunion à venir" ? (
+                    <details className="contract-template" data-testid="firm-draft-convocation">
+                      <summary>Projet de convocation du client (à valider)</summary>
+                      <pre className="draft-text">{convocationDraft(d)}</pre>
+                    </details>
+                  ) : null}
+                  <details className="contract-template" data-testid="firm-draft-minutes">
+                    <summary>Trame de procès-verbal du client (à valider)</summary>
+                    <pre className="draft-text">{minutesDraft(d)}</pre>
+                  </details>
+                </article>
+              );
+            })
           )}
         </div>
       </section>
