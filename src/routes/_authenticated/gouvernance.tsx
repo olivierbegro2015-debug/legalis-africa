@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,14 @@ import {
   convocationStatus,
   DECISION_KINDS,
   decisionStatus,
+  attendanceSummary,
   needsConvocation,
+  PRESENCES,
+  reusableAttendance,
 } from "@/lib/governance";
-import { convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
+import { attendanceDraft, convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
 import { decisionsOptions } from "@/lib/governance-queries";
-import { deleteDecision, saveDecision } from "@/lib/governance.functions";
+import { deleteDecision, saveAttendance, saveDecision } from "@/lib/governance.functions";
 import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 
@@ -72,7 +75,7 @@ function Governance() {
       <section className="section">
         <div className="container-main max-w-3xl">
           {decisions.map((d) => (
-            <DecisionCard key={d.id} decision={d} />
+            <DecisionCard key={d.id} decision={d} reusable={reusableAttendance(decisions, d)} />
           ))}
           {adding ? (
             <div className="legal-file" id="nouvelle-decision">
@@ -125,7 +128,7 @@ function Governance() {
   );
 }
 
-function DecisionCard({ decision: d }: { decision: Decision }) {
+function DecisionCard({ decision: d, reusable }: { decision: Decision; reusable: Decision["governance_attendance"] }) {
   const t = useT();
   const lang = useLang();
   const qc = useQueryClient();
@@ -234,6 +237,7 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
       {!editing && needsConvocation(d.kind) && status === "Réunion à venir" ? (
         <DraftDocument title="Projet de convocation" text={convocationDraft(d)} file="projet-convocation.txt" />
       ) : null}
+      {!editing && needsConvocation(d.kind) ? <AttendanceSheet decision={d} reusable={reusable} /> : null}
       {!editing && status !== "Procès-verbal établi" ? (
         <DraftDocument title="Trame de procès-verbal" text={minutesDraft(d)} file="trame-proces-verbal.txt" />
       ) : null}
@@ -253,6 +257,97 @@ function DecisionCard({ decision: d }: { decision: Decision }) {
         </div>
       ) : null}
     </article>
+  );
+}
+
+type Row = { name: string; capacity: string; shares: string; presence: (typeof PRESENCES)[number]; proxy: string };
+const toRows = (entries: Decision["governance_attendance"], keepPresence: boolean): Row[] =>
+  [...entries]
+    .sort((a, b) => a.position - b.position)
+    .map((e) => ({
+      name: e.name,
+      capacity: e.capacity,
+      shares: e.shares === null ? "" : String(e.shares),
+      presence: keepPresence ? ((PRESENCES.find((p) => p === e.presence) ?? "Présent") as Row["presence"]) : "Présent",
+      proxy: keepPresence ? e.proxy : "",
+    }));
+
+/** A meeting's attendance sheet: typed once, then started again from the company's last meeting. */
+function AttendanceSheet({ decision: d, reusable }: { decision: Decision; reusable: Decision["governance_attendance"] }) {
+  const t = useT();
+  const qc = useQueryClient();
+  const save = useServerFn(saveAttendance);
+  const [rows, setRows] = useState<Row[]>(() => toRows(d.governance_attendance, true));
+  const set = (i: number, patch: Partial<Row>) => setRows((all) => all.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  const entries = rows
+    .filter((r) => r.name.trim())
+    .map((r) => ({ ...r, shares: r.shares.trim() === "" ? null : Math.max(0, Math.floor(Number(r.shares) || 0)) }));
+  const mutation = useMutation({
+    mutationFn: () => save({ data: { decision_id: d.id, entries } }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["decisions"] });
+      toast.success(t("Feuille de présence enregistrée."));
+    },
+    onError: () => toast.error(t("La feuille de présence n’a pas pu être enregistrée.")),
+  });
+  const summary = attendanceSummary(entries);
+  return (
+    <details className="contract-template" data-testid="attendance-sheet">
+      <summary>
+        {t("Feuille de présence")}
+        {d.governance_attendance.length ? ` (${d.governance_attendance.length})` : ""}
+      </summary>
+      {rows.map((r, i) => (
+        <div className="attendance-row" key={i} data-testid="attendance-row">
+          <input aria-label={t("Nom du participant")} placeholder={t("Nom du participant")} maxLength={180} value={r.name} onChange={(e) => set(i, { name: e.target.value })} />
+          <input aria-label={t("Qualité")} placeholder={t("Qualité")} maxLength={120} value={r.capacity} onChange={(e) => set(i, { capacity: e.target.value })} />
+          <input aria-label={t("Parts ou actions")} placeholder={t("Parts ou actions")} type="number" min={0} step={1} value={r.shares} onChange={(e) => set(i, { shares: e.target.value })} />
+          <select aria-label={t("Présence")} value={r.presence} onChange={(e) => set(i, { presence: e.target.value as Row["presence"] })}>
+            {PRESENCES.map((p) => (
+              <option key={p} value={p}>
+                {t(p)}
+              </option>
+            ))}
+          </select>
+          {r.presence === "Représenté" ? (
+            <input aria-label={t("Représenté par")} placeholder={t("Représenté par")} maxLength={180} value={r.proxy} onChange={(e) => set(i, { proxy: e.target.value })} />
+          ) : (
+            <span />
+          )}
+          <Button variant="ghost" size="icon" aria-label={t("Retirer")} onClick={() => setRows((all) => all.filter((_, j) => j !== i))}>
+            <X />
+          </Button>
+        </div>
+      ))}
+      {entries.length ? (
+        <p className="price-note" data-testid="attendance-summary">
+          {summary.present} {t("présents")} · {summary.represented} {t("représentés")} · {summary.absent} {t("absents")}
+          {summary.percent === null
+            ? ""
+            : ` · ${t("Parts présentes ou représentées")} : ${summary.heldShares} / ${summary.totalShares} (${summary.percent} %)`}
+        </p>
+      ) : null}
+      <div className="contract-template-actions">
+        <Button variant="outline" disabled={rows.length >= 100} onClick={() => setRows((all) => [...all, { name: "", capacity: "", shares: "", presence: "Présent", proxy: "" }])}>
+          <Plus />
+          {t("Ajouter un participant")}
+        </Button>
+        {reusable.length ? (
+          <Button variant="outline" onClick={() => setRows(toRows(reusable, false))}>
+            {t("Reprendre les participants de la dernière réunion")}
+          </Button>
+        ) : null}
+        <Button disabled={mutation.isPending} onClick={() => mutation.mutate()}>
+          {t(mutation.isPending ? "Enregistrement…" : "Enregistrer la feuille de présence")}
+        </Button>
+      </div>
+      {entries.length ? (
+        <DraftDocument title="Projet de feuille de présence" text={attendanceDraft(d, entries)} file="feuille-de-presence.txt" />
+      ) : null}
+      <p className="price-note">
+        {t("La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.")}
+      </p>
+    </details>
   );
 }
 

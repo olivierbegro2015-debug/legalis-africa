@@ -154,6 +154,54 @@ export type Database = {
           },
         ]
       }
+      governance_attendance: {
+        Row: {
+          capacity: string
+          created_at: string
+          decision_id: string
+          id: string
+          name: string
+          position: number
+          presence: string
+          proxy: string
+          shares: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: string
+          created_at?: string
+          decision_id: string
+          id?: string
+          name: string
+          position: number
+          presence?: string
+          proxy?: string
+          shares?: number | null
+          user_id?: string
+        }
+        Update: {
+          capacity?: string
+          created_at?: string
+          decision_id?: string
+          id?: string
+          name?: string
+          position?: number
+          presence?: string
+          proxy?: string
+          shares?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_attendance_decision_id_fkey"
+            columns: ["decision_id"]
+            isOneToOne: false
+            referencedRelation: "governance_decisions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       governance_decisions: {
         Row: {
           agenda: string
@@ -669,6 +717,10 @@ export type Database = {
       }
       open_monthly_control_for: {
         Args: { _company: string; _period: string; _user_id: string }
+        Returns: undefined
+      }
+      save_attendance: {
+        Args: { _decision_id: string; _entries: Json }
         Returns: undefined
       }
       start_monthly_followup: {

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { convocationDeadline, convocationStatus, decisionStatus, governanceActions } from "@/lib/governance";
-import { agendaItems, convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
+import {
+  attendanceSummary,
+  convocationDeadline,
+  convocationStatus,
+  decisionStatus,
+  governanceActions,
+  reusableAttendance,
+} from "@/lib/governance";
+import { agendaItems, attendanceDraft, convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
 import { DECISION_KINDS } from "@/lib/governance";
 
 const today = new Date("2026-12-07T10:00:00Z");
@@ -100,5 +107,62 @@ describe("projets de convocation et trames de procès-verbaux", () => {
     expect(text).toContain("2. Associés présents ou représentés et quorum");
     expect(text).toContain("Résolution n° 3 — Affectation du résultat");
     expect(minutesDraft({ ...source, kind: "Décision de la gérance" })).toContain("1. Identité et qualité du ou des gérants");
+  });
+});
+
+describe("feuilles de présence", () => {
+  const sheet = [
+    { position: 0, name: "Awa Koné", capacity: "Associée gérante", shares: 600, presence: "Présent", proxy: "" },
+    { position: 1, name: "Yao Kouassi", capacity: "Associé", shares: 300, presence: "Représenté", proxy: "Awa Koné" },
+    { position: 2, name: "Marie Bamba", capacity: "Associée", shares: 100, presence: "Absent", proxy: "" },
+  ];
+  it("compte les présents, représentés et absents, et la part du capital présente ou représentée", () =>
+    expect(attendanceSummary(sheet)).toEqual({
+      present: 1,
+      represented: 1,
+      absent: 1,
+      heldShares: 900,
+      totalShares: 1000,
+      percent: 90,
+    }));
+  it("sans parts saisies, aucun pourcentage n’est avancé", () =>
+    expect(attendanceSummary([{ presence: "Présent", shares: null }]).percent).toBeNull());
+  it("la feuille se reprend depuis la dernière réunion de la même entreprise, jamais d’une autre", () => {
+    const d = (id: string, company: string, decision_date: string, governance_attendance = sheet) => ({
+      id,
+      company,
+      decision_date,
+      governance_attendance,
+    });
+    const all = [
+      d("ancienne", "Alpha", "2025-06-30", [sheet[2]!]),
+      d("recente", "Alpha", "2026-06-30", [sheet[1]!, sheet[0]!]),
+      d("autre", "Beta", "2026-11-01"),
+      d("nouvelle", "Alpha", "2026-12-30", []),
+    ];
+    expect(reusableAttendance(all, { id: "nouvelle", company: "Alpha" }).map((e) => e.name)).toEqual([
+      "Awa Koné",
+      "Yao Kouassi",
+    ]);
+    expect(reusableAttendance(all, { id: "x", company: "Gamma" })).toEqual([]);
+  });
+  it("le projet de feuille reprend chaque participant, son représentant et la place de la signature", () => {
+    const text = attendanceDraft(
+      {
+        company: "Alpha",
+        kind: "Assemblée générale ordinaire",
+        title: "Approbation des comptes",
+        decision_date: "2026-12-30",
+        meeting_time: "",
+        meeting_place: "",
+        agenda: "",
+        convener: "",
+      },
+      sheet,
+    );
+    expect(text).toContain("seule la feuille signée fait foi");
+    expect(text).toContain("1. Awa Koné, Associée gérante");
+    expect(text).toContain("Représenté par Awa Koné");
+    expect(text).toContain("Parts ou actions : 100");
   });
 });

@@ -8,8 +8,14 @@ import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
 import { firmContractsOptions } from "@/lib/contracts-queries";
-import { convocationDeadline, convocationStatus, decisionStatus, needsConvocation } from "@/lib/governance";
-import { convocationDraft, minutesDraft } from "@/lib/governance-documents";
+import {
+  attendanceSummary,
+  convocationDeadline,
+  convocationStatus,
+  decisionStatus,
+  needsConvocation,
+} from "@/lib/governance";
+import { attendanceDraft, convocationDraft, minutesDraft } from "@/lib/governance-documents";
 import { firmDecisionsOptions } from "@/lib/governance-queries";
 import { openPrivateFile } from "@/lib/open-private-file";
 import { toast } from "sonner";
@@ -169,6 +175,8 @@ function FirmLegalFiles() {
             decisions.map((d) => {
               const status = decisionStatus(d.decision_date, d.minutes_done, new Date());
               const notice = convocationStatus(d, new Date());
+              const sheet = [...d.governance_attendance].sort((a, b) => a.position - b.position);
+              const tally = attendanceSummary(sheet);
               return (
                 <article className="border-b border-border py-4" key={d.id} data-testid="firm-decision">
                   <h3 className="text-sm font-medium">
@@ -193,6 +201,18 @@ function FirmLegalFiles() {
                     <details className="contract-template" data-testid="firm-draft-convocation">
                       <summary>Projet de convocation du client (à valider)</summary>
                       <pre className="draft-text">{convocationDraft(d)}</pre>
+                    </details>
+                  ) : null}
+                  {sheet.length ? (
+                    <details className="contract-template" data-testid="firm-attendance">
+                      <summary>
+                        Feuille de présence du client (à valider) : {tally.present} présents · {tally.represented}{" "}
+                        représentés · {tally.absent} absents
+                        {tally.percent === null
+                          ? ""
+                          : ` · parts présentes ou représentées : ${tally.heldShares} / ${tally.totalShares} (${tally.percent} %)`}
+                      </summary>
+                      <pre className="draft-text">{attendanceDraft(d, sheet)}</pre>
                     </details>
                   ) : null}
                   <details className="contract-template" data-testid="firm-draft-minutes">

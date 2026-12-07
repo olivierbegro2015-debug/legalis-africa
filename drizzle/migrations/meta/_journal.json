@@ -134,6 +134,13 @@
       "when": 1796626312554,
       "tag": "0018_governance_convocations",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796626802449,
+      "tag": "0019_governance_attendance",
+      "breakpoints": true
     }
   ]
 }

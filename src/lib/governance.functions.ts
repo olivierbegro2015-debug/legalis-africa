@@ -1,10 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { DECISION_KINDS } from "@/lib/governance";
+import { DECISION_KINDS, PRESENCES } from "@/lib/governance";
 
 const FIELDS =
-  "id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on";
+  "id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on, governance_attendance(position, name, capacity, shares, presence, proxy)";
 
 export const listDecisions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -51,6 +51,34 @@ export const saveDecision = createServerFn({ method: "POST" })
           .select("id");
     const { data: rows, error } = await query;
     if (error || !rows?.length) throw new Error("La décision n’a pas pu être enregistrée.");
+    return { ok: true };
+  });
+
+/** Replaces a meeting's attendance sheet in one step. Row-level rules keep it on the caller's own decisions. */
+export const saveAttendance = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    z.object({
+      decision_id: z.string().uuid(),
+      entries: z
+        .array(
+          z.object({
+            name: z.string().trim().min(1).max(180),
+            capacity: z.string().trim().max(120),
+            shares: z.number().int().min(0).max(1_000_000_000_000).nullable(),
+            presence: z.enum(PRESENCES),
+            proxy: z.string().trim().max(180),
+          }),
+        )
+        .max(100),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.rpc("save_attendance", {
+      _decision_id: data.decision_id,
+      _entries: data.entries.map((e) => ({ ...e, proxy: e.presence === "Représenté" ? e.proxy : "" })),
+    });
+    if (error) throw new Error("La feuille de présence n’a pas pu être enregistrée.");
     return { ok: true };
   });
 

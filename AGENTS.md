@@ -61,11 +61,12 @@ use the editor.
 - The month's campaign is opened on demand by `ensure_monthly_controls` when the client or the firm loads their list (idempotent, one per client and month), not by a scheduled job: nothing runs when nobody looks.
 - A monthly report reaches the client only when a reviewer publishes it (`validated_by` must be the caller); no draft report is stored, and clients have read-only access to controls and items.
 - Client dashboard figures and the diagnostic estimate come from pure functions (`portal-dashboard.ts`, `diagnostic.ts`) over real rows and catalogue prices; never hard-code counts or scores.
-- Ecosystem platforms (`ecosystem.ts`) are separate products; a listing never implies data exchange.
+- Ecosystem listings (`ecosystem.ts`) never imply data exchange.
 - `legal_files`: owner-written, reviewer read-only; dates from `annualMeeting` (`legal-file.ts`), labelled indicative.
 - `/contact` takes `objet`/`entreprise` search values to prefill; normal qualification still applies.
 - Signed contracts: append-only, own API route.
 - Migrations: `REVOKE ALL` before grants.
 - Contract signatures: server-written only (server hash); users SELECT only.
-- Governance status/actions: pure functions in `governance.ts`.
-- Governance drafts (`governance-documents.ts`): on demand, French, unstored.
+- Governance rules: pure, in `governance.ts`.
+- Governance drafts: on demand, French, unstored.
+- Attendance sheets: saved whole via invoker RPC `save_attendance`.

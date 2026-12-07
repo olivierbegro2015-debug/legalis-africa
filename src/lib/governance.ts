@@ -83,3 +83,35 @@ export function governanceActions(
   }
   return actions;
 }
+
+export const PRESENCES = ["Présent", "Représenté", "Absent"] as const;
+
+/**
+ * What an attendance sheet adds up to: who came, and the share of the capital present or represented.
+ * A count only — whether the quorum is met depends on the company's form and articles, which the firm checks.
+ */
+export function attendanceSummary(entries: { presence: string; shares: number | null }[]) {
+  const count = (presence: string) => entries.filter((e) => e.presence === presence).length;
+  const sum = (rows: typeof entries) => rows.reduce((total, e) => total + (e.shares ?? 0), 0);
+  const totalShares = sum(entries);
+  const heldShares = sum(entries.filter((e) => e.presence !== "Absent"));
+  return {
+    present: count("Présent"),
+    represented: count("Représenté"),
+    absent: count("Absent"),
+    heldShares,
+    totalShares,
+    percent: totalShares > 0 ? Math.round((heldShares * 1000) / totalShares) / 10 : null,
+  };
+}
+
+/** The participants of the latest other meeting of the same company, to start a new sheet from: everyone present again. */
+export function reusableAttendance<E extends { position: number }>(
+  decisions: { id: string; company: string; decision_date: string; governance_attendance: E[] }[],
+  current: { id: string; company: string },
+) {
+  const source = decisions
+    .filter((d) => d.id !== current.id && d.company === current.company && d.governance_attendance.length > 0)
+    .sort((a, b) => b.decision_date.localeCompare(a.decision_date))[0];
+  return source ? [...source.governance_attendance].sort((a, b) => a.position - b.position) : [];
+}

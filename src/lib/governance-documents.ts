@@ -134,3 +134,26 @@ export function minutesDraft(d: DraftSource) {
     "[Signatures]",
   ].join("\n");
 }
+
+export type AttendanceLine = { name: string; capacity: string; shares: number | null; presence: string; proxy: string };
+
+/** A draft attendance sheet for the meeting, one line per participant with room to sign. */
+export function attendanceDraft(d: DraftSource, entries: AttendanceLine[]) {
+  return [
+    "PROJET DE FEUILLE DE PRÉSENCE — à faire valider par le cabinet ; seule la feuille signée fait foi",
+    "",
+    ...heading(d),
+    "",
+    `FEUILLE DE PRÉSENCE — ${d.kind.toUpperCase()} DU ${frenchDay(d.decision_date).toUpperCase()}`,
+    `Objet : ${d.title}`,
+    "",
+    ...entries.flatMap((e, i) => [
+      `${i + 1}. ${e.name}${e.capacity ? `, ${e.capacity}` : ""}`,
+      `   Parts ou actions : ${e.shares ?? BLANK}`,
+      `   ${e.presence}${e.presence === "Représenté" ? ` par ${e.proxy || BLANK}` : ""}`,
+      `   Signature : ${e.presence === "Absent" ? "—" : "[signature]"}`,
+      "",
+    ]),
+    "Feuille certifiée par : [nom, qualité et signature]",
+  ].join("\n");
+}
