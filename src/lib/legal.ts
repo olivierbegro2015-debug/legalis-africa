@@ -15,4 +15,6 @@ export const COMPANY = {
   whatsapp: "https://wa.me/2250777346136",
   linkedin: "https://www.linkedin.com/company/legalis-africa",
   manager: "Olivier BEGRO",
+  /** Public address of the published site; links in e-mails always start here. */
+  site: "https://new-home-for-apps.lovable.app",
 } as const;

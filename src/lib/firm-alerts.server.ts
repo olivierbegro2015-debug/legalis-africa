@@ -1,5 +1,5 @@
-import { getRequest } from "@tanstack/react-start/server";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
+import { COMPANY } from "@/lib/legal";
 
 /**
  * Tells the firm by email that something new arrived. The template has a fixed recipient.
@@ -7,7 +7,7 @@ import { sendTemplateEmail } from "@/lib/email-templates/send-email";
  */
 export async function alertFirm(key: string, title: string, lines: string[], path: string) {
   try {
-    const link = new URL(path, getRequest().url).toString();
+    const link = new URL(path, COMPANY.site).toString();
     await sendTemplateEmail("firm-alert", "", {
       templateData: { title, lines, link },
       idempotencyKey: `firm-alert-${key}`,

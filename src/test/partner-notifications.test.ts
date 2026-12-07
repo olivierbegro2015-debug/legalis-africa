@@ -3,7 +3,6 @@ import { partnerDecisionNotice } from '@/lib/partners';
 
 const { send } = vi.hoisted(() => ({ send: vi.fn() }));
 vi.mock('@/lib/email-templates/send-email', () => ({ sendTemplateEmail: send }));
-vi.mock('@tanstack/react-start/server', () => ({ getRequest: () => ({ url: 'https://new-home-for-apps.lovable.app/partenaires-cabinet' }) }));
 import { notifyPartnerDecision } from '@/lib/partner-notifications.server';
 
 const application = {
@@ -34,6 +33,10 @@ describe('notifications de décision partenaire', () => {
     expect(send).toHaveBeenCalledWith('partner-decision', 'partenaire@example.org', expect.objectContaining({
       idempotencyKey: 'partner-decision-67c5eafb-468f-4529-b31b-6e147ba6f383-2026-12-07T08:02:00.000Z-accepted',
     }));
+  });
+  it('le lien de l’e-mail mène au site publié, quelle que soit l’adresse d’où le cabinet décide', async () => {
+    await notifyPartnerDecision(application, 'accepted');
+    expect(send.mock.calls[0]?.[2].templateData.link).toBe('https://new-home-for-apps.lovable.app/espace-partenaire');
   });
   it('une nouvelle acceptation a une nouvelle clé de décision', async () => {
     await notifyPartnerDecision(application, 'accepted');

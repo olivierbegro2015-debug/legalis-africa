@@ -1,4 +1,3 @@
-import { getRequest } from '@tanstack/react-start/server';
 import { z } from 'zod';
 import { sendTemplateEmail } from '@/lib/email-templates/send-email';
 import { COMPANY } from '@/lib/legal';
@@ -18,7 +17,7 @@ export async function notifyPartnerDecision(application: {
         decision,
         name: application.contact_name,
         organisation: application.organisation,
-        link: new URL('/espace-partenaire', getRequest().url).toString(),
+        link: new URL('/espace-partenaire', COMPANY.site).toString(),
       },
       idempotencyKey: `partner-decision-${application.id}-${application.decided_at}-${decision}`,
       replyTo: COMPANY.email,

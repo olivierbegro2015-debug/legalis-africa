@@ -79,3 +79,4 @@
 - [x] Convocations par e-mail depuis le registre des décisions : adresses saisies par le client (30 au plus), confirmation explicite, une fois par adresse et par date ; envoi réel vérifié.
 - [x] Analyse approfondie après l’espace partenaires : un avertissement corrigé (un partenaire retiré ne voit plus ses recommandations) ; correction rejouée avec un compte partenaire retiré (page et lecture directe).
 - [ ] E-mails : l’expéditeur affiché est @sankofaone.com ; à remplacer par un domaine LEGALIS AFRICA si le propriétaire le souhaite.
+- [x] E-mails partenaires rejoués de bout en bout avec un compte d’essai (demande, acceptation, retrait, nouvelle acceptation) ; correction : les liens des e-mails mènent toujours au site publié. Contenu reçu en boîte non relu par l’agent ; données d’essai supprimées.
