@@ -1073,5 +1073,21 @@
   "Aucune entreprise enregistrée pour le moment.": "No company saved yet.",
   "Toutes mes entreprises sont affichées.": "All my companies are shown.",
   "Tout afficher": "Show all",
-  "Documents RH": "HR documents"
+  "Documents RH": "HR documents",
+  "Salariés et documents RH": "Employees and HR documents",
+  "Les documents RH de vos salariés déposés par le cabinet : contrats, bulletins de paie, pièces et attestations.": "Your employees’ HR documents filed by the firm: contracts, payslips, supporting documents and certificates.",
+  "Aucun document RH n’a encore été déposé par le cabinet pour vos salariés.": "The firm has not yet filed any HR document for your employees.",
+  "Fonction non renseignée": "Position not provided",
+  "Ces documents sont déposés par le cabinet. Seuls vous et le cabinet pouvez les ouvrir ; chaque ouverture est enregistrée.": "These documents are filed by the firm. Only you and the firm can open them; each opening is recorded.",
+  "Impossible de charger vos documents RH.": "Your HR documents could not be loaded.",
+  "Documents RH du cabinet": "Firm HR documents",
+  "Avenant": "Amendment",
+  "Bulletin de paie": "Payslip",
+  "Pièce d’identité": "Identity document",
+  "Déclaration CNPS": "CNPS declaration",
+  "Attestation ou certificat de travail": "Employment certificate",
+  "Congés et absences": "Leave and absences",
+  "Discipline": "Disciplinary matters",
+  "Fin de contrat": "End of contract",
+  "Autre": "Other"
 }

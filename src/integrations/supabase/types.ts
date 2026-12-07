@@ -548,6 +548,7 @@ export type Database = {
       }
       hr_employees: {
         Row: {
+          client_id: string | null
           company: string
           created_at: string
           created_by: string
@@ -558,6 +559,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          client_id?: string | null
           company: string
           created_at?: string
           created_by?: string
@@ -567,6 +569,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          client_id?: string | null
           company?: string
           created_at?: string
           created_by?: string
@@ -575,7 +578,15 @@ export type Database = {
           position?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "hr_employees_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       legal_files: {
         Row: {

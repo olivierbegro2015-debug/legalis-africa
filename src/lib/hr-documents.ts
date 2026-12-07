@@ -56,3 +56,19 @@ export function hrOverview(employees: Employee[]) {
     withoutContract: employees.filter((e) => !e.hr_documents.some((d) => d.category === "Contrat de travail")).length,
   };
 }
+
+type ClientCompany = { id: string; user_id: string; name: string };
+
+/** Choices of client company for an employee; two accounts using the same name are told apart by a short account mark. */
+export function clientCompanyChoices(clients: ClientCompany[]): { id: string; label: string }[] {
+  const key = (name: string) => name.trim().toLocaleLowerCase("fr");
+  const uses = new Map<string, number>();
+  for (const c of clients) uses.set(key(c.name), (uses.get(key(c.name)) ?? 0) + 1);
+  return clients.map((c) => ({ id: c.id, label: (uses.get(key(c.name)) ?? 0) > 1 ? `${c.name} · compte ${c.user_id.slice(0, 8)}` : c.name }));
+}
+
+/** The client company an employee is linked to, if any: same account and same name. */
+export function linkedClientCompany(employee: { client_id: string | null; company: string }, clients: ClientCompany[]): string {
+  const name = employee.company.trim().toLocaleLowerCase("fr");
+  return clients.find((c) => c.user_id === employee.client_id && c.name.trim().toLocaleLowerCase("fr") === name)?.id ?? "";
+}

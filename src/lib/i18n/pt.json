@@ -1073,5 +1073,21 @@
   "Aucune entreprise enregistrée pour le moment.": "Nenhuma empresa registada de momento.",
   "Toutes mes entreprises sont affichées.": "Todas as minhas empresas são apresentadas.",
   "Tout afficher": "Mostrar tudo",
-  "Documents RH": "Documentos de RH"
+  "Documents RH": "Documentos de RH",
+  "Salariés et documents RH": "Trabalhadores e documentos de RH",
+  "Les documents RH de vos salariés déposés par le cabinet : contrats, bulletins de paie, pièces et attestations.": "Os documentos de RH dos seus trabalhadores depositados pelo gabinete: contratos, recibos de vencimento, documentos e declarações.",
+  "Aucun document RH n’a encore été déposé par le cabinet pour vos salariés.": "O gabinete ainda não depositou nenhum documento de RH para os seus trabalhadores.",
+  "Fonction non renseignée": "Função não indicada",
+  "Ces documents sont déposés par le cabinet. Seuls vous et le cabinet pouvez les ouvrir ; chaque ouverture est enregistrée.": "Estes documentos são depositados pelo gabinete. Só você e o gabinete os podem abrir; cada abertura fica registada.",
+  "Impossible de charger vos documents RH.": "Não foi possível carregar os seus documentos de RH.",
+  "Documents RH du cabinet": "Documentos de RH do gabinete",
+  "Avenant": "Adenda",
+  "Bulletin de paie": "Recibo de vencimento",
+  "Pièce d’identité": "Documento de identidade",
+  "Déclaration CNPS": "Declaração CNPS",
+  "Attestation ou certificat de travail": "Declaração ou certificado de trabalho",
+  "Congés et absences": "Férias e ausências",
+  "Discipline": "Disciplina",
+  "Fin de contrat": "Fim do contrato",
+  "Autre": "Outro"
 }

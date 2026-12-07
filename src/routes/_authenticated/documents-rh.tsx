@@ -8,7 +8,15 @@ import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/catalog";
-import { groupEmployees, HR_BUCKET, HR_CATEGORIES, hrFileRefusal, hrOverview } from "@/lib/hr-documents";
+import {
+  clientCompanyChoices,
+  groupEmployees,
+  HR_BUCKET,
+  HR_CATEGORIES,
+  hrFileRefusal,
+  hrOverview,
+  linkedClientCompany,
+} from "@/lib/hr-documents";
 import { listHrEmployees, recordHrDocument, saveHrEmployee } from "@/lib/hr-documents.functions";
 import { documentPath } from "@/lib/mission-exchange";
 import { openPrivateFile } from "@/lib/open-private-file";
@@ -55,7 +63,9 @@ function HrError({ error, reset }: ErrorComponentProps) {
   );
 }
 
-type Employee = Extract<Awaited<ReturnType<typeof listHrEmployees>>, { allowed: true }>["employees"][number];
+type Listing = Extract<Awaited<ReturnType<typeof listHrEmployees>>, { allowed: true }>;
+type Employee = Listing["employees"][number];
+type Clients = Listing["clients"];
 
 const day = (iso: string) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(new Date(iso));
 
@@ -81,7 +91,7 @@ function HrDocuments() {
   }
   const overview = hrOverview(data.employees);
   const groups = groupEmployees(data.employees, search);
-  const companies = [...new Set(data.employees.map((e) => e.company))].sort((a, b) => a.localeCompare(b, "fr"));
+  const clients = data.clients;
   return (
     <SiteShell>
       <section className="section">
@@ -90,7 +100,8 @@ function HrDocuments() {
           <h1 className="page-title">Documents RH des salariés</h1>
           <p className="page-intro">
             Les salariés des entreprises suivies et leurs documents : contrats, bulletins de paie, pièces et attestations.
-            Seul le cabinet y a accès ; chaque dépôt et chaque ouverture est inscrit au journal d’audit.
+            Le cabinet dépose ; un salarié rattaché à l’entreprise d’un client est visible, en lecture seule, dans
+            l’espace de ce client. Chaque dépôt et chaque ouverture est inscrit au journal d’audit.
           </p>
           <div className="portal-stats portal-stats-4">
             <div className="portal-stat">
@@ -125,7 +136,7 @@ function HrDocuments() {
           {adding ? (
             <div className="legal-file mt-6">
               <h2>Ajouter un salarié</h2>
-              <EmployeeForm employee={null} companies={companies} onDone={() => setAdding(false)} />
+              <EmployeeForm employee={null} clients={clients} onDone={() => setAdding(false)} />
             </div>
           ) : null}
           {data.employees.length === 0 ? (
@@ -143,7 +154,7 @@ function HrDocuments() {
                   {g.company} <small className="text-sm text-muted-foreground">· {g.employees.length} salarié(s)</small>
                 </h2>
                 {g.employees.map((e) => (
-                  <EmployeeCard key={e.id} employee={e} companies={companies} />
+                  <EmployeeCard key={e.id} employee={e} clients={clients} />
                 ))}
               </section>
             ))
@@ -161,7 +172,7 @@ function HrDocuments() {
   );
 }
 
-function EmployeeCard({ employee: e, companies }: { employee: Employee; companies: string[] }) {
+function EmployeeCard({ employee: e, clients }: { employee: Employee; clients: Clients }) {
   const [editing, setEditing] = useState(false);
   const open = (id: string, name: string) =>
     openPrivateFile(`/api/hr-documents/${id}`, name).catch((err: unknown) =>
@@ -173,6 +184,9 @@ function EmployeeCard({ employee: e, companies }: { employee: Employee; companie
         <div className="min-w-0">
           <h3 className="text-base font-medium">{e.full_name}</h3>
           <p className="mt-1 text-xs text-muted-foreground">{e.position || "Fonction non renseignée"}</p>
+          <p className="mt-1 text-xs" data-testid="hr-sharing">
+            {e.client_id ? "Visible dans l’espace de l’entreprise cliente" : "Cabinet seul : aucun compte client rattaché"}
+          </p>
         </div>
         <span className="status-tag shrink-0">{e.hr_documents.length} document(s)</span>
       </div>
@@ -198,7 +212,7 @@ function EmployeeCard({ employee: e, companies }: { employee: Employee; companie
       )}
       <DocumentUpload employeeId={e.id} />
       {editing ? (
-        <EmployeeForm employee={e} companies={companies} onDone={() => setEditing(false)} />
+        <EmployeeForm employee={e} clients={clients} onDone={() => setEditing(false)} />
       ) : (
         <Button variant="link" size="sm" onClick={() => setEditing(true)}>
           Corriger la fiche du salarié
@@ -277,14 +291,22 @@ function DocumentUpload({ employeeId }: { employeeId: string }) {
   );
 }
 
-function EmployeeForm({ employee: e, companies, onDone }: { employee: Employee | null; companies: string[]; onDone: () => void }) {
+function EmployeeForm({ employee: e, clients, onDone }: { employee: Employee | null; clients: Clients; onDone: () => void }) {
+  // "" means a company with no client account: the employee then stays with the firm.
+  const [client, setClient] = useState(e ? linkedClientCompany(e, clients) : (clients[0]?.id ?? ""));
   const qc = useQueryClient();
   const save = useServerFn(saveHrEmployee);
   const mutation = useMutation({
     mutationFn: (f: FormData) => {
       const text = (name: string) => String(f.get(name) ?? "").trim();
       return save({
-        data: { company: text("company"), full_name: text("full_name"), position: text("position"), ...(e ? { id: e.id } : {}) },
+        data: {
+          client_company_id: client || null,
+          company: client ? "" : text("company"),
+          full_name: text("full_name"),
+          position: text("position"),
+          ...(e ? { id: e.id } : {}),
+        },
       });
     },
     onSuccess: async () => {
@@ -298,18 +320,28 @@ function EmployeeForm({ employee: e, companies, onDone }: { employee: Employee |
     ev.preventDefault();
     mutation.mutate(new FormData(ev.currentTarget));
   };
-  const listId = `entreprises-rh-${e?.id ?? "nouveau"}`;
   return (
     <form className="form-stack mt-3" onSubmit={submit}>
       <label className="field-label">
-        Entreprise
-        <input name="company" required maxLength={180} list={listId} defaultValue={e?.company ?? ""} />
-        <datalist id={listId}>
-          {companies.map((c) => (
-            <option key={c} value={c} />
+        Entreprise cliente
+        <select value={client} onChange={(ev) => setClient(ev.target.value)}>
+          {clientCompanyChoices(clients).map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label}
+            </option>
           ))}
-        </datalist>
+          <option value="">Autre entreprise (sans compte client)</option>
+        </select>
       </label>
+      {client ? (
+        <p className="exchange-note">Le client verra ce salarié et ses documents dans son espace, sans pouvoir les modifier.</p>
+      ) : (
+        <label className="field-label">
+          Nom de l’entreprise
+          <input name="company" required maxLength={180} defaultValue={e?.company ?? ""} />
+          <span className="exchange-note">Sans compte client rattaché, ce salarié reste visible du cabinet seul.</span>
+        </label>
+      )}
       <label className="field-label">
         Nom et prénoms du salarié
         <input name="full_name" required maxLength={180} defaultValue={e?.full_name ?? ""} />

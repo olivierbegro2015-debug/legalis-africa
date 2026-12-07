@@ -40,6 +40,7 @@ import { Route as AuthenticatedGouvernanceRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPartenairesCabinetRouteImport } from './routes/_authenticated/partenaires-cabinet'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedProspectsRouteImport } from './routes/_authenticated/prospects'
+import { Route as AuthenticatedSalariesRouteImport } from './routes/_authenticated/salaries'
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
 import { Route as ApiAssistantRouteImport } from './routes/api/assistant'
@@ -220,6 +221,11 @@ const AuthenticatedProspectsRoute = AuthenticatedProspectsRouteImport.update({
   path: '/prospects',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSalariesRoute = AuthenticatedSalariesRouteImport.update({
+  id: '/salaries',
+  path: '/salaries',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSuiviMensuelRoute =
   AuthenticatedSuiviMensuelRouteImport.update({
     id: '/suivi-mensuel',
@@ -341,6 +347,7 @@ export interface FileRoutesByFullPath {
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/prospects': typeof AuthenticatedProspectsRoute
+  '/salaries': typeof AuthenticatedSalariesRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/prospects': typeof AuthenticatedProspectsRoute
+  '/salaries': typeof AuthenticatedSalariesRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -440,6 +448,7 @@ export interface FileRoutesById {
   '/_authenticated/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/prospects': typeof AuthenticatedProspectsRoute
+  '/_authenticated/salaries': typeof AuthenticatedSalariesRoute
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
   '/api/assistant': typeof ApiAssistantRoute
@@ -491,6 +500,7 @@ export interface FileRouteTypes {
     | '/partenaires-cabinet'
     | '/profil'
     | '/prospects'
+    | '/salaries'
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
@@ -539,6 +549,7 @@ export interface FileRouteTypes {
     | '/partenaires-cabinet'
     | '/profil'
     | '/prospects'
+    | '/salaries'
     | '/suivi-mensuel'
     | '/tri'
     | '/api/assistant'
@@ -589,6 +600,7 @@ export interface FileRouteTypes {
     | '/_authenticated/partenaires-cabinet'
     | '/_authenticated/profil'
     | '/_authenticated/prospects'
+    | '/_authenticated/salaries'
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
     | '/api/assistant'
@@ -863,6 +875,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProspectsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/salaries': {
+      id: '/_authenticated/salaries'
+      path: '/salaries'
+      fullPath: '/salaries'
+      preLoaderRoute: typeof AuthenticatedSalariesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/suivi-mensuel': {
       id: '/_authenticated/suivi-mensuel'
       path: '/suivi-mensuel'
@@ -997,6 +1016,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPartenairesCabinetRoute: typeof AuthenticatedPartenairesCabinetRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedProspectsRoute: typeof AuthenticatedProspectsRoute
+  AuthenticatedSalariesRoute: typeof AuthenticatedSalariesRoute
   AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
 }
@@ -1013,6 +1033,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPartenairesCabinetRoute: AuthenticatedPartenairesCabinetRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedProspectsRoute: AuthenticatedProspectsRoute,
+  AuthenticatedSalariesRoute: AuthenticatedSalariesRoute,
   AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,
 }

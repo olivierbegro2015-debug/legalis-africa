@@ -131,6 +131,11 @@ function Portal() {
                 FISCALIS 360</Link>
             </Button>
             <Button variant="ghost" asChild>
+              <Link to="/salaries">
+                <FileUser />
+                {t("Documents RH")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
               <Link to="/espace-partenaire">
                 <Handshake />
                 {t("Espace partenaires")}</Link>
@@ -165,7 +170,7 @@ function Portal() {
                 <Button variant="ghost" asChild>
                   <Link to="/documents-rh">
                     <FileUser />
-                    {t("Documents RH")}</Link>
+                    {t("Documents RH du cabinet")}</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link to="/suivi-mensuel">

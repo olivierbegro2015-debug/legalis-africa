@@ -1073,5 +1073,21 @@
   "Aucune entreprise enregistrée pour le moment.": "لا توجد شركة مسجّلة حاليًا.",
   "Toutes mes entreprises sont affichées.": "تُعرض جميع شركاتي.",
   "Tout afficher": "عرض الكل",
-  "Documents RH": "وثائق الموارد البشرية"
+  "Documents RH": "وثائق الموارد البشرية",
+  "Salariés et documents RH": "الموظفون ووثائق الموارد البشرية",
+  "Les documents RH de vos salariés déposés par le cabinet : contrats, bulletins de paie, pièces et attestations.": "وثائق الموارد البشرية الخاصة بموظفيكم التي أودعها المكتب: العقود وكشوف الرواتب والمستندات والشهادات.",
+  "Aucun document RH n’a encore été déposé par le cabinet pour vos salariés.": "لم يودع المكتب بعد أي وثيقة موارد بشرية لموظفيكم.",
+  "Fonction non renseignée": "الوظيفة غير محددة",
+  "Ces documents sont déposés par le cabinet. Seuls vous et le cabinet pouvez les ouvrir ; chaque ouverture est enregistrée.": "هذه الوثائق يودعها المكتب. لا يمكن فتحها إلا من قبلكم ومن قبل المكتب، ويُسجَّل كل فتح.",
+  "Impossible de charger vos documents RH.": "تعذّر تحميل وثائق الموارد البشرية الخاصة بكم.",
+  "Documents RH du cabinet": "وثائق الموارد البشرية للمكتب",
+  "Avenant": "ملحق",
+  "Bulletin de paie": "كشف الراتب",
+  "Pièce d’identité": "وثيقة الهوية",
+  "Déclaration CNPS": "تصريح CNPS",
+  "Attestation ou certificat de travail": "شهادة العمل",
+  "Congés et absences": "الإجازات والغيابات",
+  "Discipline": "التأديب",
+  "Fin de contrat": "نهاية العقد",
+  "Autre": "أخرى"
 }

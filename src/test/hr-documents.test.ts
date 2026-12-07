@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupEmployees, hrFileRefusal, hrOverview } from "@/lib/hr-documents";
+import { clientCompanyChoices, groupEmployees, hrFileRefusal, hrOverview, linkedClientCompany } from "@/lib/hr-documents";
 
 const employees = [
   { company: "Beta SA", full_name: "Zadi Paul", hr_documents: [{ category: "Bulletin de paie" }] },
@@ -22,6 +22,17 @@ describe("documents RH des salariés", () => {
 
   it("compte les salariés, les documents et les contrats manquants à partir des lignes", () => {
     expect(hrOverview(employees)).toEqual({ companies: 2, employees: 3, documents: 3, withoutContract: 2 });
+  });
+
+  it("distingue deux comptes clients qui portent le même nom d'entreprise", () => {
+    const clients = [
+      { id: "1", user_id: "aaaaaaaa-0000-0000-0000-000000000000", name: "Alpha SARL" },
+      { id: "2", user_id: "bbbbbbbb-0000-0000-0000-000000000000", name: "alpha sarl" },
+      { id: "3", user_id: "bbbbbbbb-0000-0000-0000-000000000000", name: "Beta SA" },
+    ];
+    expect(clientCompanyChoices(clients).map((c) => c.label)).toEqual(["Alpha SARL · compte aaaaaaaa", "alpha sarl · compte bbbbbbbb", "Beta SA"]);
+    expect(linkedClientCompany({ client_id: "bbbbbbbb-0000-0000-0000-000000000000", company: "Alpha SARL" }, clients)).toBe("2");
+    expect(linkedClientCompany({ client_id: null, company: "Alpha SARL" }, clients)).toBe("");
   });
 
   it("refuse un format non prévu ou un fichier de plus de 10 Mo", () => {

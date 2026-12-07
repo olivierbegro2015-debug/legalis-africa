@@ -139,4 +139,5 @@
 - [x] Plusieurs entreprises par compte : liste des entreprises dans « Mon profil », entreprise active choisie une fois et appliquée au tableau de bord, aux contrats, aux décisions, à FISCALIS 360 et au dossier juridique ; les nouvelles saisies la reprennent.
 - [ ] Plusieurs entreprises : renommer une entreprise et vue du cabinet par entreprise non faits.
 - [x] Documents RH des salariés dans l’espace cabinet : salariés par entreprise, dépôt et ouverture de documents classés par catégorie, réservés au cabinet, tracés au journal d’audit.
-- [ ] Documents RH : catégories à confirmer par le cabinet ; partage éventuel avec l’entreprise cliente selon la réponse du propriétaire.
+- [x] Documents RH partagés avec l’entreprise cliente (choix du propriétaire) : le cabinet rattache le salarié à l’entreprise d’un client, qui le retrouve en lecture seule dans son espace.
+- [ ] Documents RH : catégories à confirmer par le cabinet.

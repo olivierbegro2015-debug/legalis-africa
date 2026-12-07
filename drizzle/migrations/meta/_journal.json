@@ -253,6 +253,13 @@
       "when": 1796652440375,
       "tag": "0035_hr_documents",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796652888925,
+      "tag": "0036_hr_documents_client_access",
+      "breakpoints": true
     }
   ]
 }
