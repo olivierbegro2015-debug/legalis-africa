@@ -12,6 +12,7 @@
 | 4 | 10 s | Espace client | Suivez chaque demande : état, messages et dépôt de documents privés. |
 | 5 | 10 s | Contrats | Registre des contrats : échéances et préavis calculés, dépôt du contrat signé. |
 | 6 | 10 s | Décisions | Assemblées : convocation, feuille de présence, résolutions, projet de procès-verbal. |
+| 6 bis | 10 s | FISCALIS 360 | FISCALIS 360 : suivez vos échéances fiscales, déclarez-les et déposez vos pièces ; le cabinet vérifie. |
 | 7 | 8 s | Diagnostic | Estimez votre besoin en quelques questions. |
 | 8 | 6 s | Site sur téléphone, sélecteur de langue | Partout : téléphone, tablette, ordinateur, en cinq langues. |
 | 9 | 5 s | Logo et adresse du site | legalisafrica1.com — la validation finale reste assurée par le cabinet. |

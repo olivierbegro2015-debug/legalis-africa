@@ -91,6 +91,7 @@
 - [x] Écosystème : « E-DFE » au lieu de « E-DFE AFRICA ».
 - [x] FISCALIS 360 : module de conformité fiscale dans l'espace client (échéances calculées, alertes au tableau de bord, dossier de pièces, vérification par le cabinet), en cinq langues, tutoriel et guide Word mis à jour ; essayé avec un client d'essai côté client et côté cabinet. Rappels fiscaux par e-mail : pas encore.
 - [x] Tutoriel vidéo (78 s, voix off française OpenAI, captures réelles avec données fictives) en haut de la page « Tutoriels » ; fichier dans les Fichiers (videos/tutoriel-legalis-africa.mp4).
+- [ ] Tutoriel vidéo : étape FISCALIS 360 en cours de réalisation ; à la livraison, remplacer la vidéo de la page « Tutoriels » puis publier.
 - [x] Mention « Edit with Lovable » masquée sur le site publié (7 déc. 2026).
 - [x] WhatsApp : bouton de discussion vers le 07 77 34 61 36 (choix du propriétaire ; pas de messages automatiques).
 - [x] Hors connexion : en ligne sur legalisafrica1.com (pages déjà ouvertes consultables sans réseau) ; lecture sans réseau non essayée sur un vrai téléphone.
