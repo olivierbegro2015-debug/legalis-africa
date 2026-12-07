@@ -140,6 +140,9 @@
 - [ ] Plusieurs entreprises : renommer une entreprise et vue du cabinet par entreprise non faits.
 - [x] Documents RH des salariés dans l’espace cabinet : salariés par entreprise, dépôt et ouverture de documents classés par catégorie, réservés au cabinet, tracés au journal d’audit.
 - [x] Documents RH partagés avec l’entreprise cliente (choix du propriétaire) : le cabinet rattache le salarié à l’entreprise d’un client, qui le retrouve en lecture seule dans son espace.
-- [ ] Documents RH : catégories à confirmer par le cabinet.
+- [x] Documents RH : dix catégories proposées validées telles quelles par le cabinet.
 - [x] Accueil : portrait remplacé par une image évoquant la rencontre du droit et de la technologie ; vérifié sur ordinateur et téléphone.
 - [x] Accueil : image droit et technologie avec thème africain (lagune d’Abidjan, pagne tissé, carte de l’Afrique) ; vérifiée sur ordinateur et téléphone.
+- [x] Espace RH client testé : accès depuis le portail, ouverture PNG (200), lecture seule, cabinet refusé, anonyme refusé (401), retrait d’accès effectif (404), mobile 390 px, audit d’ouverture et cinq tests RH réussis ; salarié, fiche documentaire et rôle d’essai retirés.
+- [ ] Publier les nouveautés validées : demande de publication à lancer.
+- [ ] Nettoyage du fichier RH fictif orphelin : suppression refusée par la protection append-only ; sans fiche documentaire ni rattachement, il reste privé et inaccessible par l’application. Ne pas assouplir les droits pour le supprimer.
