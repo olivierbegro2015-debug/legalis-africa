@@ -144,5 +144,5 @@
 - [x] Accueil : portrait remplacé par une image évoquant la rencontre du droit et de la technologie ; vérifié sur ordinateur et téléphone.
 - [x] Accueil : image droit et technologie avec thème africain (lagune d’Abidjan, pagne tissé, carte de l’Afrique) ; vérifiée sur ordinateur et téléphone.
 - [x] Espace RH client testé : accès depuis le portail, ouverture PNG (200), lecture seule, cabinet refusé, anonyme refusé (401), retrait d’accès effectif (404), mobile 390 px, audit d’ouverture et cinq tests RH réussis ; salarié, fiche documentaire et rôle d’essai retirés.
-- [ ] Publier les nouveautés validées : demande de publication à lancer.
+- [x] Publication des nouveautés validées demandée pour https://legalisafrica1.com ; déploiement et parcours connecté sur le site publié non vérifiés dans cet essai.
 - [ ] Nettoyage du fichier RH fictif orphelin : suppression refusée par la protection append-only ; sans fiche documentaire ni rattachement, il reste privé et inaccessible par l’application. Ne pas assouplir les droits pour le supprimer.
