@@ -111,6 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Cabinet d’accompagnement juridique, fiscal et comptable en Côte d’Ivoire.",
       },
       { name: "author", content: "LEGALIS AFRICA" },
+      { name: "google-site-verification", content: "-nIZzUHt7GhtLT-g8p0a-HJ2V31d5IAExemzVcqJNVg" },
       { property: "og:title", content: "LEGALIS AFRICA" },
       {
         property: "og:description",
