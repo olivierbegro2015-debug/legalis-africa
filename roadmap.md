@@ -141,3 +141,4 @@
 - [x] Documents RH des salariés dans l’espace cabinet : salariés par entreprise, dépôt et ouverture de documents classés par catégorie, réservés au cabinet, tracés au journal d’audit.
 - [x] Documents RH partagés avec l’entreprise cliente (choix du propriétaire) : le cabinet rattache le salarié à l’entreprise d’un client, qui le retrouve en lecture seule dans son espace.
 - [ ] Documents RH : catégories à confirmer par le cabinet.
+- [x] Accueil : portrait remplacé par une image évoquant la rencontre du droit et de la technologie ; vérifié sur ordinateur et téléphone.

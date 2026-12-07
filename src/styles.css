@@ -1082,7 +1082,7 @@
   background: var(--secondary);
 }
 .cabinet-hero .hero-photo {
-  object-position: center top;
+  object-position: right center;
 }
 .cabinet-hero .hero-overlay {
   background: var(--light-hero-shade);

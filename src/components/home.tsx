@@ -25,7 +25,7 @@ import { EcosystemList } from "@/components/ecosystem-list";
 import { TRUSTED_CLIENTS } from "@/lib/trusted-clients";
 import { inCountry, type OhadaCountry } from "@/lib/ohada";
 import { OhadaFlag } from "@/components/ohada-flag";
-import photo from "@/assets/olivier-begro-alliance.jpg.asset.json";
+import photo from "@/assets/droit-et-technologie.jpg.asset.json";
 
 const expertises = [
   {
@@ -78,7 +78,7 @@ export function Home({ country }: { country?: OhadaCountry }) {
         <img
           className="hero-photo"
           src={photo.url}
-          alt={t("Olivier Begro, LEGALIS AFRICA, dans un cabinet contemporain")}
+          alt={t("Une balance de la justice et un ordinateur reliés par des lignes lumineuses : le droit rencontre la technologie")}
           fetchPriority="high"
         />
         <div className="hero-overlay" />
