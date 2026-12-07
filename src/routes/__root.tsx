@@ -12,6 +12,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { setUpOffline } from "@/lib/offline";
 
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -169,6 +170,9 @@ function RootComponent() {
     });
     return () => subscription.unsubscribe();
   }, [router, queryClient]);
+  useEffect(() => {
+    void setUpOffline().catch(() => undefined);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

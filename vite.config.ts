@@ -9,9 +9,37 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import path from "node:path";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   vite: {
+    plugins: [
+      // Offline support on the published site. Registered only by src/lib/offline.ts, never in dev or previews.
+      VitePWA({
+        registerType: "autoUpdate",
+        injectRegister: null,
+        manifest: false,
+        filename: "sw.js",
+        outDir: "dist/client",
+        devOptions: { enabled: false },
+        workbox: {
+          navigateFallback: null,
+          runtimeCaching: [
+            {
+              // Pages: the network first, the saved copy only when there is no connection. Sign-in round trips are never kept.
+              urlPattern: ({ request, url }) =>
+                request.mode === "navigate" && !url.pathname.startsWith("/~oauth") && !url.pathname.startsWith("/api/"),
+              handler: "NetworkFirst",
+            },
+            {
+              urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/assets/"),
+              handler: "CacheFirst",
+              options: { cacheName: "legalis-assets", expiration: { maxEntries: 300, maxAgeSeconds: 2592000 } },
+            },
+          ],
+        },
+      }),
+    ],
     resolve: {
       // React Email's HTML parser needs the hoisted entities 4.5.0 copy during server rendering.
       alias: [

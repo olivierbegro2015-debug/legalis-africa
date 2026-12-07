@@ -33,6 +33,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const path = useLocation({ select: (s) => s.pathname });
   return (
     <>
+      <a
+        className="whatsapp-float"
+        href={COMPANY.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("Discuter sur WhatsApp")}
+        title={t("Discuter sur WhatsApp")}
+      >
+        <MessageCircle />
+      </a>
       <header className="bg-background">
         <div className="container-main nav-main">
           <Brand />

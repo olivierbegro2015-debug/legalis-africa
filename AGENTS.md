@@ -48,7 +48,7 @@ use the editor.
 - The page language is decided once in the root route (`currentLang`): visitor's saved choice, then official language of their country, then browser language, then French. Server and browser must use that same value, so never read the language from storage inside a component.
 - The reviewer triage page stays in French only: it is an internal tool for the firm, not a client page.
 - A language can be asked for in the address with `?lang=xx`; that is the per-language page search engines index (canonical, hreflang and sitemap all use it). Keep language out of the path so existing links stay valid.
-- Installability is manifest-only (no service worker): offline support was not requested and a worker would break previews.
+- Offline: `vite-plugin-pwa` worker, registered only by `src/lib/offline.ts` on the published site (never previews); pages network-first.
 - Clients change a request only through column-limited updates (description, status) that the database allows while it is "à qualifier"; messages and documents are append-only. This keeps the firm's audit trail intact whatever screen writes.
 - Client files go to the private `mission-documents` bucket under `<user id>/<mission id>/`, sent only by `/api/documents/$id`, which re-checks the caller's bearer token and row-level access on every request; never hand out signed links, since a link keeps working after access is withdrawn.
 - The orientation assistant keeps no history: the page holds one conversation in memory and sends it, bounded (12 messages, 1,500 characters each), to `/api/assistant`. The owner chose one conversation with nothing stored. Only a signed-in client may call it: the route checks the bearer token itself, because each answer has a cost (owner's choice).

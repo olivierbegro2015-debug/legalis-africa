@@ -2334,3 +2334,23 @@
   flex: 1 1 260px;
   min-width: 0;
 }
+
+/* Chat with the firm on WhatsApp, reachable from every page. */
+.whatsapp-float {
+  position: fixed;
+  inset-inline-end: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+}
+.whatsapp-float svg {
+  width: 26px;
+  height: 26px;
+}
