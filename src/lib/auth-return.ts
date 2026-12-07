@@ -20,6 +20,12 @@ export function returnPath(value: unknown): ReturnPath | null {
   return RETURN_PATHS.find((p) => p === value) ?? null;
 }
 
+/** Search values for the sign-in page: the private page to open afterwards, when it is a listed one. */
+export function returnSearch(pathname: unknown): { retour?: ReturnPath } {
+  const retour = returnPath(pathname);
+  return retour ? { retour } : {};
+}
+
 /** Address put in an e-mail: the sign-in page of the published site, which then opens the private page. */
 export function emailLink(path: ReturnPath) {
   return `${COMPANY.site}/auth?retour=${encodeURIComponent(path)}`;

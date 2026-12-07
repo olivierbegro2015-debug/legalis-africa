@@ -61,11 +61,13 @@ function Auth() {
         return;
       }
       if (mode === "signup") {
+        const dest = asked ?? returnPath(sessionStorage.getItem(RETURN_KEY));
         const { data, error } = await supabase.auth.signUp({
           email,
           password: String(f.get("password")),
           options: {
-            emailRedirectTo: `${window.location.origin}/auth`,
+            // The confirmation link opens a new tab: the destination travels in the address.
+            emailRedirectTo: `${window.location.origin}/auth${dest ? `?retour=${encodeURIComponent(dest)}` : ""}`,
             data: { display_name: String(f.get("name")), company: String(f.get("company")) },
           },
         });

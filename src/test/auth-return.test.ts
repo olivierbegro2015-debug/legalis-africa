@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emailLink, returnPath } from "@/lib/auth-return";
+import { emailLink, returnPath, returnSearch } from "@/lib/auth-return";
 
 describe("retour après connexion", () => {
   it("le lien d’un e-mail passe par la connexion du site publié puis ouvre la page privée", () => {
@@ -15,5 +15,9 @@ describe("retour après connexion", () => {
     expect(returnPath("//exemple.org")).toBeNull();
     expect(returnPath("/inconnue")).toBeNull();
     expect(returnPath(undefined)).toBeNull();
+  });
+  it("une page privée ouverte sans être connecté est retenue pour l’après-connexion", () => {
+    expect(returnSearch("/espace-partenaire")).toEqual({ retour: "/espace-partenaire" });
+    expect(returnSearch("/inconnue")).toEqual({});
   });
 });
