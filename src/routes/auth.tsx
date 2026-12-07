@@ -1,6 +1,6 @@
 import { useT } from "@/lib/i18n-context";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,15 @@ import { SiteShell } from "@/components/site-shell";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { pageHead } from "@/lib/catalog";
+import { returnPath, type ReturnPath } from "@/lib/auth-return";
+
+// Kept for the tab so the destination survives a Google or Lovable sign-in round trip.
+const RETURN_KEY = "legalis-auth-return";
 export const Route = createFileRoute("/auth")({
+  validateSearch: (s: Record<string, unknown>): { retour?: ReturnPath } => {
+    const r = returnPath(s["retour"]);
+    return r ? { retour: r } : {};
+  },
   head: ({ match }) =>
     pageHead(
       "Connexion à votre espace client",
@@ -21,11 +29,20 @@ function Auth() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
+  // Checked again here: an unvalidated value from the address can still reach the route's search.
+  const asked = returnPath(Route.useSearch().retour);
+  /** Where the visitor wanted to go: the page named in the link, else the client space. */
+  const enter = useCallback(async () => {
+    const to = asked ?? returnPath(sessionStorage.getItem(RETURN_KEY)) ?? "/espace-client";
+    sessionStorage.removeItem(RETURN_KEY);
+    await navigate({ to });
+  }, [asked, navigate]);
   useEffect(() => {
     void supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) void navigate({ to: "/espace-client" });
+      if (user) void enter();
+      else if (asked) sessionStorage.setItem(RETURN_KEY, asked);
     });
-  }, [navigate]);
+  }, [asked, enter]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -66,7 +83,7 @@ function Auth() {
         });
         if (error) throw error;
       }
-      await navigate({ to: "/espace-client" });
+      await enter();
     } catch {
       setMessage(
         "La connexion a échoué. Vérifiez vos informations et la confirmation de votre adresse.",
@@ -87,7 +104,7 @@ function Auth() {
     }
     if (result.redirected) return;
     setBusy(false);
-    await navigate({ to: "/espace-client" });
+    await enter();
   }
   return (
     <SiteShell>

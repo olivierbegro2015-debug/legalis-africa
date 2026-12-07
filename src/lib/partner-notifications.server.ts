@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { sendTemplateEmail } from '@/lib/email-templates/send-email';
 import { COMPANY } from '@/lib/legal';
+import { emailLink } from '@/lib/auth-return';
 
 /** Recipient and event identity come only from the saved application, never the browser. */
 export async function notifyPartnerDecision(application: {
@@ -17,7 +18,7 @@ export async function notifyPartnerDecision(application: {
         decision,
         name: application.contact_name,
         organisation: application.organisation,
-        link: new URL('/espace-partenaire', COMPANY.site).toString(),
+        link: emailLink('/espace-partenaire'),
       },
       idempotencyKey: `partner-decision-${application.id}-${application.decided_at}-${decision}`,
       replyTo: COMPANY.email,
