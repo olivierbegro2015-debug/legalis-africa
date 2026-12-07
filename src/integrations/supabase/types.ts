@@ -54,6 +54,28 @@ export type Database = {
         }
         Relationships: []
       }
+      client_companies: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       client_contracts: {
         Row: {
           auto_renewal: boolean
@@ -1053,6 +1075,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          active_company_id: string | null
           company: string
           created_at: string
           display_name: string
@@ -1060,18 +1083,28 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          active_company_id?: string | null
           company?: string
           created_at?: string
           display_name?: string
           id: string
         }
         Update: {
+          active_company_id?: string | null
           company?: string
           created_at?: string
           display_name?: string
           id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "profiles_active_company_id_fkey"
+            columns: ["active_company_id"]
+            isOneToOne: false
+            referencedRelation: "client_companies"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       prospects: {
         Row: {

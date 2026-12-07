@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { CompanySwitcher, useActiveCompany } from "@/components/company-switcher";
+import { forCompany } from "@/lib/companies";
+import { companiesOptions } from "@/lib/companies-queries";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Plus, X } from "lucide-react";
@@ -28,7 +31,11 @@ import { useLang, useT } from "@/lib/i18n-context";
 import { ResolutionSheet } from "@/components/resolution-sheet";
 
 export const Route = createFileRoute("/_authenticated/gouvernance")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(decisionsOptions()),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(decisionsOptions()),
+      context.queryClient.ensureQueryData(companiesOptions()),
+    ]),
   head: ({ match }) =>
     pageHead(
       "Registre des décisions",
@@ -60,7 +67,9 @@ function GovernanceError() {
 
 function Governance() {
   const t = useT();
-  const { data: decisions } = useSuspenseQuery(decisionsOptions());
+  const { data: allDecisions } = useSuspenseQuery(decisionsOptions());
+  const { active } = useActiveCompany();
+  const decisions = forCompany(allDecisions, active);
   const [adding, setAdding] = useState(decisions.length === 0);
   const [presetKind, setPresetKind] = useState<string>(DECISION_KINDS[0]);
   const startFromTemplate = (kind: string) => {
@@ -76,13 +85,14 @@ function Governance() {
       />
       <section className="section">
         <div className="container-main max-w-3xl">
+          <CompanySwitcher />
           {decisions.map((d) => (
-            <DecisionCard key={d.id} decision={d} reusable={reusableAttendance(decisions, d)} />
+            <DecisionCard key={d.id} decision={d} reusable={reusableAttendance(allDecisions, d)} />
           ))}
           {adding ? (
             <div className="legal-file" id="nouvelle-decision">
               <h2>{t("Ajouter une décision")}</h2>
-              <DecisionForm key={presetKind} decision={null} kind={presetKind} onSaved={() => setAdding(false)} />
+              <DecisionForm key={`${presetKind}-${active}`} decision={null} kind={presetKind} onSaved={() => setAdding(false)} />
             </div>
           ) : (
             <Button variant="outline" onClick={() => setAdding(true)}>
@@ -394,6 +404,7 @@ function DecisionForm({
   onSaved: () => void;
 }) {
   const t = useT();
+  const { active } = useActiveCompany();
   const qc = useQueryClient();
   const save = useServerFn(saveDecision);
   const mutation = useMutation({
@@ -448,7 +459,7 @@ function DecisionForm({
       </label>
       <label className="field-label">
         {t("Entreprise")}
-        <input name="company" maxLength={180} defaultValue={d?.company ?? ""} />
+        <input name="company" maxLength={180} defaultValue={d?.company ?? active} />
       </label>
       <label className="field-label">
         {t("Heure de la réunion")}

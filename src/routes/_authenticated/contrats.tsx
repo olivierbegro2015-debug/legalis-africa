@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { CompanySwitcher, useActiveCompany } from "@/components/company-switcher";
+import { forCompany } from "@/lib/companies";
+import { companiesOptions } from "@/lib/companies-queries";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowRight, FileText, Paperclip, PenLine, Plus } from "lucide-react";
@@ -33,7 +36,11 @@ import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 
 export const Route = createFileRoute("/_authenticated/contrats")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(contractsOptions()),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(contractsOptions()),
+      context.queryClient.ensureQueryData(companiesOptions()),
+    ]),
   head: ({ match }) =>
     pageHead(
       "Registre des contrats",
@@ -66,7 +73,9 @@ function ContractsError() {
 
 function Contracts() {
   const t = useT();
-  const { data: contracts } = useSuspenseQuery(contractsOptions());
+  const { data: allContracts } = useSuspenseQuery(contractsOptions());
+  const { active } = useActiveCompany();
+  const contracts = forCompany(allContracts, active);
   const [adding, setAdding] = useState(contracts.length === 0);
   // Starting from a model opens the form with the model's type and title already filled in.
   const [preset, setPreset] = useState<Preset | null>(null);
@@ -84,6 +93,7 @@ function Contracts() {
       />
       <section className="section">
         <div className="container-main max-w-3xl">
+          <CompanySwitcher />
           {contracts.map((c) => (
             <ContractCard key={c.id} contract={c} />
           ))}
@@ -91,7 +101,7 @@ function Contracts() {
             <div className="legal-file" ref={formRef}>
               <h2>{t("Ajouter un contrat")}</h2>
               <ContractForm
-                key={preset?.title ?? "blank"}
+                key={`${preset?.title ?? "blank"}-${active}`}
                 contract={null}
                 preset={preset}
                 onSaved={() => {
@@ -472,6 +482,7 @@ function ContractForm({
   onSaved: () => void;
 }) {
   const t = useT();
+  const { active } = useActiveCompany();
   const qc = useQueryClient();
   const save = useServerFn(saveContract);
   const mutation = useMutation({
@@ -525,7 +536,7 @@ function ContractForm({
       </label>
       <label className="field-label">
         {t("Entreprise")}
-        <input name="company" maxLength={180} defaultValue={c?.company ?? ""} />
+        <input name="company" maxLength={180} defaultValue={c?.company ?? active} />
       </label>
       <div className="contract-form-row">
         <label className="field-label">

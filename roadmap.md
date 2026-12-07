@@ -136,3 +136,5 @@
 - [x] 3.4 : rapport intégré par client (juridique, fiscal, comptable, RH, reste à encaisser) en tête de la page « Fiches juridiques » du cabinet ; calcul testé, écran non essayé avec un compte du cabinet.
 - [ ] Restent : suivi des prospects, plusieurs entreprises par compte, documents RH des salariés (règles du cabinet nécessaires).
 - [x] 3.4 : suivi des prospects du cabinet (statut, prochaine action datée, retards en tête) ; règles testées, écran non essayé avec un compte du cabinet. Statuts par défaut à confirmer par le propriétaire.
+- [x] Plusieurs entreprises par compte : liste des entreprises dans « Mon profil », entreprise active choisie une fois et appliquée au tableau de bord, aux contrats, aux décisions, à FISCALIS 360 et au dossier juridique ; les nouvelles saisies la reprennent.
+- [ ] Plusieurs entreprises : renommer une entreprise et vue du cabinet par entreprise non faits.

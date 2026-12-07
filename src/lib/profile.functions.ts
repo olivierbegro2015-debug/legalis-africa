@@ -17,7 +17,6 @@ export const saveProfile = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
       display_name: z.string().trim().min(1).max(180),
-      company: z.string().trim().min(1).max(180),
     }),
   )
   .handler(async ({ data, context }) => {

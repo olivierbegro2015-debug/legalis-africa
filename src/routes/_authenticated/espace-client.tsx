@@ -1,6 +1,5 @@
 import { useLang, useT } from "@/lib/i18n-context";
 import { localeOf } from "@/lib/i18n";
-import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -34,6 +33,9 @@ import { contractsOptions } from "@/lib/contracts-queries";
 import { governanceActions } from "@/lib/governance";
 import { decisionsOptions } from "@/lib/governance-queries";
 import { supabase } from "@/integrations/supabase/client";
+import { CompanySwitcher, useActiveCompany } from "@/components/company-switcher";
+import { forCompany } from "@/lib/companies";
+import { companiesOptions } from "@/lib/companies-queries";
 export const Route = createFileRoute("/_authenticated/espace-client")({
   loader: async ({ context }) => {
     await Promise.all([
@@ -43,6 +45,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
       context.queryClient.ensureQueryData(contractsOptions()),
       context.queryClient.ensureQueryData(decisionsOptions()),
       context.queryClient.ensureQueryData(fiscalOptions()),
+      context.queryClient.ensureQueryData(companiesOptions()),
     ]);
   },
   head: ({ match }) =>
@@ -56,11 +59,10 @@ function Portal() {
   const lang = useLang();
   const { data: allMissions } = useSuspenseQuery(missionOptions());
   const { data: allControls } = useSuspenseQuery(myControlsOptions());
-  // One account can follow several companies: the dashboard can be narrowed to one of them.
-  const [company, setCompany] = useState("");
-  const companies = [...new Set(allMissions.map((m) => m.company).filter(Boolean))].sort();
-  const missions = company ? allMissions.filter((m) => m.company === company) : allMissions;
-  const controls = company ? allControls.filter((c) => c.company === company) : allControls;
+  // One account can follow several companies: the dashboard shows the active one, chosen once for every page.
+  const { active: company } = useActiveCompany();
+  const missions = forCompany(allMissions, company);
+  const controls = forCompany(allControls, company);
   const dashboard = portalDashboard(
     missions.map((m) => ({ ...m, documents: m.mission_documents[0]?.count ?? 0 })),
     controls.map((c) => ({ ...c, items: c.monthly_control_items })),
@@ -73,11 +75,11 @@ function Portal() {
   const actions = [
     ...dashboard.actions,
     ...[
-      ...contractActions(company ? allContracts.filter((c) => c.company === company) : allContracts, new Date()),
+      ...contractActions(forCompany(allContracts, company), new Date()),
       // Missing minutes and meetings coming up join the list the same way, from the decisions register.
-      ...governanceActions(company ? allDecisions.filter((d) => d.company === company) : allDecisions, new Date()),
+      ...governanceActions(forCompany(allDecisions, company), new Date()),
       // Tax deadlines missed or coming up, from the client's FISCALIS 360 calendar.
-      ...fiscalActions(company ? fiscal.obligations.filter((o) => o.company === company) : fiscal.obligations, new Date()),
+      ...fiscalActions(forCompany(fiscal.obligations, company), new Date()),
     ].map((a) => ({
       key: a.key,
       kind: a.kind,
@@ -187,19 +189,7 @@ function Portal() {
             <h1 className="page-title">{t("Bonjour")}{" "}{profile.display_name || "et bienvenue"}.</h1>
             <p className="page-intro">
               {t("Votre espace personnel, vos demandes, votre accompagnement.")}</p>
-            {companies.length > 1 ? (
-              <label className="portal-company">
-                {t("Entreprise affichée")}
-                <select value={company} onChange={(e) => setCompany(e.target.value)}>
-                  <option value="">{t("Toutes mes entreprises")}</option>
-                  {companies.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
+            <CompanySwitcher />
             <div className="portal-stats portal-stats-4">
               <div className="portal-stat">
                 <strong data-testid="stat-active">{dashboard.active}</strong>

@@ -12,9 +12,16 @@ import { useLang, useT } from "@/lib/i18n-context";
 import { annualMeeting, LEGAL_FORMS, LEGAL_OPERATIONS } from "@/lib/legal-file";
 import { legalFilesOptions } from "@/lib/legal-file-queries";
 import { saveLegalFile } from "@/lib/legal-file.functions";
+import { CompanySwitcher, useActiveCompany } from "@/components/company-switcher";
+import { forCompany } from "@/lib/companies";
+import { companiesOptions } from "@/lib/companies-queries";
 
 export const Route = createFileRoute("/_authenticated/dossier-juridique")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(legalFilesOptions()),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(legalFilesOptions()),
+      context.queryClient.ensureQueryData(companiesOptions()),
+    ]),
   head: ({ match }) =>
     pageHead(
       "Dossier juridique",
@@ -28,7 +35,9 @@ type LegalFile = Awaited<ReturnType<typeof import("@/lib/legal-file.functions").
 
 function LegalFiles() {
   const t = useT();
-  const { data: files } = useSuspenseQuery(legalFilesOptions());
+  const { data: allFiles } = useSuspenseQuery(legalFilesOptions());
+  const { active } = useActiveCompany();
+  const files = forCompany(allFiles, active);
   const [adding, setAdding] = useState(files.length === 0);
   return (
     <SiteShell>
@@ -38,13 +47,14 @@ function LegalFiles() {
       />
       <section className="section">
         <div className="container-main max-w-3xl">
+          <CompanySwitcher />
           {files.map((f) => (
             <LegalFileCard key={f.id} file={f} />
           ))}
           {adding ? (
             <div className="legal-file">
               <h2>{t("Ajouter une entreprise")}</h2>
-              <LegalFileForm file={null} onSaved={() => setAdding(false)} />
+              <LegalFileForm key={active} file={null} onSaved={() => setAdding(false)} />
             </div>
           ) : (
             <Button variant="outline" onClick={() => setAdding(true)}>
@@ -140,6 +150,7 @@ function LegalFileForm({ file, onSaved }: { file: LegalFile | null; onSaved: () 
   const lang = useLang();
   const qc = useQueryClient();
   const save = useServerFn(saveLegalFile);
+  const { active } = useActiveCompany();
   const mutation = useMutation({
     mutationFn: (f: FormData) => {
       const capital = String(f.get("share_capital") ?? "").trim();
@@ -171,7 +182,7 @@ function LegalFileForm({ file, onSaved }: { file: LegalFile | null; onSaved: () 
     <form className="form-stack" onSubmit={submit}>
       <label className="field-label">
         {t("Entreprise")}
-        <input name="company" required maxLength={180} defaultValue={file?.company ?? ""} />
+        <input name="company" required maxLength={180} defaultValue={file?.company ?? active} />
       </label>
       <label className="field-label">
         {t("Forme juridique")}

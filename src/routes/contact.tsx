@@ -1,3 +1,5 @@
+import { activeCompanyName } from "@/lib/companies";
+import { listCompanies } from "@/lib/companies.functions";
 import { MEETING_MODES, meetingWish } from "@/lib/mission-rules";
 import { useT } from "@/lib/i18n-context";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -36,6 +38,7 @@ function Contact() {
   const [done, setDone] = useState(false);
   const [needsAuth, setNeedsAuth] = useState(false);
   const create = useServerFn(createMission);
+  const loadCompanies = useServerFn(listCompanies);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const formRef = useRef<HTMLFormElement>(null);
@@ -63,6 +66,21 @@ function Contact() {
       sessionStorage.removeItem(DRAFT_KEY);
     }
   }, []);
+  // A signed-in client starts from their active company (or their only one); what is already typed is kept.
+  useEffect(() => {
+    void (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) return;
+      try {
+        const list = await loadCompanies();
+        const name = activeCompanyName(list) || (list.companies.length === 1 ? (list.companies[0]?.name ?? "") : "");
+        const field = formRef.current?.elements.namedItem("company");
+        if (name && field instanceof HTMLInputElement && !field.value) field.value = name;
+      } catch {
+        // The company can still be typed by hand.
+      }
+    })();
+  }, [loadCompanies]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;

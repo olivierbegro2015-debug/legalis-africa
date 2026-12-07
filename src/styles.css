@@ -1984,20 +1984,80 @@
 .portal-stats-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.portal-company {
+/* Active company: one clear choice, repeated on every client page. */
+.company-switcher {
   display: grid;
-  gap: 6px;
-  font-size: 12px;
-  max-width: 320px;
-  margin-top: 20px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 12px;
+  margin: 20px 0 24px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 6px;
+  background: var(--secondary);
+  font-size: 13px;
 }
-.portal-company select {
+.company-switcher svg {
+  width: 20px;
+  height: 20px;
+}
+.company-switcher label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+}
+.company-switcher select {
+  width: 100%;
+  max-width: 360px;
   height: 38px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--background);
   padding: 0 10px;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.company-switcher a {
+  grid-column: 2;
+  text-decoration: underline;
+  font-size: 12px;
+}
+.company-list {
+  margin: 40px 0 16px;
+  display: grid;
+  gap: 12px;
+}
+.company-list h2 {
+  font-size: 20px;
+}
+.company-list ul {
+  display: grid;
+  gap: 8px;
+}
+.company-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.company-list li[data-active="true"] {
+  border-color: var(--primary);
+}
+.company-list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.company-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
 }
 .portal-actions,
 .monthly-control ul,

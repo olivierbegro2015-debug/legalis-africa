@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { CompanySwitcher, useActiveCompany } from "@/components/company-switcher";
+import { forCompany } from "@/lib/companies";
+import { companiesOptions } from "@/lib/companies-queries";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Plus } from "lucide-react";
@@ -20,7 +23,11 @@ import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 
 export const Route = createFileRoute("/_authenticated/fiscalis-360")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(fiscalOptions()),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(fiscalOptions()),
+      context.queryClient.ensureQueryData(companiesOptions()),
+    ]),
   head: ({ match }) =>
     pageHead(
       "FISCALIS 360",
@@ -53,6 +60,8 @@ function FiscalError() {
 function Fiscal() {
   const t = useT();
   const { data } = useSuspenseQuery(fiscalOptions());
+  const { active } = useActiveCompany();
+  const obligations = forCompany(data.obligations, active);
   const [adding, setAdding] = useState(data.obligations.length === 0);
   return (
     <SiteShell>
@@ -62,13 +71,14 @@ function Fiscal() {
       />
       <section className="section">
         <div className="container-main max-w-3xl">
-          {data.obligations.map((o) => (
+          <CompanySwitcher />
+          {obligations.map((o) => (
             <ObligationCard key={o.id} obligation={o} />
           ))}
           {adding ? (
             <div className="legal-file">
               <h2>{t("Ajouter une obligation fiscale")}</h2>
-              <ObligationForm obligation={null} onSaved={() => setAdding(false)} />
+              <ObligationForm key={active} obligation={null} onSaved={() => setAdding(false)} />
             </div>
           ) : (
             <Button variant="outline" onClick={() => setAdding(true)}>
@@ -225,6 +235,7 @@ function ObligationCard({ obligation: o }: { obligation: Obligation }) {
 
 function ObligationForm({ obligation: o, onSaved }: { obligation: Obligation | null; onSaved: () => void }) {
   const t = useT();
+  const { active } = useActiveCompany();
   const lang = useLang();
   const qc = useQueryClient();
   const [periodicity, setPeriodicity] = useState<Periodicity>((o?.periodicity as Periodicity | undefined) ?? "Mensuelle");
@@ -271,7 +282,7 @@ function ObligationForm({ obligation: o, onSaved }: { obligation: Obligation | n
       </label>
       <label className="field-label">
         {t("Entreprise")}
-        <input name="company" maxLength={180} defaultValue={o?.company ?? ""} />
+        <input name="company" maxLength={180} defaultValue={o?.company ?? active} />
       </label>
       <div className="contract-form-row">
         <label className="field-label">
