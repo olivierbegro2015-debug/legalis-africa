@@ -22,7 +22,9 @@ export const Route = createFileRoute("/api/public/payments/wave")({
           return new Response("invalid", { status: 400 });
         }
         const parsed = Event.safeParse(body);
-        if (!parsed.success) return new Response("invalid", { status: 400 });
+        // A signed event about something other than a checkout session (Wave's portal test event, for
+        // instance) is acknowledged and ignored: a refusal would make Wave retry it for three days.
+        if (!parsed.success) return new Response("ignored");
         const attemptId = await attemptByRef("wave", parsed.data.data.id);
         if (attemptId) await settleAttempt(attemptId);
         return new Response("ok");
