@@ -102,6 +102,58 @@ export type Database = {
           },
         ]
       }
+      contract_signatures: {
+        Row: {
+          contract_id: string
+          document_id: string
+          document_sha256: string
+          id: string
+          signed_at: string
+          signer_capacity: string
+          signer_name: string
+          statement: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contract_id: string
+          document_id: string
+          document_sha256: string
+          id?: string
+          signed_at?: string
+          signer_capacity?: string
+          signer_name: string
+          statement: string
+          user_id: string
+        }
+        Update: {
+          contract_id?: string
+          document_id?: string
+          document_sha256?: string
+          id?: string
+          signed_at?: string
+          signer_capacity?: string
+          signer_name?: string
+          statement?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_signatures_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "client_contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contract_signatures_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "contract_documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_files: {
         Row: {
           company: string

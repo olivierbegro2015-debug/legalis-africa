@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contractDeadline, DEFAULT_NOTICE_DAYS } from "@/lib/contracts";
+import { contractDeadline, DEFAULT_NOTICE_DAYS, signatureRefusal } from "@/lib/contracts";
 
 const today = new Date("2026-12-07T10:00:00Z");
 const iso = (d: Date | null) => d?.toISOString().slice(0, 10);
@@ -78,4 +78,14 @@ describe("modèles de contrats", () => {
       expect(m.clauses.length).toBeGreaterThanOrEqual(5);
     }
   });
+});
+
+describe("signature électronique : confirmation explicite", () => {
+  const ok = { name: "Awa Koné", read: true, consent: true };
+  it("signe seulement avec un nom et les deux confirmations", () => expect(signatureRefusal(ok)).toBeNull());
+  it("refuse sans nom", () => expect(signatureRefusal({ ...ok, name: "  " })).toBe("Indiquez votre nom et prénom."));
+  it("refuse sans confirmation de lecture", () =>
+    expect(signatureRefusal({ ...ok, read: false })).toBe("Confirmez avoir lu le document."));
+  it("refuse sans consentement", () =>
+    expect(signatureRefusal({ ...ok, consent: false })).toBe("Donnez votre consentement pour signer."));
 });

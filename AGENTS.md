@@ -66,3 +66,4 @@ use the editor.
 - `/contact` accepts `objet` and `entreprise` search values to prefill a request started from another screen; the request still goes through the normal qualification path.
 - Signed contracts: append-only, own API route.
 - Migrations: `REVOKE ALL` before grants.
+- Contract signatures: server-written only (`signContractDocument`, server hash); users SELECT only.

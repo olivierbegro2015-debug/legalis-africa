@@ -2,7 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight, FileText, Paperclip, Plus } from "lucide-react";
+import { ArrowRight, FileText, Paperclip, PenLine, Plus } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { SiteShell, PageBanner } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -14,12 +22,13 @@ import {
   contractDeadline,
   DEFAULT_NOTICE_DAYS,
   SIGNED_COPY_BUCKET,
+  signatureRefusal,
   signedCopyRefusal,
 } from "@/lib/contracts";
 import { documentPath } from "@/lib/mission-exchange";
 import { openPrivateFile } from "@/lib/open-private-file";
 import { contractsOptions } from "@/lib/contracts-queries";
-import { deleteContract, recordSignedCopy, saveContract } from "@/lib/contracts.functions";
+import { deleteContract, recordSignedCopy, saveContract, signContractDocument } from "@/lib/contracts.functions";
 import { localeOf } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n-context";
 
@@ -280,6 +289,22 @@ function SignedCopies({ contract: c }: { contract: Contract }) {
               <small className="exchange-note">
                 {new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "short" }).format(new Date(d.created_at))}
               </small>
+              {d.contract_signatures.length > 0 ? (
+                d.contract_signatures.map((s) => (
+                  <p className="contract-signature" key={s.signed_at} data-testid="contract-signature">
+                    {t("Signé électroniquement par")} <strong>{s.signer_name}</strong>
+                    {s.signer_capacity ? ` (${s.signer_capacity})` : ""} ·{" "}
+                    {new Intl.DateTimeFormat(localeOf(lang), { dateStyle: "long", timeStyle: "short" }).format(
+                      new Date(s.signed_at),
+                    )}
+                    <small>
+                      {t("Empreinte du document")} : <code>{s.document_sha256}</code>
+                    </small>
+                  </p>
+                ))
+              ) : (
+                <SignDocument documentId={d.id} fileName={d.file_name} onOpen={() => open(d.id, d.file_name)} />
+              )}
             </li>
           ))}
         </ul>
@@ -304,6 +329,136 @@ function SignedCopies({ contract: c }: { contract: Contract }) {
         {t("Fichier privé (PDF, JPG ou PNG, 10 Mo au plus) : seuls vous et le cabinet pouvez l’ouvrir. Un dépôt ne peut pas être retiré, et le contrat reste alors au registre.")}
       </p>
     </div>
+  );
+}
+
+/**
+ * Simple electronic signature of one deposited document. Nothing is signed in one click: the client names
+ * themselves and ticks both statements, then a second screen asks to confirm the irreversible signature.
+ */
+function SignDocument({ documentId, fileName, onOpen }: { documentId: string; fileName: string; onOpen: () => void }) {
+  const t = useT();
+  const qc = useQueryClient();
+  const [openDialog, setOpenDialog] = useState(false);
+  const [step, setStep] = useState<"form" | "confirm">("form");
+  const [name, setName] = useState("");
+  const [capacity, setCapacity] = useState("");
+  const [read, setRead] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const sign = useServerFn(signContractDocument);
+  const refusal = signatureRefusal({ name, read, consent });
+  const signing = useMutation({
+    mutationFn: () =>
+      sign({ data: { document_id: documentId, signer_name: name, signer_capacity: capacity, read, consent } }),
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["contracts"] });
+      setOpenDialog(false);
+      toast.success(t("Document signé électroniquement."));
+    },
+    onError: (e) => {
+      const known = ["Ce document est déjà signé.", "Le document n’a pas pu être signé."];
+      toast.error(t(e instanceof Error && known.includes(e.message) ? e.message : known[1]!));
+    },
+  });
+  return (
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => {
+          setStep("form");
+          setRead(false);
+          setConsent(false);
+          setOpenDialog(true);
+        }}
+      >
+        <PenLine />
+        {t("Signer électroniquement")}
+      </Button>
+      <Dialog open={openDialog} onOpenChange={(o) => !signing.isPending && setOpenDialog(o)}>
+        <DialogContent data-testid="sign-dialog">
+          <DialogHeader>
+            <DialogTitle>
+              {t(step === "form" ? "Signature électronique du document" : "Confirmer la signature")}
+            </DialogTitle>
+            <DialogDescription className="break-all">{fileName}</DialogDescription>
+          </DialogHeader>
+          {step === "form" ? (
+            <div className="grid gap-3 text-sm">
+              <Button variant="outline" size="sm" className="justify-self-start" onClick={onOpen}>
+                <FileText />
+                {t("Ouvrir le document")}
+              </Button>
+              <label className="grid gap-1">
+                {t("Nom et prénom du signataire")}
+                <input
+                  className="rounded-md border border-input bg-background px-3 py-2"
+                  value={name}
+                  maxLength={120}
+                  autoComplete="name"
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <label className="grid gap-1">
+                {t("Qualité (gérant, directeur…)")}
+                <input
+                  className="rounded-md border border-input bg-background px-3 py-2"
+                  value={capacity}
+                  maxLength={120}
+                  onChange={(e) => setCapacity(e.target.value)}
+                />
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" className="mt-1" checked={read} onChange={(e) => setRead(e.target.checked)} />
+                <span>{t("J’ai lu ce document en entier.")}</span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                />
+                <span>
+                  {t("Je consens à signer ce document par voie électronique et je reconnais que cette signature m’engage.")}
+                </span>
+              </label>
+              <p className="exchange-note">
+                {t("Signature électronique simple : elle enregistre votre nom, la date et l’empreinte du fichier. Elle n’est pas certifiée par un prestataire agréé et n’engage que vous, pas votre cocontractant.")}
+              </p>
+              {refusal ? <p className="exchange-note">{t(refusal)}</p> : null}
+            </div>
+          ) : (
+            <p className="text-sm" data-testid="sign-confirm">
+              <strong>{name.trim()}</strong>
+              {capacity.trim() ? ` (${capacity.trim()})` : ""} —{" "}
+              {t("Vous êtes sur le point de signer ce document. Cette signature est définitive : elle ne peut être ni modifiée ni retirée.")}
+            </p>
+          )}
+          <DialogFooter>
+            {step === "form" ? (
+              <>
+                <Button variant="outline" onClick={() => setOpenDialog(false)}>
+                  {t("Annuler")}
+                </Button>
+                <Button disabled={refusal !== null} onClick={() => setStep("confirm")}>
+                  {t("Continuer")}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button variant="outline" disabled={signing.isPending} onClick={() => setStep("form")}>
+                  {t("Revenir")}
+                </Button>
+                <Button disabled={signing.isPending} onClick={() => signing.mutate()}>
+                  {t(signing.isPending ? "Signature en cours…" : "Confirmer et signer")}
+                </Button>
+              </>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 

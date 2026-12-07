@@ -66,3 +66,4 @@
 - [x] Module 5, suite — modèles de contrats (quatre trames de clauses, à faire valider par le cabinet) et dépôt privé du contrat signé (PDF, JPG ou PNG, 10 Mo, sans retrait possible) ; essayé avec deux clients d’essai, un visiteur et un compte cabinet temporaire.
 - [ ] Module 5, reste : texte complet des modèles rédigé par le cabinet, signature électronique (prestataire à choisir).
 - [ ] Droits des tables plus anciennes (profils, demandes, contrôles mensuels, fiches juridiques…) : protégées par les règles par ligne, mais les droits généraux restent larges ; à resserrer comme pour les contrats si le propriétaire le souhaite.
+- [x] Module 5 — signature électronique simple des contrats (nom, qualité, double confirmation, empreinte du fichier) ; essayée avec deux clients d’essai. Signature certifiée par prestataire et signature du cocontractant non faites.

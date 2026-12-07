@@ -129,8 +129,8 @@ function FirmLegalFiles() {
                       : ""}
                   </p>
                   {c.contract_documents.map((d) => (
+                    <div key={d.id}>
                     <button
-                      key={d.id}
                       type="button"
                       className="mt-1 block text-xs text-primary underline"
                       onClick={() =>
@@ -141,6 +141,14 @@ function FirmLegalFiles() {
                     >
                       Contrat signé : {d.file_name}
                     </button>
+                    {d.contract_signatures.map((s) => (
+                      <p className="text-xs text-muted-foreground" key={s.signed_at} data-testid="firm-signature">
+                        Signature électronique simple : {s.signer_name}
+                        {s.signer_capacity ? ` (${s.signer_capacity})` : ""}, le {day(new Date(s.signed_at))} ·
+                        empreinte <code className="break-all">{s.document_sha256}</code>
+                      </p>
+                    ))}
+                    </div>
                   ))}
                 </article>
               );

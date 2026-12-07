@@ -81,3 +81,15 @@ export function signedCopyRefusal(file: { size: number; type: string }): string 
   if (file.size > MAX_SIGNED_COPY_BYTES) return "Ce fichier dépasse 10 Mo.";
   return null;
 }
+
+/** What the client agrees to when signing; stored word for word with each signature. */
+export const SIGNATURE_STATEMENT =
+  "J’ai lu ce document en entier. Je consens à le signer par voie électronique et je reconnais que cette signature m’engage.";
+
+/** French reason a signature cannot be recorded yet, or null once the signer is named and has explicitly confirmed both points. */
+export function signatureRefusal(s: { name: string; read: boolean; consent: boolean }): string | null {
+  if (s.name.trim().length < 3) return "Indiquez votre nom et prénom.";
+  if (!s.read) return "Confirmez avoir lu le document.";
+  if (!s.consent) return "Donnez votre consentement pour signer.";
+  return null;
+}

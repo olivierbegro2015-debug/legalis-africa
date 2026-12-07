@@ -1,10 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { CONTRACT_KINDS, MAX_SIGNED_COPY_BYTES, SIGNED_COPY_TYPES } from "@/lib/contracts";
+import {
+  CONTRACT_KINDS,
+  MAX_SIGNED_COPY_BYTES,
+  SIGNATURE_STATEMENT,
+  SIGNED_COPY_BUCKET,
+  SIGNED_COPY_TYPES,
+  signatureRefusal,
+} from "@/lib/contracts";
 
 const FIELDS =
-  "id, company, title, counterparty, kind, start_date, end_date, notice_days, auto_renewal, contract_documents(id, file_name, created_at)";
+  "id, company, title, counterparty, kind, start_date, end_date, notice_days, auto_renewal, contract_documents(id, file_name, created_at, contract_signatures(signer_name, signer_capacity, signed_at, document_sha256))";
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
 
 export const listContracts = createServerFn({ method: "GET" })
@@ -87,6 +94,63 @@ export const recordSignedCopy = createServerFn({ method: "POST" })
       .from("contract_documents")
       .insert({ ...data, user_id: context.userId });
     if (error) throw new Error("Le contrat signé n’a pas pu être déposé.");
+    return { ok: true };
+  });
+
+/**
+ * Simple electronic signature of one deposited document by the contract's owner. Both confirmations must be true.
+ * The file is read as the caller, its fingerprint is computed here, and only then is the signature written:
+ * signed-in users have no write access to signatures, so a signature cannot be forged or altered from the browser.
+ */
+export const signContractDocument = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    z
+      .object({
+        document_id: z.string().uuid(),
+        signer_name: z.string().trim().max(120),
+        signer_capacity: z.string().trim().max(120),
+        read: z.boolean(),
+        consent: z.boolean(),
+      })
+      .superRefine((d, ctx) => {
+        const refusal = signatureRefusal({ name: d.signer_name, read: d.read, consent: d.consent });
+        if (refusal) ctx.addIssue({ code: "custom", message: refusal });
+      }),
+  )
+  .handler(async ({ data, context }) => {
+    const failed = "Le document n’a pas pu être signé.";
+    const { data: doc } = await context.supabase
+      .from("contract_documents")
+      .select("id, contract_id, storage_path")
+      .eq("id", data.document_id)
+      .maybeSingle();
+    if (!doc) throw new Error(failed);
+    // Only the contract's owner signs; the firm can read the document but never signs in the client's place.
+    const { data: owned } = await context.supabase
+      .from("client_contracts")
+      .select("id")
+      .eq("id", doc.contract_id)
+      .eq("user_id", context.userId)
+      .maybeSingle();
+    if (!owned) throw new Error(failed);
+    const { data: file, error: fileError } = await context.supabase.storage
+      .from(SIGNED_COPY_BUCKET)
+      .download(doc.storage_path);
+    if (fileError || !file) throw new Error(failed);
+    const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    const sha256 = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("contract_signatures").insert({
+      document_id: doc.id,
+      contract_id: doc.contract_id,
+      user_id: context.userId,
+      signer_name: data.signer_name,
+      signer_capacity: data.signer_capacity,
+      statement: SIGNATURE_STATEMENT,
+      document_sha256: sha256,
+    });
+    if (error) throw new Error(error.code === "23505" ? "Ce document est déjà signé." : failed);
     return { ok: true };
   });
 
