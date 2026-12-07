@@ -204,6 +204,20 @@
       "when": 1796647941949,
       "tag": "0028_harden_reviewer_allowlist",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796649097751,
+      "tag": "0029_mission_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796649164161,
+      "tag": "0030_audit_mission_assignments",
+      "breakpoints": true
     }
   ]
 }

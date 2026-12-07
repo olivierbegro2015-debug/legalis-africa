@@ -483,6 +483,36 @@ export type Database = {
         }
         Relationships: []
       }
+      mission_assignments: {
+        Row: {
+          assigned_at: string
+          assigned_by: string | null
+          assignee: string
+          mission_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string | null
+          assignee: string
+          mission_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string | null
+          assignee?: string
+          mission_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_assignments_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: true
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mission_documents: {
         Row: {
           content_type: string

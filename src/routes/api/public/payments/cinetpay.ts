@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-// CinetPay calls this address when a payment changes. The body only names a transaction:
-// its state is then asked from CinetPay with the firm's keys, so a forged call can confirm nothing.
+// CinetPay calls this address when a payment changes. The call must carry CinetPay's signature (x-token);
+// the transaction's state is then still asked from CinetPay with the firm's keys, so the body alone confirms nothing.
 const Notice = z.object({ cpm_trans_id: z.string().regex(/^[0-9a-f]{32}$/) });
 
 export const Route = createFileRoute("/api/public/payments/cinetpay")({
@@ -21,6 +21,10 @@ export const Route = createFileRoute("/api/public/payments/cinetpay")({
           } catch {
             return new Response("invalid", { status: 400 });
           }
+        }
+        const { validCinetpayToken } = await import("@/lib/cinetpay-signature.server");
+        if (!validCinetpayToken(fields, request.headers.get("x-token"), process.env["CINETPAY_SECRET_KEY"])) {
+          return new Response("unauthorized", { status: 401 });
         }
         const parsed = Notice.safeParse(fields);
         if (!parsed.success) return new Response("invalid", { status: 400 });

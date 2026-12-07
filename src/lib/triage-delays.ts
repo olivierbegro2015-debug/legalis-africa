@@ -20,3 +20,9 @@ export function waitingLabel(days: number): string {
   if (days === 0) return "reçue aujourd’hui";
   return days === 1 ? "en attente depuis 1 jour" : `en attente depuis ${days} jours`;
 }
+
+/** Who is responsible for a request, as the signed-in member of the firm reads it. */
+export function assignmentLabel(assignee: string | null | undefined, me: string): string {
+  if (!assignee) return "Non affectée";
+  return assignee === me ? "Affectée à vous" : "Affectée à un autre membre du cabinet";
+}

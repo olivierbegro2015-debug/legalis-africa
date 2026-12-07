@@ -14,6 +14,8 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   "mission.status_changed": "État d’une demande modifié",
   "document.added": "Document déposé",
   "document.opened": "Document ouvert",
+  "mission.assigned": "Demande prise en charge",
+  "mission.unassigned": "Demande rendue (plus de responsable)",
   "summary.confirmed": "Résumé de demande confirmé",
   "contract.deleted": "Contrat supprimé",
   "contract.copy_added": "Copie signée enregistrée",

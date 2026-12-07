@@ -18,7 +18,8 @@ export const RECHECK_HOURS = 24;
 /** A provider is offered only when the firm's merchant keys for it are stored. */
 export function availableProviders(): Record<PaymentProvider, boolean> {
   return {
-    cinetpay: Boolean(process.env["CINETPAY_API_KEY"] && process.env["CINETPAY_SITE_ID"]),
+    // The secret key signs CinetPay's notifications: without it they cannot be verified, so the provider stays off.
+    cinetpay: Boolean(process.env["CINETPAY_API_KEY"] && process.env["CINETPAY_SITE_ID"] && process.env["CINETPAY_SECRET_KEY"]),
     wave: Boolean(process.env["WAVE_API_KEY"]),
   };
 }

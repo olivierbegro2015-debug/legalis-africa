@@ -6,17 +6,17 @@ import { createFileRoute, Link, useRouter, type ErrorComponentProps } from "@tan
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { CalendarCheck, CheckCircle2, RefreshCw, ShieldAlert, FolderOpen } from "lucide-react";
+import { CalendarCheck, CheckCircle2, RefreshCw, ShieldAlert, FolderOpen, UserRoundCheck } from "lucide-react";
 import { toast } from "sonner";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { pageHead } from "@/lib/catalog";
 import { triageOptions } from "@/lib/triage-queries";
-import { confirmSummary, regenerateSummary } from "@/lib/triage.functions";
+import { assignMission, confirmSummary, regenerateSummary } from "@/lib/triage.functions";
 import { startMonthlyFollowup } from "@/lib/monthly-control.functions";
 import { MONTHLY_CONTROL_SLUG } from "@/lib/portal-dashboard";
-import { delayOverview, waitingDays, waitingLabel, WAITING_STATUS } from "@/lib/triage-delays";
+import { assignmentLabel, delayOverview, waitingDays, waitingLabel, WAITING_STATUS } from "@/lib/triage-delays";
 
 export const Route = createFileRoute("/_authenticated/tri")({
   loader: ({ context }) => context.queryClient.ensureQueryData(triageOptions()),
@@ -118,6 +118,10 @@ function Triage() {
               <strong>{delays.waiting}</strong>
               <span>Demandes à qualifier</span>
             </div>
+            <div className="portal-stat" data-testid="triage-unassigned">
+              <strong>{data.missions.filter((m) => !m.mission_assignments).length}</strong>
+              <span>Demandes sans responsable</span>
+            </div>
             <div className="portal-stat" data-testid="triage-oldest">
               <strong>{delays.oldestDays === null ? "—" : `${delays.oldestDays} j`}</strong>
               <span>Plus longue attente</span>
@@ -132,7 +136,7 @@ function Triage() {
               <p>Les nouvelles demandes de mission apparaîtront ici avec leur résumé.</p>
             </div>
           ) : (
-            data.missions.map((m) => <TriageRow key={m.id} mission={m} />)
+            data.missions.map((m) => <TriageRow key={m.id} mission={m} me={data.me} />)
           )}
         </div>
       </section>
@@ -140,7 +144,7 @@ function Triage() {
   );
 }
 
-function TriageRow({ mission }: { mission: TriageMission }) {
+function TriageRow({ mission, me }: { mission: TriageMission; me: string }) {
   const record = mission.mission_summaries;
   const [text, setText] = useState(record?.summary ?? "");
   const qc = useQueryClient();
@@ -166,6 +170,17 @@ function TriageRow({ mission }: { mission: TriageMission }) {
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Résumé impossible."),
   });
+  const assign = useServerFn(assignMission);
+  const assignee = mission.mission_assignments?.assignee;
+  const mine = assignee === me;
+  const assignMutation = useMutation({
+    mutationFn: () => assign({ data: { mission_id: mission.id, take: !mine } }),
+    onSuccess: async () => {
+      await Promise.all([refresh(), qc.invalidateQueries({ queryKey: ["audit"] })]);
+      toast.success(mine ? "Demande rendue : elle n’a plus de responsable." : "Demande prise en charge.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Affectation impossible."),
+  });
   const follow = useServerFn(startMonthlyFollowup);
   const followMutation = useMutation({
     mutationFn: () => follow({ data: { mission_id: mission.id } }),
@@ -190,6 +205,9 @@ function TriageRow({ mission }: { mission: TriageMission }) {
             {mission.status === WAITING_STATUS
               ? ` · ${waitingLabel(waitingDays(mission.created_at, new Date()))}`
               : ` · ${mission.status}`}
+          </p>
+          <p className="mt-1 text-xs font-medium" data-testid="assignment">
+            Responsable : {assignmentLabel(assignee, me)}
           </p>
         </div>
         <span className="status-tag shrink-0">Résumé : {status}</span>
@@ -241,6 +259,10 @@ function TriageRow({ mission }: { mission: TriageMission }) {
         <Button variant="outline" onClick={() => regenerateMutation.mutate()} disabled={busy}>
           <RefreshCw />
           {regenerateMutation.isPending ? "Résumé en cours…" : "Générer à nouveau"}
+        </Button>
+        <Button variant="outline" onClick={() => assignMutation.mutate()} disabled={assignMutation.isPending}>
+          <UserRoundCheck />
+          {mine ? "Rendre la demande" : assignee ? "Reprendre la demande" : "Prendre en charge"}
         </Button>
         {mission.service_slug !== MONTHLY_CONTROL_SLUG ? (
           <Button

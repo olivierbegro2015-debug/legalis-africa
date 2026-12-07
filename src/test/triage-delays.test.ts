@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { delayOverview, waitingDays, waitingLabel } from "@/lib/triage-delays";
+import { assignmentLabel, delayOverview, waitingDays, waitingLabel } from "@/lib/triage-delays";
 
 const now = new Date("2026-12-07T12:00:00Z");
 
@@ -25,5 +25,11 @@ describe("contrôle des délais du tri", () => {
     expect(waitingLabel(0)).toBe("reçue aujourd’hui");
     expect(waitingLabel(1)).toBe("en attente depuis 1 jour");
     expect(waitingLabel(4)).toBe("en attente depuis 4 jours");
+  });
+
+  it("dit qui est responsable d’une demande, sans nommer un autre compte", () => {
+    expect(assignmentLabel(null, "moi")).toBe("Non affectée");
+    expect(assignmentLabel("moi", "moi")).toBe("Affectée à vous");
+    expect(assignmentLabel("autre", "moi")).toBe("Affectée à un autre membre du cabinet");
   });
 });

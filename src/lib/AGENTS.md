@@ -18,3 +18,5 @@
 - The reviewer role is granted only to an allowlisted address confirmed through e-mail link or Google (`assign_reviewer_role`); `reviewer_emails` and `user_roles` carry no write grant for app roles.
 - Country pages: `ohada.ts` lists the 17 OHADA states once; `/pays/$code`, the header country choice and the sitemap all read it, and a non-CI page states that local tax and social rules are reviewed case by case, never a local presence.
 - "Ils nous font confiance" shows only `TRUSTED_CLIENTS` (`trusted-clients.ts`): companies named by the owner, with the logo he supplied or the name as text.
+- Assignment: `mission_assignments` holds one responsible reviewer per request; a reviewer can only assign themselves (policy), and `auto_assign_mission` assigns new requests while exactly one reviewer exists. Kept off `missions` so client-readable rows carry no firm-internal data.
+- CinetPay notifications need a valid `x-token` (`validCinetpayToken`, `CINETPAY_SECRET_KEY`) before any lookup, and the provider is offered only with all three keys; the state is still re-asked from CinetPay.

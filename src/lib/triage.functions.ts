@@ -23,16 +23,16 @@ export const getReviewerAccess = createServerFn({ method: "GET" })
 export const listTriage = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    if (!(await isReviewer(context))) return { allowed: false as const, missions: [] };
+    if (!(await isReviewer(context))) return { allowed: false as const, me: context.userId, missions: [] };
     const { data, error } = await context.supabase
       .from("missions")
       .select(
-        "id, reference, title, company, service_slug, description, status, created_at, preferred_slot, meeting_mode, mission_summaries(summary, status, confirmed_at)",
+        "id, reference, title, company, service_slug, description, status, created_at, preferred_slot, meeting_mode, mission_summaries(summary, status, confirmed_at), mission_assignments(assignee)",
       )
       .order("created_at", { ascending: false })
       .limit(200);
     if (error) throw new Error("Impossible de charger les demandes à trier.");
-    return { allowed: true as const, missions: data };
+    return { allowed: true as const, me: context.userId, missions: data };
   });
 
 export const confirmSummary = createServerFn({ method: "POST" })
@@ -75,4 +75,23 @@ export const regenerateSummary = createServerFn({ method: "POST" })
       );
     if (saveError) throw new Error("Le résumé n’a pas pu être enregistré.");
     return { ok: record.status !== "échec" };
+  });
+
+/** A member of the firm takes a request for themselves, or gives it back; the database refuses assigning anyone else. */
+export const assignMission = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ mission_id: z.string().uuid(), take: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    if (!(await isReviewer(context))) throw new Error("Accès réservé au cabinet.");
+    const table = context.supabase.from("mission_assignments");
+    const { data: rows, error } = data.take
+      ? await table
+          .upsert(
+            { mission_id: data.mission_id, assignee: context.userId, assigned_by: context.userId, assigned_at: new Date().toISOString() },
+            { onConflict: "mission_id" },
+          )
+          .select("mission_id")
+      : await table.delete().eq("mission_id", data.mission_id).eq("assignee", context.userId).select("mission_id");
+    if (error || !rows?.length) throw new Error("L’affectation n’a pas pu être enregistrée.");
+    return { ok: true };
   });

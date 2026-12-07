@@ -122,3 +122,5 @@
 - [ ] Logos de House and Business Company et HR Talents Partners, et logo SMET sans filigrane : à fournir par le propriétaire.
 - [x] Pages par pays allégées (une phrase d'introduction, titres sans paragraphes) ; vérifié ordinateur et téléphone.
 - [x] 3.4 : activité par domaine (juridique, fiscal, comptable, RH…) dans le rapport du mois de la page de tri ; calcul testé, affichage non revu avec un compte du cabinet.
+- [x] 3.4 : affectation des missions — chaque demande a un responsable au cabinet (prise en charge, reprise, retrait), affectation automatique quand une seule personne est habilitée, trace au journal ; règles testées, parcours non essayé faute de compte du cabinet créé.
+- [x] Analyse approfondie du 7 déc. (après les pages pays) : notifications CinetPay acceptées seulement signées par CinetPay ; CinetPay reste inactif tant que ses trois clés ne sont pas fournies. Signature non essayée avec une vraie notification CinetPay.
