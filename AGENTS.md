@@ -64,5 +64,5 @@ use the editor.
 - Ecosystem platforms are listed from `src/lib/ecosystem.ts` as separate products; a listing never implies a data exchange.
 - A company's legal file (`legal_files`) is written only by its owner and read-only for reviewers; legal dates shown from it come from `annualMeeting` in `legal-file.ts` and are labelled indicative, since the firm confirms them per company form.
 - `/contact` accepts `objet` and `entreprise` search values to prefill a request started from another screen; the request still goes through the normal qualification path.
-- Contracts: statuses derived on view; signed copies append-only via `/api/contract-documents/$id`.
-- Migrations: `REVOKE ALL` from anon/authenticated, then exact grants.
+- Signed contracts: append-only, via `/api/contract-documents/$id`.
+- Migrations: `REVOKE ALL` (anon/authenticated) before grants.
