@@ -18,7 +18,7 @@
 - [ ] Vérifier une notification SANKOFA réelle et sa déduplication : secret partagé et accès partenaire non fournis.
 - [x] Refonte nettement visible : nouveau titre LEGALIS AFRICA, composition éditoriale et expertises sans cartes ; contrôlé sur mobile et ordinateur.
 - [x] Reprendre le modèle fourni : accueil lumineux, expertises et espace client, sans chiffres ni fonctionnalités fictifs ; vérifié à 1440, 507 et 375 px.
-- [ ] Alertes email pour chaque nouvelle mission vers olivier.begro@legalisafrica1.com : domaine d’envoi non configuré ; activer et tester les envois après vérification du domaine.
+- [x] Alertes e-mail au cabinet (olivier.begro@legalisafrica1.com) pour chaque nouvelle demande, demande de partenariat et recommandation ; envoi réel vérifié le 7 déc. 2026 depuis le domaine sankofaone.com.
 - [x] Résumé automatique de chaque nouvelle demande, confirmé par la personne désignée sur la page de tri ; vérifié avec un client de test.
 - [ ] Olivier Begro doit créer son compte avec olivier.begro@legalisafrica1.com et confirmer son email pour recevoir l’accès au tri.
 - [x] Remplacer la photo de l’accueil par le portrait fourni par Olivier Begro.
@@ -74,4 +74,7 @@
 - [x] Module 6, quatrième partie : résolutions préparées depuis l’ordre du jour, votes non renseignés par défaut, décompte sans adoption automatique, intégration au projet de procès-verbal ; client et cabinet testés, refus d’accès croisé et d’écriture cabinet vérifiés, données d’essai supprimées.
 - [x] Publication du lot résolutions demandée ; la fin du déploiement reste à confirmer.
 - [x] Espace partenaires (choix du propriétaire : espace privé avec validation) : page publique, demande d’accès, acceptation ou retrait par le cabinet, recommandations avec accord de la personne, suivi ; essayé de bout en bout avec un compte d’essai. Isolation entre deux partenaires non rejouée avec deux comptes.
-- [ ] Partenaires : prévenir le cabinet et le partenaire par e-mail (domaine d’envoi à configurer) ; annuaire public seulement avec noms et accords fournis par le propriétaire.
+- [ ] Partenaires : prévenir le partenaire par e-mail de la décision du cabinet ; annuaire public seulement avec noms et accords fournis par le propriétaire.
+- [x] Convocations par e-mail depuis le registre des décisions : adresses saisies par le client (30 au plus), confirmation explicite, une fois par adresse et par date ; envoi réel vérifié.
+- [x] Analyse approfondie après l’espace partenaires : un avertissement corrigé (un partenaire retiré ne voit plus ses recommandations) ; correction non rejouée avec un compte retiré.
+- [ ] E-mails : l’expéditeur affiché est @sankofaone.com ; à remplacer par un domaine LEGALIS AFRICA si le propriétaire le souhaite.

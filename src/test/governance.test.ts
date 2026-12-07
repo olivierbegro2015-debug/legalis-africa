@@ -166,3 +166,18 @@ describe("feuilles de présence", () => {
     expect(text).toContain("Parts ou actions : 100");
   });
 });
+
+import { convocationRecipients as recipients } from "@/lib/governance";
+describe("destinataires d’une convocation par e-mail", () => {
+  it("une adresse par ligne, virgule ou point-virgule, chacune une seule fois", () =>
+    expect(recipients("a@x.ci\nB@x.ci; a@x.ci, c@y.org")).toEqual(["a@x.ci", "b@x.ci", "c@y.org"]));
+  it("aucune adresse ou une entrée qui n’est pas une adresse : rien n’est envoyé", () => {
+    expect(recipients("  ")).toBeNull();
+    expect(recipients("a@x.ci, pas-une-adresse")).toBeNull();
+  });
+  it("30 adresses au maximum", () => {
+    const many = (n: number) => Array.from({ length: n }, (_, i) => `p${i}@x.ci`).join("\n");
+    expect(recipients(many(30))?.length).toBe(30);
+    expect(recipients(many(31))).toBeNull();
+  });
+});

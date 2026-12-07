@@ -19,6 +19,7 @@ import {
   PRESENCES,
   reusableAttendance,
 } from "@/lib/governance";
+import { ConvocationEmail } from "@/components/convocation-email";
 import { attendanceDraft, convocationDraft, minutesDraft, MINUTES_TEMPLATES } from "@/lib/governance-documents";
 import { decisionsOptions } from "@/lib/governance-queries";
 import { deleteDecision, saveAttendance, saveDecision } from "@/lib/governance.functions";
@@ -238,6 +239,7 @@ function DecisionCard({ decision: d, reusable }: { decision: Decision; reusable:
       {!editing && needsConvocation(d.kind) && status === "Réunion à venir" ? (
         <DraftDocument title="Projet de convocation" text={convocationDraft(d)} file="projet-convocation.txt" />
       ) : null}
+      {!editing && needsConvocation(d.kind) && status === "Réunion à venir" ? <ConvocationEmail decisionId={d.id} /> : null}
       {!editing && needsConvocation(d.kind) ? <AttendanceSheet decision={d} reusable={reusable} /> : null}
       {!editing ? <ResolutionSheet key={JSON.stringify(d.governance_resolutions)} decisionId={d.id} agenda={d.agenda} title={d.title} saved={[...d.governance_resolutions].sort((a, b) => a.position - b.position)} /> : null}
       {!editing ? (

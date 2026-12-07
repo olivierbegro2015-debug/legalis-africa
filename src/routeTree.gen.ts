@@ -47,6 +47,7 @@ import { Route as ApiDocumentsIdRouteImport } from './routes/api/documents.$id'
 import { Route as ApiPublicSankofaHealthRouteImport } from './routes/api/public/sankofa/health'
 import { Route as ApiPublicSankofaOpenapiRouteImport } from './routes/api/public/sankofa/openapi'
 import { Route as ApiPublicSankofaWebhookRouteImport } from './routes/api/public/sankofa/webhook'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -244,6 +245,12 @@ const ApiPublicSankofaWebhookRoute = ApiPublicSankofaWebhookRouteImport.update({
   path: '/api/public/sankofa/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -283,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -321,6 +329,7 @@ export interface FileRoutesByTo {
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -362,6 +371,7 @@ export interface FileRoutesById {
   '/api/public/sankofa/health': typeof ApiPublicSankofaHealthRoute
   '/api/public/sankofa/openapi': typeof ApiPublicSankofaOpenapiRoute
   '/api/public/sankofa/webhook': typeof ApiPublicSankofaWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -403,6 +413,7 @@ export interface FileRouteTypes {
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -481,6 +493,7 @@ export interface FileRouteTypes {
     | '/api/public/sankofa/health'
     | '/api/public/sankofa/openapi'
     | '/api/public/sankofa/webhook'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -510,6 +523,7 @@ export interface RootRouteChildren {
   ApiPublicSankofaHealthRoute: typeof ApiPublicSankofaHealthRoute
   ApiPublicSankofaOpenapiRoute: typeof ApiPublicSankofaOpenapiRoute
   ApiPublicSankofaWebhookRoute: typeof ApiPublicSankofaWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -780,6 +794,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSankofaWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -853,6 +874,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSankofaHealthRoute: ApiPublicSankofaHealthRoute,
   ApiPublicSankofaOpenapiRoute: ApiPublicSankofaOpenapiRoute,
   ApiPublicSankofaWebhookRoute: ApiPublicSankofaWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

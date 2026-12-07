@@ -130,3 +130,17 @@ export function reusableAttendance<E extends { position: number }>(
     .sort((a, b) => b.decision_date.localeCompare(a.decision_date))[0];
   return source ? [...source.governance_attendance].sort((a, b) => a.position - b.position) : [];
 }
+
+/** Most people a notice of meeting can be emailed to in one go. */
+export const MAX_CONVOCATION_RECIPIENTS = 30;
+
+/**
+ * The addresses typed for a notice of meeting: one per line, comma or semicolon, lower-cased, each once.
+ * Null when any entry is not an address, or when there are none or too many: nothing is sent on a doubt.
+ */
+export function convocationRecipients(text: string): string[] | null {
+  const entries = text.split(/[\s,;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean);
+  const unique = [...new Set(entries)];
+  if (unique.length === 0 || unique.length > MAX_CONVOCATION_RECIPIENTS) return null;
+  return unique.every((e) => e.length <= 254 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) ? unique : null;
+}

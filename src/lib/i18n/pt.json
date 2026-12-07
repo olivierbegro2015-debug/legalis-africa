@@ -876,5 +876,16 @@
   "Besoin de l’entreprise": "Necessidade da empresa",
   "Je confirme que cette personne a accepté que ses coordonnées soient transmises à LEGALIS AFRICA pour être contactée.": "Confirmo que esta pessoa aceitou que os seus contactos sejam transmitidos à LEGALIS AFRICA para ser contactada.",
   "Transmettre la recommandation": "Transmitir a recomendação",
-  "Partenaires du cabinet": "Parceiros do escritório"
+  "Partenaires du cabinet": "Parceiros do escritório",
+  "Envoyer la convocation par e-mail": "Enviar a convocatória por e-mail",
+  "Adresses e-mail des personnes convoquées (une par ligne, 30 au maximum)": "Endereços de e-mail das pessoas convocadas (um por linha, 30 no máximo)",
+  "Je confirme avoir vérifié la date, le lieu et l’ordre du jour, et savoir que cet e-mail ne remplace pas la convocation dans les formes prévues par la loi et les statuts.": "Confirmo que verifiquei a data, o local e a ordem do dia, e que sei que este e-mail não substitui a convocatória nas formas previstas pela lei e pelos estatutos.",
+  "L’e-mail part au nom de LEGALIS AFRICA, avec votre adresse pour les réponses. Une même adresse ne le reçoit qu’une fois pour une même date de réunion.": "O e-mail é enviado em nome da LEGALIS AFRICA, com o seu endereço para as respostas. Um mesmo endereço só o recebe uma vez para a mesma data de reunião.",
+  "Envoyer aux personnes convoquées": "Enviar às pessoas convocadas",
+  "Envoi…": "A enviar…",
+  "Convocation envoyée à {n} adresse(s).": "Convocatória enviada a {n} endereço(s).",
+  "Certaines adresses n’ont pas pu recevoir l’e-mail.": "Alguns endereços não puderam receber o e-mail.",
+  "Indiquez entre 1 et 30 adresses e-mail valides.": "Indique entre 1 e 30 endereços de e-mail válidos.",
+  "La convocation ne peut être envoyée que pour une réunion à venir.": "A convocatória só pode ser enviada para uma reunião futura.",
+  "La convocation n’a pas pu être envoyée.": "Não foi possível enviar a convocatória."
 }

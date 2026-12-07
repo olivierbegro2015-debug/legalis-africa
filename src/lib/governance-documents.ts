@@ -71,7 +71,7 @@ export type DraftSource = {
 };
 
 const BLANK = "[à compléter]";
-const frenchDay = (iso: string) =>
+export const frenchDay = (iso: string) =>
   new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
 /** The agenda the client typed, one item per line; the decision's subject when nothing was typed. */

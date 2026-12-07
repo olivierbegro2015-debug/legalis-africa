@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { PARTNER_ACTIVITIES, REFERRAL_STATUSES } from "@/lib/partners";
+import { alertFirm } from "@/lib/firm-alerts.server";
 
 const APPLICATION =
   "id, user_id, organisation, activity, contact_name, phone, country, email, message, status, decided_at, created_at";
@@ -43,6 +44,12 @@ export const applyAsPartner = createServerFn({ method: "POST" })
     const { error } = await context.supabase.from("partner_applications").insert({ ...data, email });
     if (error?.code === "23505") throw new Error("Votre demande de partenariat est déjà enregistrée.");
     if (error) throw new Error("Votre demande de partenariat n’a pas pu être enregistrée.");
+    await alertFirm(
+      `partner-application-${context.userId}`,
+      "Nouvelle demande de partenariat",
+      [`Organisme : ${data.organisation}`, `Activité : ${data.activity}`, `Interlocuteur : ${data.contact_name}`],
+      "/partenaires-cabinet",
+    );
     return { ok: true };
   });
 
@@ -63,9 +70,15 @@ export const createReferral = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     // Row-level rules refuse the insert unless the caller's access request is accepted.
-    const { error } = await context.supabase.from("partner_referrals").insert(data);
+    const { data: row, error } = await context.supabase.from("partner_referrals").insert(data).select("id").maybeSingle();
     if (error?.code === "42501") throw new Error("Seul un partenaire accepté peut recommander un client.");
-    if (error) throw new Error("La recommandation n’a pas pu être enregistrée.");
+    if (error || !row) throw new Error("La recommandation n’a pas pu être enregistrée.");
+    await alertFirm(
+      `partner-referral-${row.id}`,
+      "Nouvelle recommandation d’un partenaire",
+      [`Entreprise recommandée : ${data.company}`, "Coordonnées et besoin : dans l’espace du cabinet."],
+      "/partenaires-cabinet",
+    );
     return { ok: true };
   });
 

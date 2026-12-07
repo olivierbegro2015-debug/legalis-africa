@@ -3,6 +3,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { draftSummaryRecord } from "@/lib/mission-summary";
 import { summarizeMission } from "@/lib/mission-summary.server";
+import { alertFirm } from "@/lib/firm-alerts.server";
+import { services } from "@/lib/catalog";
 import { CANCELLED, MEETING_MODES, OPEN_FOR_CLIENT } from "@/lib/mission-rules";
 export const listMissions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -48,6 +50,16 @@ export const createMission = createServerFn({ method: "POST" })
     } catch (summaryFailure) {
       console.error("mission summary failed", summaryFailure);
     }
+    await alertFirm(
+      `mission-${mission.id}`,
+      `Nouvelle demande de mission ${mission.reference}`,
+      [
+        `Prestation : ${services.find((x) => x.slug === mission.service_slug)?.title ?? mission.service_slug}`,
+        `Entreprise : ${mission.company || "non renseignée"}`,
+        `Objet : ${mission.title}`,
+      ],
+      "/tri",
+    );
     return mission;
   });
 
