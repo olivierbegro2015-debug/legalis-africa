@@ -22,6 +22,7 @@ import { Route as ExpertisesRouteImport } from './routes/expertises'
 import { Route as InnovationsRouteImport } from './routes/innovations'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as OffresRouteImport } from './routes/offres'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RessourcesRouteImport } from './routes/ressources'
 import { Route as SankofaOneRouteImport } from './routes/sankofa-one'
@@ -30,8 +31,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedContratsRouteImport } from './routes/_authenticated/contrats'
 import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_authenticated/dossier-juridique'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
+import { Route as AuthenticatedEspacePartenaireRouteImport } from './routes/_authenticated/espace-partenaire'
 import { Route as AuthenticatedFichesClientsRouteImport } from './routes/_authenticated/fiches-clients'
 import { Route as AuthenticatedGouvernanceRouteImport } from './routes/_authenticated/gouvernance'
+import { Route as AuthenticatedPartenairesCabinetRouteImport } from './routes/_authenticated/partenaires-cabinet'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
@@ -109,6 +112,11 @@ const OffresRoute = OffresRouteImport.update({
   path: '/offres',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -151,6 +159,12 @@ const AuthenticatedEspaceClientRoute =
     path: '/espace-client',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedEspacePartenaireRoute =
+  AuthenticatedEspacePartenaireRouteImport.update({
+    id: '/espace-partenaire',
+    path: '/espace-partenaire',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedFichesClientsRoute =
   AuthenticatedFichesClientsRouteImport.update({
     id: '/fiches-clients',
@@ -161,6 +175,12 @@ const AuthenticatedGouvernanceRoute =
   AuthenticatedGouvernanceRouteImport.update({
     id: '/gouvernance',
     path: '/gouvernance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPartenairesCabinetRoute =
+  AuthenticatedPartenairesCabinetRouteImport.update({
+    id: '/partenaires-cabinet',
+    path: '/partenaires-cabinet',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
@@ -238,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
+  '/partenaires': typeof PartenairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
@@ -246,8 +267,10 @@ export interface FileRoutesByFullPath {
   '/contrats': typeof AuthenticatedContratsRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
+  '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -274,6 +297,7 @@ export interface FileRoutesByTo {
   '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
+  '/partenaires': typeof PartenairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
@@ -281,8 +305,10 @@ export interface FileRoutesByTo {
   '/contrats': typeof AuthenticatedContratsRoute
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/gouvernance': typeof AuthenticatedGouvernanceRoute
+  '/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -311,6 +337,7 @@ export interface FileRoutesById {
   '/innovations': typeof InnovationsRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/offres': typeof OffresRoute
+  '/partenaires': typeof PartenairesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ressources': typeof RessourcesRoute
   '/sankofa-one': typeof SankofaOneRoute
@@ -319,8 +346,10 @@ export interface FileRoutesById {
   '/_authenticated/contrats': typeof AuthenticatedContratsRoute
   '/_authenticated/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
+  '/_authenticated/espace-partenaire': typeof AuthenticatedEspacePartenaireRoute
   '/_authenticated/fiches-clients': typeof AuthenticatedFichesClientsRoute
   '/_authenticated/gouvernance': typeof AuthenticatedGouvernanceRoute
+  '/_authenticated/partenaires-cabinet': typeof AuthenticatedPartenairesCabinetRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
@@ -349,6 +378,7 @@ export interface FileRouteTypes {
     | '/innovations'
     | '/mentions-legales'
     | '/offres'
+    | '/partenaires'
     | '/reset-password'
     | '/ressources'
     | '/sankofa-one'
@@ -357,8 +387,10 @@ export interface FileRouteTypes {
     | '/contrats'
     | '/dossier-juridique'
     | '/espace-client'
+    | '/espace-partenaire'
     | '/fiches-clients'
     | '/gouvernance'
+    | '/partenaires-cabinet'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -385,6 +417,7 @@ export interface FileRouteTypes {
     | '/innovations'
     | '/mentions-legales'
     | '/offres'
+    | '/partenaires'
     | '/reset-password'
     | '/ressources'
     | '/sankofa-one'
@@ -392,8 +425,10 @@ export interface FileRouteTypes {
     | '/contrats'
     | '/dossier-juridique'
     | '/espace-client'
+    | '/espace-partenaire'
     | '/fiches-clients'
     | '/gouvernance'
+    | '/partenaires-cabinet'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -421,6 +456,7 @@ export interface FileRouteTypes {
     | '/innovations'
     | '/mentions-legales'
     | '/offres'
+    | '/partenaires'
     | '/reset-password'
     | '/ressources'
     | '/sankofa-one'
@@ -429,8 +465,10 @@ export interface FileRouteTypes {
     | '/_authenticated/contrats'
     | '/_authenticated/dossier-juridique'
     | '/_authenticated/espace-client'
+    | '/_authenticated/espace-partenaire'
     | '/_authenticated/fiches-clients'
     | '/_authenticated/gouvernance'
+    | '/_authenticated/partenaires-cabinet'
     | '/_authenticated/profil'
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
@@ -459,6 +497,7 @@ export interface RootRouteChildren {
   InnovationsRoute: typeof InnovationsRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   OffresRoute: typeof OffresRoute
+  PartenairesRoute: typeof PartenairesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RessourcesRoute: typeof RessourcesRoute
   SankofaOneRoute: typeof SankofaOneRoute
@@ -566,6 +605,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OffresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -622,6 +668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEspaceClientRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/espace-partenaire': {
+      id: '/_authenticated/espace-partenaire'
+      path: '/espace-partenaire'
+      fullPath: '/espace-partenaire'
+      preLoaderRoute: typeof AuthenticatedEspacePartenaireRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/fiches-clients': {
       id: '/_authenticated/fiches-clients'
       path: '/fiches-clients'
@@ -634,6 +687,13 @@ declare module '@tanstack/react-router' {
       path: '/gouvernance'
       fullPath: '/gouvernance'
       preLoaderRoute: typeof AuthenticatedGouvernanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/partenaires-cabinet': {
+      id: '/_authenticated/partenaires-cabinet'
+      path: '/partenaires-cabinet'
+      fullPath: '/partenaires-cabinet'
+      preLoaderRoute: typeof AuthenticatedPartenairesCabinetRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/profil': {
@@ -727,8 +787,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedContratsRoute: typeof AuthenticatedContratsRoute
   AuthenticatedDossierJuridiqueRoute: typeof AuthenticatedDossierJuridiqueRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
+  AuthenticatedEspacePartenaireRoute: typeof AuthenticatedEspacePartenaireRoute
   AuthenticatedFichesClientsRoute: typeof AuthenticatedFichesClientsRoute
   AuthenticatedGouvernanceRoute: typeof AuthenticatedGouvernanceRoute
+  AuthenticatedPartenairesCabinetRoute: typeof AuthenticatedPartenairesCabinetRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
@@ -738,8 +800,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedContratsRoute: AuthenticatedContratsRoute,
   AuthenticatedDossierJuridiqueRoute: AuthenticatedDossierJuridiqueRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
+  AuthenticatedEspacePartenaireRoute: AuthenticatedEspacePartenaireRoute,
   AuthenticatedFichesClientsRoute: AuthenticatedFichesClientsRoute,
   AuthenticatedGouvernanceRoute: AuthenticatedGouvernanceRoute,
+  AuthenticatedPartenairesCabinetRoute: AuthenticatedPartenairesCabinetRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,
@@ -776,6 +840,7 @@ const rootRouteChildren: RootRouteChildren = {
   InnovationsRoute: InnovationsRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   OffresRoute: OffresRoute,
+  PartenairesRoute: PartenairesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RessourcesRoute: RessourcesRoute,
   SankofaOneRoute: SankofaOneRoute,

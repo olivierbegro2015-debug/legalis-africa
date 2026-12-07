@@ -656,6 +656,104 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_applications: {
+        Row: {
+          activity: string
+          contact_name: string
+          country: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          email: string
+          id: string
+          message: string
+          organisation: string
+          phone: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          activity: string
+          contact_name: string
+          country?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email?: string
+          id?: string
+          message?: string
+          organisation: string
+          phone?: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          activity?: string
+          contact_name?: string
+          country?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          email?: string
+          id?: string
+          message?: string
+          organisation?: string
+          phone?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      partner_referrals: {
+        Row: {
+          company: string
+          consent: boolean
+          contact_email: string
+          contact_name: string
+          contact_phone: string
+          created_at: string
+          id: string
+          need: string
+          partner_id: string
+          service_slug: string
+          status: string
+          status_at: string | null
+          status_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          company: string
+          consent: boolean
+          contact_email?: string
+          contact_name: string
+          contact_phone?: string
+          created_at?: string
+          id?: string
+          need: string
+          partner_id?: string
+          service_slug?: string
+          status?: string
+          status_at?: string | null
+          status_by?: string | null
+        }
+        Update: {
+          company?: string
+          consent?: boolean
+          contact_email?: string
+          contact_name?: string
+          contact_phone?: string
+          created_at?: string
+          id?: string
+          need?: string
+          partner_id?: string
+          service_slug?: string
+          status?: string
+          status_at?: string | null
+          status_by?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           company: string

@@ -143,6 +143,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <h4>{t("Informations")}</h4>
               <Link to="/a-propos">{t("À propos")}</Link>
               <Link to="/ressources">{t("Ressources")}</Link>
+              <Link to="/partenaires">{t("Espace partenaires")}</Link>
               <Link to="/mentions-legales">{t("Mentions légales")}</Link>
               <Link to="/cgu">{t("Conditions générales d’utilisation")}</Link>
               <Link to="/confidentialite">{t("Politique de confidentialité")}</Link>

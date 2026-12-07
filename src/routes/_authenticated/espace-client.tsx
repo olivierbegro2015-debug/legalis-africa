@@ -14,8 +14,7 @@ import {
   CalendarCheck,
   Scale,
   FileSignature,
-  Landmark,
-} from "lucide-react";
+  Landmark, Handshake } from "lucide-react";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -118,6 +117,11 @@ function Portal() {
                 {t("Décisions")}</Link>
             </Button>
             <Button variant="ghost" asChild>
+              <Link to="/espace-partenaire">
+                <Handshake />
+                {t("Espace partenaires")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
               <Link to="/profil">
                 <UserRound />
                 {t("Mon profil")}</Link>
@@ -133,6 +137,11 @@ function Portal() {
                   <Link to="/fiches-clients">
                     <Scale />
                     {t("Fiches juridiques")}</Link>
+                </Button>
+                <Button variant="ghost" asChild>
+                  <Link to="/partenaires-cabinet">
+                    <Handshake />
+                    {t("Partenaires du cabinet")}</Link>
                 </Button>
                 <Button variant="ghost" asChild>
                   <Link to="/suivi-mensuel">

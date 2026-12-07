@@ -73,3 +73,5 @@
 - [ ] Module 6, reste : texte définitif des convocations et procès-verbaux rédigé par le cabinet, envoi des convocations par e-mail (adresse d’envoi nécessaire).
 - [x] Module 6, quatrième partie : résolutions préparées depuis l’ordre du jour, votes non renseignés par défaut, décompte sans adoption automatique, intégration au projet de procès-verbal ; client et cabinet testés, refus d’accès croisé et d’écriture cabinet vérifiés, données d’essai supprimées.
 - [x] Publication du lot résolutions demandée ; la fin du déploiement reste à confirmer.
+- [x] Espace partenaires (choix du propriétaire : espace privé avec validation) : page publique, demande d’accès, acceptation ou retrait par le cabinet, recommandations avec accord de la personne, suivi ; essayé de bout en bout avec un compte d’essai. Isolation entre deux partenaires non rejouée avec deux comptes.
+- [ ] Partenaires : prévenir le cabinet et le partenaire par e-mail (domaine d’envoi à configurer) ; annuaire public seulement avec noms et accords fournis par le propriétaire.

@@ -1,0 +1,1 @@
+- Partners: an accepted `partner_applications` row (not a role) opens `partner_referrals`; reviewers alone decide and follow up, partners never see client files.

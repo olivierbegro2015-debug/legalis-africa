@@ -11,6 +11,7 @@ const PAGES = [
   "/diagnostic",
   "/ressources",
   "/innovations",
+  "/partenaires",
   "/sankofa-one",
   "/confidentialite",
   "/mentions-legales",
