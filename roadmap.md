@@ -90,4 +90,4 @@
 - [x] Présentation Google : LEGALIS AFRICA est un « cabinet d’accompagnement juridique, fiscal et comptable », jamais un « cabinet de conseil ».
 - [x] Écosystème : « E-DFE » au lieu de « E-DFE AFRICA ».
 - [x] FISCALIS 360 : module de conformité fiscale dans l'espace client (échéances calculées, alertes au tableau de bord, dossier de pièces, vérification par le cabinet), en cinq langues, tutoriel et guide Word mis à jour ; essayé avec un client d'essai côté client et côté cabinet. Rappels fiscaux par e-mail : pas encore.
-- [ ] Tutoriel vidéo : plan approuvé, avec voix off française ; à réaliser après FISCALIS 360 (storyboard : .lovable/reviews/tutoriel-video.md).
+- [ ] Tutoriel vidéo : plan approuvé avec voix off française (ElevenLabs refusé par le propriétaire : voix OpenAI) ; réalisation lancée le 7 déc. 2026 (captures dans les Fichiers, dossier videos/captures) ; reste à l'ajouter en haut de la page « Tutoriels » puis publier.
