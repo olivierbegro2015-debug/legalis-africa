@@ -13,7 +13,7 @@ const TEXT_LIMIT = 300;
 const STACK_LIMIT = 1_500;
 /** Programming faults: the only server-function failures worth an e-mail (a refusal or a failed save is journalised only). */
 const FAULT_NAMES = ["TypeError", "ReferenceError", "RangeError", "SyntaxError"];
-const PUBLISHED_HOSTS = ["new-home-for-apps.lovable.app"];
+const PUBLISHED_HOSTS = ["legalis-africa.lovable.app"];
 
 /** Masks anything that could identify a person or open an account. */
 export function redact(value: string, limit = TEXT_LIMIT): string {
