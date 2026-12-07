@@ -25,7 +25,7 @@ import { EcosystemList } from "@/components/ecosystem-list";
 import { TRUSTED_CLIENTS } from "@/lib/trusted-clients";
 import { inCountry, type OhadaCountry } from "@/lib/ohada";
 import { OhadaFlag } from "@/components/ohada-flag";
-import photo from "@/assets/droit-et-technologie.jpg.asset.json";
+import photo from "@/assets/droit-technologie-afrique.jpg.asset.json";
 
 const expertises = [
   {

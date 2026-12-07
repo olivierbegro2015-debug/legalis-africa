@@ -142,3 +142,4 @@
 - [x] Documents RH partagés avec l’entreprise cliente (choix du propriétaire) : le cabinet rattache le salarié à l’entreprise d’un client, qui le retrouve en lecture seule dans son espace.
 - [ ] Documents RH : catégories à confirmer par le cabinet.
 - [x] Accueil : portrait remplacé par une image évoquant la rencontre du droit et de la technologie ; vérifié sur ordinateur et téléphone.
+- [x] Accueil : image droit et technologie avec thème africain (lagune d’Abidjan, pagne tissé, carte de l’Afrique) ; vérifiée sur ordinateur et téléphone.
