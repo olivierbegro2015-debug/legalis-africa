@@ -24,4 +24,18 @@ Salarié fictif, fiche documentaire, entreprise d’essai et rôle temporaire su
 
 L’image fictive reste dans le stockage privé : la protection append-only refuse sa suppression. Elle n’a plus de fiche documentaire ni de rattachement et ne peut plus être ouverte par l’application. Aucun droit n’a été assoupli pour la retirer.
 
-Le parcours connecté a été testé sur l’aperçu, pas sur le site publié. L’isolation entre deux comptes clients distincts n’a pas été rejouée dans cet essai ; le retrait du rattachement et le refus anonyme ont été vérifiés.
+## Confirmation sur le site publié
+
+Le 7 décembre 2026, après la publication, le parcours a été rejoué sur `https://legalisafrica1.com` avec un nouveau compte client temporaire, sans rôle cabinet. Les fiches fictives ont réutilisé le fichier d’essai privé existant, sans téléverser un nouveau fichier ni utiliser de document réel.
+
+- Depuis l’espace client, le lien « Documents RH » ouvre `/salaries`.
+- Le salarié et le document fictifs rattachés au compte sont visibles.
+- Le bouton ouvre l’image dans un nouvel onglet : réponse 200, signature PNG vérifiée, cache privé désactivé.
+- Aucun contrôle de dépôt sur la page client ; la page cabinet refuse l’accès.
+- Ouverture sans connexion refusée (401).
+- Téléphone 390 px : pas de débordement horizontal.
+- Aucune erreur JavaScript de page pendant le parcours.
+- Une ouverture tracée au journal d’audit.
+- Salarié et fiche documentaire fictifs supprimés après l’essai ; absence des fiches confirmée en base.
+
+L’isolation entre deux comptes clients distincts n’a pas été rejouée dans ces essais ; le retrait du rattachement a été vérifié sur l’aperçu et le refus anonyme sur les deux sites.
