@@ -1,5 +1,5 @@
 - Partners: an accepted `partner_applications` row (not a role) opens `partner_referrals`; reviewers alone decide and follow up, partners never see client files.
 - Firm alerts go through `alertFirm` (fixed-recipient template) after the record is saved; an alert failure never fails the user's action.
-- Convocation emails: sent only by `sendConvocation`, from the owner's own decision, to at most 30 typed addresses, keyed per decision, date, time and address so nobody gets it twice.
+- Convocation emails: `sendConvocation` sends only to the caller's own account address (from the verified token), never to typed addresses; the client forwards it and records the sending date themselves. This keeps outbound mail from being aimed at strangers.
 - Partner decision notices use the saved application email after a reviewer-only conditional state change; acceptance and withdrawal only, deduplicated by decision timestamp, with non-blocking delivery outcomes.
 - Links inside e-mails come from `emailLink` (`auth-return.ts`): published site, through `/auth?retour=<listed private page>`, so a signed-out recipient signs in and lands on the page; never the request address, never an unlisted path. The sign-in gate passes the same `retour` (`returnSearch`) when a listed private page is opened signed out.

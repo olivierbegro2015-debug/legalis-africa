@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { convocationRecipients, DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
+import { DECISION_KINDS, decisionStatus, needsConvocation, PRESENCES } from "@/lib/governance";
 import { agendaItems, frenchDay } from "@/lib/governance-documents";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
 
@@ -138,25 +138,25 @@ export const listFirmDecisions = createServerFn({ method: "GET" })
   });
 
 /**
- * Emails the notice of an upcoming meeting to the addresses the client typed, after their explicit confirmation.
- * The text comes from the client's own decision; each address receives it once for a given meeting date and time.
+ * Emails the notice of an upcoming meeting to the client's own account address, after their explicit confirmation.
+ * The recipient is never chosen by the caller: the client forwards the notice to the people convened.
  */
 export const sendConvocation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid(), recipients: z.string().max(10000), confirmed: z.literal(true) }))
+  .inputValidator(z.object({ id: z.string().uuid(), confirmed: z.literal(true) }))
   .handler(async ({ data, context }) => {
-    const recipients = convocationRecipients(data.recipients);
-    if (!recipients) throw new Error("Indiquez entre 1 et 30 adresses e-mail valides.");
+    const own = z.string().email().max(254).safeParse(context.claims["email"]);
+    if (!own.success) throw new Error("Votre compte n’a pas d’adresse e-mail utilisable pour cet envoi.");
+    const to = own.data.toLowerCase();
     const { data: d, error } = await context.supabase
       .from("governance_decisions")
-      .select("id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on")
+      .select("id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener")
       .eq("id", data.id)
       .eq("user_id", context.userId)
       .maybeSingle();
     if (error || !d) throw new Error("La convocation n’a pas pu être envoyée.");
     if (!needsConvocation(d.kind) || decisionStatus(d.decision_date, d.minutes_done, new Date()) !== "Réunion à venir")
       throw new Error("La convocation ne peut être envoyée que pour une réunion à venir.");
-    const replyTo = typeof context.claims["email"] === "string" ? context.claims["email"] : undefined;
     const templateData = {
       company: d.company,
       kind: d.kind,
@@ -166,27 +166,15 @@ export const sendConvocation = createServerFn({ method: "POST" })
       agenda: agendaItems(d),
       convener: d.convener,
     };
-    let sent = 0;
-    let failed = 0;
-    for (const to of recipients) {
-      try {
-        const result = await sendTemplateEmail("convocation", to, {
-          templateData,
-          idempotencyKey: `convocation-${d.id}-${d.decision_date}-${d.meeting_time}-${to}`,
-          ...(replyTo ? { replyTo } : {}),
-        });
-        if (result.sent) sent += 1;
-        else failed += 1;
-      } catch (sendError) {
-        console.error("convocation not sent", sendError instanceof Error ? sendError.message : sendError);
-        failed += 1;
-      }
+    let sent = false;
+    try {
+      // No fixed key: the only recipient is the caller, and a failed send must stay retryable.
+      const result = await sendTemplateEmail("convocation", to, { templateData });
+      sent = result.sent;
+    } catch (sendError) {
+      console.error("convocation not sent", sendError instanceof Error ? sendError.message : sendError);
     }
-    if (sent > 0 && !d.convocation_sent_on) {
-      await context.supabase
-        .from("governance_decisions")
-        .update({ convocation_sent_on: new Date().toISOString().slice(0, 10), updated_at: new Date().toISOString() })
-        .eq("id", d.id);
-    }
-    return { sent, failed };
+    if (!sent) throw new Error("La convocation n’a pas pu être envoyée.");
+    // The sending date stays the client's own entry: this email reaches only them, not the people convened.
+    return { sent: true };
   });
