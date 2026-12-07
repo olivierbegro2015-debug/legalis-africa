@@ -797,5 +797,21 @@
   "Feuille de présence enregistrée.": "تم حفظ ورقة الحضور.",
   "La feuille de présence n’a pas pu être enregistrée.": "تعذّر حفظ ورقة الحضور.",
   "Projet de feuille de présence": "مشروع ورقة الحضور",
-  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "ورقة الحضور مشروع يُعدّ انطلاقاً من بياناتكم: يتحقق المكتب من النصاب وفق شكل الشركة ونظامها الأساسي، والورقة الموقَّعة وحدها هي المعتمدة."
+  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "ورقة الحضور مشروع يُعدّ انطلاقاً من بياناتكم: يتحقق المكتب من النصاب وفق شكل الشركة ونظامها الأساسي، والورقة الموقَّعة وحدها هي المعتمدة.",
+  "Résolutions et votes": "القرارات والتصويت",
+  "Résolution": "قرار",
+  "Objet de la résolution": "موضوع القرار",
+  "Texte proposé": "النص المقترح",
+  "Voix pour": "الأصوات المؤيدة",
+  "Voix contre": "الأصوات المعارضة",
+  "Abstentions": "الامتناع عن التصويت",
+  "Total des voix renseignées": "مجموع الأصوات المسجلة",
+  "Décompte incomplet": "إحصاء غير مكتمل",
+  "Ajouter une résolution": "إضافة قرار",
+  "Préparer depuis l’ordre du jour": "الإعداد من جدول الأعمال",
+  "Enregistrer les résolutions": "حفظ القرارات",
+  "Résolutions enregistrées.": "تم حفظ القرارات.",
+  "Les résolutions n’ont pas pu être enregistrées.": "تعذر حفظ القرارات.",
+  "Remplacer les résolutions en cours par l’ordre du jour ? Les votes seront effacés dans ce formulaire.": "هل تريد استبدال القرارات الحالية بجدول الأعمال؟ ستُمسح الأصوات في هذا النموذج.",
+  "Les votes restent non renseignés par défaut. Le décompte n’établit ni quorum ni adoption : le cabinet vérifie la loi et les statuts avant toute validation du procès-verbal.": "تُترك الأصوات فارغة افتراضياً. لا يثبت الإحصاء النصاب أو اعتماد القرار: يتحقق المكتب من القانون والنظام الأساسي قبل اعتماد المحضر."
 }

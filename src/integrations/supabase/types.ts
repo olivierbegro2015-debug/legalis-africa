@@ -254,6 +254,54 @@ export type Database = {
         }
         Relationships: []
       }
+      governance_resolutions: {
+        Row: {
+          abstentions: number | null
+          body: string
+          created_at: string
+          decision_id: string
+          id: string
+          position: number
+          title: string
+          user_id: string
+          votes_against: number | null
+          votes_for: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          abstentions?: number | null
+          body?: string
+          created_at?: string
+          decision_id: string
+          id?: string
+          position: number
+          title: string
+          user_id?: string
+          votes_against?: number | null
+          votes_for?: number | null
+        }
+        Update: {
+          abstentions?: number | null
+          body?: string
+          created_at?: string
+          decision_id?: string
+          id?: string
+          position?: number
+          title?: string
+          user_id?: string
+          votes_against?: number | null
+          votes_for?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "governance_resolutions_decision_id_fkey"
+            columns: ["decision_id"]
+            isOneToOne: false
+            referencedRelation: "governance_decisions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       legal_files: {
         Row: {
           company: string
@@ -720,6 +768,10 @@ export type Database = {
         Returns: undefined
       }
       save_attendance: {
+        Args: { _decision_id: string; _entries: Json }
+        Returns: undefined
+      }
+      save_resolutions: {
         Args: { _decision_id: string; _entries: Json }
         Returns: undefined
       }

@@ -86,6 +86,21 @@ export function governanceActions(
 
 export const PRESENCES = ["Présent", "Représenté", "Absent"] as const;
 
+export type Resolution = {
+  title: string;
+  body: string;
+  votes_for: number | null;
+  votes_against: number | null;
+  abstentions: number | null;
+};
+
+/** Counts only: missing votes never become zeros and no majority or adoption is inferred. */
+export function voteSummary(r: Pick<Resolution, "votes_for" | "votes_against" | "abstentions">) {
+  if (r.votes_for === null || r.votes_against === null || r.abstentions === null) return null;
+  const total = r.votes_for + r.votes_against + r.abstentions;
+  return { total, percentFor: total > 0 ? Math.round(r.votes_for * 1000 / total) / 10 : null };
+}
+
 /**
  * What an attendance sheet adds up to: who came, and the share of the capital present or represented.
  * A count only — whether the quorum is met depends on the company's form and articles, which the firm checks.

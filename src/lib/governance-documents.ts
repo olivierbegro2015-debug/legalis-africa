@@ -1,4 +1,4 @@
-import { DECISION_KINDS } from "@/lib/governance";
+import { DECISION_KINDS, type Resolution } from "@/lib/governance";
 
 /**
  * Outlines and prefilled drafts for meeting notices and minutes. They list what to plan for and place the
@@ -117,7 +117,7 @@ export function convocationDraft(d: DraftSource) {
 }
 
 /** A minutes outline for the decision: its template's headings to fill in, and one resolution per agenda item. */
-export function minutesDraft(d: DraftSource) {
+export function minutesDraft(d: DraftSource, resolutions: Resolution[] = []) {
   const template = MINUTES_TEMPLATES.find((m) => m.kind === d.kind) ?? MINUTES_TEMPLATES[MINUTES_TEMPLATES.length - 1];
   return [
     "PROJET DE PROCÈS-VERBAL — trame à compléter et à faire valider par le cabinet avant signature",
@@ -129,7 +129,15 @@ export function minutesDraft(d: DraftSource) {
     "",
     ...(template?.sections ?? []).flatMap((section, i) => [`${i + 1}. ${section}`, BLANK, ""]),
     "Points de l’ordre du jour à traiter :",
-    ...agendaItems(d).map((item, i) => `Résolution n° ${i + 1} — ${item} : [texte de la résolution et résultat du vote]`),
+    ...(resolutions.length
+      ? resolutions.flatMap((r, i) => [
+          `Résolution n° ${i + 1} — ${r.title}`,
+          r.body || "[texte de la résolution à compléter]",
+          `Voix pour : ${r.votes_for ?? BLANK} ; contre : ${r.votes_against ?? BLANK} ; abstentions : ${r.abstentions ?? BLANK}`,
+          "[Résultat juridique du vote à établir par le cabinet selon la loi et les statuts — aucune adoption automatique]",
+          "",
+        ])
+      : agendaItems(d).map((item, i) => `Résolution n° ${i + 1} — ${item} : [texte de la résolution et résultat du vote]`)),
     "",
     "[Signatures]",
   ].join("\n");

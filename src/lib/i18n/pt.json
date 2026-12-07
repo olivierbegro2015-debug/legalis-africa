@@ -797,5 +797,21 @@
   "Feuille de présence enregistrée.": "Folha de presenças guardada.",
   "La feuille de présence n’a pas pu être enregistrée.": "Não foi possível guardar a folha de presenças.",
   "Projet de feuille de présence": "Projeto de folha de presenças",
-  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "A folha de presenças é um projeto mantido a partir dos seus dados: o escritório verifica o quórum de acordo com a forma e os estatutos da sociedade, e só a folha assinada faz fé."
+  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "A folha de presenças é um projeto mantido a partir dos seus dados: o escritório verifica o quórum de acordo com a forma e os estatutos da sociedade, e só a folha assinada faz fé.",
+  "Résolutions et votes": "Resoluções e votos",
+  "Résolution": "Resolução",
+  "Objet de la résolution": "Objeto da resolução",
+  "Texte proposé": "Texto proposto",
+  "Voix pour": "Votos a favor",
+  "Voix contre": "Votos contra",
+  "Abstentions": "Abstenções",
+  "Total des voix renseignées": "Total de votos registados",
+  "Décompte incomplet": "Contagem incompleta",
+  "Ajouter une résolution": "Adicionar uma resolução",
+  "Préparer depuis l’ordre du jour": "Preparar a partir da ordem do dia",
+  "Enregistrer les résolutions": "Guardar as resoluções",
+  "Résolutions enregistrées.": "Resoluções guardadas.",
+  "Les résolutions n’ont pas pu être enregistrées.": "Não foi possível guardar as resoluções.",
+  "Remplacer les résolutions en cours par l’ordre du jour ? Les votes seront effacés dans ce formulaire.": "Substituir as resoluções atuais pela ordem do dia? Os votos serão apagados neste formulário.",
+  "Les votes restent non renseignés par défaut. Le décompte n’établit ni quorum ni adoption : le cabinet vérifie la loi et les statuts avant toute validation du procès-verbal.": "Os votos ficam em branco por defeito. A contagem não determina quórum nem aprovação: o escritório verifica a lei e os estatutos antes de validar a ata."
 }

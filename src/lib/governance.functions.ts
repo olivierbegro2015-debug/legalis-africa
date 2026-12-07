@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { DECISION_KINDS, PRESENCES } from "@/lib/governance";
 
 const FIELDS =
-  "id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on, governance_attendance(position, name, capacity, shares, presence, proxy)";
+  "id, company, kind, title, decision_date, minutes_done, meeting_time, meeting_place, agenda, convener, convocation_sent_on, governance_attendance(position, name, capacity, shares, presence, proxy), governance_resolutions(position, title, body, votes_for, votes_against, abstentions)";
 
 export const listDecisions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -95,7 +95,27 @@ export const deleteDecision = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Every client's decisions still waiting for a meeting or for minutes, for the firm, read-only. Row-level rules return nothing to anyone else. */
+export const saveResolutions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({
+    decision_id: z.string().uuid(),
+    entries: z.array(z.object({
+      title: z.string().trim().min(1).max(180),
+      body: z.string().trim().max(5000),
+      votes_for: z.number().int().min(0).max(1_000_000_000_000).nullable(),
+      votes_against: z.number().int().min(0).max(1_000_000_000_000).nullable(),
+      abstentions: z.number().int().min(0).max(1_000_000_000_000).nullable(),
+    })).max(100),
+  }))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.rpc("save_resolutions", {
+      _decision_id: data.decision_id, _entries: data.entries,
+    });
+    if (error) throw new Error("Les résolutions n’ont pas pu être enregistrées.");
+    return { ok: true };
+  });
+
+/** Client decisions, including completed meetings, for reviewer-only reading. */
 export const listFirmDecisions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -109,7 +129,6 @@ export const listFirmDecisions = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("governance_decisions")
       .select(FIELDS)
-      .eq("minutes_done", false)
       .order("decision_date")
       .limit(500);
     if (error) throw new Error("Impossible de charger les décisions.");

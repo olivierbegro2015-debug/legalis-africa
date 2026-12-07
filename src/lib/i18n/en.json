@@ -797,5 +797,21 @@
   "Feuille de présence enregistrée.": "Attendance sheet saved.",
   "La feuille de présence n’a pas pu être enregistrée.": "The attendance sheet could not be saved.",
   "Projet de feuille de présence": "Draft attendance sheet",
-  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "The attendance sheet is a draft kept from your entries: the firm checks the quorum according to the company’s form and articles, and only the signed sheet is authoritative."
+  "La feuille de présence est un projet tenu à partir de vos saisies : le cabinet vérifie le quorum selon la forme et les statuts de la société, et seule la feuille signée fait foi.": "The attendance sheet is a draft kept from your entries: the firm checks the quorum according to the company’s form and articles, and only the signed sheet is authoritative.",
+  "Résolutions et votes": "Resolutions and votes",
+  "Résolution": "Resolution",
+  "Objet de la résolution": "Resolution subject",
+  "Texte proposé": "Proposed text",
+  "Voix pour": "Votes in favour",
+  "Voix contre": "Votes against",
+  "Abstentions": "Abstentions",
+  "Total des voix renseignées": "Total recorded votes",
+  "Décompte incomplet": "Incomplete count",
+  "Ajouter une résolution": "Add a resolution",
+  "Préparer depuis l’ordre du jour": "Prepare from the agenda",
+  "Enregistrer les résolutions": "Save resolutions",
+  "Résolutions enregistrées.": "Resolutions saved.",
+  "Les résolutions n’ont pas pu être enregistrées.": "The resolutions could not be saved.",
+  "Remplacer les résolutions en cours par l’ordre du jour ? Les votes seront effacés dans ce formulaire.": "Replace the current resolutions with the agenda? Votes will be cleared in this form.",
+  "Les votes restent non renseignés par défaut. Le décompte n’établit ni quorum ni adoption : le cabinet vérifie la loi et les statuts avant toute validation du procès-verbal.": "Votes are left blank by default. The count establishes neither quorum nor adoption: the firm checks the law and articles before approving any minutes."
 }

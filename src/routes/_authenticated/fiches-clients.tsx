@@ -165,9 +165,9 @@ function FirmLegalFiles() {
               );
             })
           )}
-          <h2 className="mt-10 text-lg font-medium">Décisions des clients sans procès-verbal</h2>
+          <h2 className="mt-10 text-lg font-medium">Décisions des clients</h2>
           <p className="page-intro">
-            Réunions à venir et décisions dont le procès-verbal reste à établir, d’après les saisies des clients.
+            Réunions à venir et décisions passées, avec leurs résolutions et votes, d’après les saisies des clients. Lecture seule ; aucune adoption n’est déduite du décompte.
           </p>
           {decisions.length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">Aucune décision en attente pour le moment.</p>
@@ -217,7 +217,7 @@ function FirmLegalFiles() {
                   ) : null}
                   <details className="contract-template" data-testid="firm-draft-minutes">
                     <summary>Trame de procès-verbal du client (à valider)</summary>
-                    <pre className="draft-text">{minutesDraft(d)}</pre>
+                    <pre className="draft-text">{minutesDraft(d, [...d.governance_resolutions].sort((a, b) => a.position - b.position))}</pre>
                   </details>
                 </article>
               );
