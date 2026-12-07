@@ -36,7 +36,7 @@ describe('notifications de décision partenaire', () => {
   });
   it('le lien de l’e-mail mène au site publié, quelle que soit l’adresse d’où le cabinet décide', async () => {
     await notifyPartnerDecision(application, 'accepted');
-    expect(send.mock.calls[0]?.[2].templateData.link).toBe('https://new-home-for-apps.lovable.app/auth?retour=%2Fespace-partenaire');
+    expect(send.mock.calls[0]?.[2].templateData.link).toBe('https://legalisafrica1.com/auth?retour=%2Fespace-partenaire');
   });
   it('une nouvelle acceptation a une nouvelle clé de décision', async () => {
     await notifyPartnerDecision(application, 'accepted');

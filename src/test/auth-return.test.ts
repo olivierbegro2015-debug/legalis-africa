@@ -4,7 +4,7 @@ import { emailLink, returnPath, returnSearch } from "@/lib/auth-return";
 describe("retour après connexion", () => {
   it("le lien d’un e-mail passe par la connexion du site publié puis ouvre la page privée", () => {
     expect(emailLink("/espace-partenaire")).toBe(
-      "https://new-home-for-apps.lovable.app/auth?retour=%2Fespace-partenaire",
+      "https://legalisafrica1.com/auth?retour=%2Fespace-partenaire",
     );
   });
   it("accepte une page privée connue", () => {

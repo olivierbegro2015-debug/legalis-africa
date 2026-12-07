@@ -16,5 +16,5 @@ export const COMPANY = {
   linkedin: "https://www.linkedin.com/company/legalis-africa",
   manager: "Olivier BEGRO",
   /** Public address of the published site; links in e-mails always start here. */
-  site: "https://new-home-for-apps.lovable.app",
+  site: "https://legalisafrica1.com",
 } as const;

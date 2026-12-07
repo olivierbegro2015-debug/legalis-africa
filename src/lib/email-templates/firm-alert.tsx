@@ -40,7 +40,7 @@ export const template = {
   previewData: {
     title: 'Nouvelle demande de mission LA-2026-0001',
     lines: ['Prestation : Consultation juridique', 'Entreprise : Exemple SARL', 'Objet : Revue d’un contrat commercial'],
-    link: 'https://new-home-for-apps.lovable.app/tri',
+    link: 'https://legalisafrica1.com/tri',
   },
 } satisfies TemplateEntry
 

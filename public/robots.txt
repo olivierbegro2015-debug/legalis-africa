@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://new-home-for-apps.lovable.app/sitemap.xml
+Sitemap: https://legalisafrica1.com/sitemap.xml

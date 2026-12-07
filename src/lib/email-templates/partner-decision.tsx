@@ -47,7 +47,7 @@ export const template = {
     ? 'LEGALIS AFRICA — Votre accès partenaire est accepté'
     : 'LEGALIS AFRICA — Votre accès partenaire a été retiré',
   displayName: 'Décision d’accès partenaire',
-  previewData: { decision: 'accepted', name: 'Interlocuteur partenaire', organisation: 'Organisation partenaire', link: 'https://new-home-for-apps.lovable.app/espace-partenaire' },
+  previewData: { decision: 'accepted', name: 'Interlocuteur partenaire', organisation: 'Organisation partenaire', link: 'https://legalisafrica1.com/espace-partenaire' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }
