@@ -80,3 +80,4 @@
 - [x] Analyse approfondie après l’espace partenaires : un avertissement corrigé (un partenaire retiré ne voit plus ses recommandations) ; correction rejouée avec un compte partenaire retiré (page et lecture directe).
 - [ ] E-mails : l’expéditeur affiché est @sankofaone.com ; à remplacer par un domaine LEGALIS AFRICA si le propriétaire le souhaite.
 - [x] E-mails partenaires rejoués de bout en bout avec un compte d’essai (demande, acceptation, retrait, nouvelle acceptation) ; correction : les liens des e-mails mènent toujours au site publié. Contenu reçu en boîte non relu par l’agent ; données d’essai supprimées.
+- [x] Lien des e-mails testé sur le site publié avec un compte partenaire d’essai ; correction : le lien passe par la connexion puis ouvre directement la page visée (espace partenaire, pages du cabinet). Connexion par mot de passe vérifiée dans l’aperçu seulement ; retour après Google ou Lovable non essayé ; contenu reçu en boîte non relu.
