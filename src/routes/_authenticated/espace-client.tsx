@@ -14,6 +14,7 @@ import {
   CalendarCheck,
   Scale,
   FileSignature,
+  Landmark,
 } from "lucide-react";
 import { MissionExchange } from "@/components/mission-exchange";
 import { SiteShell, Brand } from "@/components/site-shell";
@@ -28,6 +29,8 @@ import { myControlsOptions } from "@/lib/monthly-control-queries";
 import { portalDashboard } from "@/lib/portal-dashboard";
 import { contractActions } from "@/lib/contracts";
 import { contractsOptions } from "@/lib/contracts-queries";
+import { governanceActions } from "@/lib/governance";
+import { decisionsOptions } from "@/lib/governance-queries";
 import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/espace-client")({
   loader: async ({ context }) => {
@@ -36,6 +39,7 @@ export const Route = createFileRoute("/_authenticated/espace-client")({
       context.queryClient.ensureQueryData(profileOptions()),
       context.queryClient.ensureQueryData(myControlsOptions()),
       context.queryClient.ensureQueryData(contractsOptions()),
+      context.queryClient.ensureQueryData(decisionsOptions()),
     ]);
   },
   head: ({ match }) =>
@@ -61,12 +65,14 @@ function Portal() {
   );
   // Contract deadlines join the next actions on their own, from the client's register.
   const { data: allContracts } = useSuspenseQuery(contractsOptions());
+  const { data: allDecisions } = useSuspenseQuery(decisionsOptions());
   const actions = [
     ...dashboard.actions,
-    ...contractActions(
-      company ? allContracts.filter((c) => c.company === company) : allContracts,
-      new Date(),
-    ).map((a) => ({
+    ...[
+      ...contractActions(company ? allContracts.filter((c) => c.company === company) : allContracts, new Date()),
+      // Missing minutes and meetings coming up join the list the same way, from the decisions register.
+      ...governanceActions(company ? allDecisions.filter((d) => d.company === company) : allDecisions, new Date()),
+    ].map((a) => ({
       key: a.key,
       kind: a.kind,
       detail: a.detail,
@@ -105,6 +111,11 @@ function Portal() {
               <Link to="/contrats">
                 <FileSignature />
                 {t("Contrats")}</Link>
+            </Button>
+            <Button variant="ghost" asChild>
+              <Link to="/gouvernance">
+                <Landmark />
+                {t("Décisions")}</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/profil">

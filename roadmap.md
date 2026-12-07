@@ -67,3 +67,5 @@
 - [ ] Module 5, reste : texte complet des modèles rédigé par le cabinet, signature électronique (prestataire à choisir).
 - [ ] Droits des tables plus anciennes (profils, demandes, contrôles mensuels, fiches juridiques…) : protégées par les règles par ligne, mais les droits généraux restent larges ; à resserrer comme pour les contrats si le propriétaire le souhaite.
 - [x] Module 5 — signature électronique simple des contrats (nom, qualité, double confirmation, empreinte du fichier) ; essayée avec deux clients d’essai. Signature certifiée par prestataire et signature du cocontractant non faites.
+- [x] Module 6 (première partie) — gouvernance : registre des assemblées et décisions, suivi automatique des procès-verbaux, actions dans l’espace client, vue du cabinet ; essayé avec deux clients d’essai (vue du cabinet non rejouée).
+- [ ] Module 6, suite : convocations, feuilles de présence et modèles de procès-verbaux (contenus à valider par le cabinet).

@@ -154,6 +154,43 @@ export type Database = {
           },
         ]
       }
+      governance_decisions: {
+        Row: {
+          company: string
+          created_at: string
+          decision_date: string
+          id: string
+          kind: string
+          minutes_done: boolean
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          created_at?: string
+          decision_date: string
+          id?: string
+          kind: string
+          minutes_done?: boolean
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          decision_date?: string
+          id?: string
+          kind?: string
+          minutes_done?: boolean
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       legal_files: {
         Row: {
           company: string

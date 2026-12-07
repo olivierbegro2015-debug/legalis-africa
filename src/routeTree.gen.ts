@@ -31,6 +31,7 @@ import { Route as AuthenticatedContratsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedDossierJuridiqueRouteImport } from './routes/_authenticated/dossier-juridique'
 import { Route as AuthenticatedEspaceClientRouteImport } from './routes/_authenticated/espace-client'
 import { Route as AuthenticatedFichesClientsRouteImport } from './routes/_authenticated/fiches-clients'
+import { Route as AuthenticatedGouvernanceRouteImport } from './routes/_authenticated/gouvernance'
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedSuiviMensuelRouteImport } from './routes/_authenticated/suivi-mensuel'
 import { Route as AuthenticatedTriRouteImport } from './routes/_authenticated/tri'
@@ -156,6 +157,12 @@ const AuthenticatedFichesClientsRoute =
     path: '/fiches-clients',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGouvernanceRoute =
+  AuthenticatedGouvernanceRouteImport.update({
+    id: '/gouvernance',
+    path: '/gouvernance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
   id: '/profil',
   path: '/profil',
@@ -240,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -274,6 +282,7 @@ export interface FileRoutesByTo {
   '/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/espace-client': typeof AuthenticatedEspaceClientRoute
   '/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/profil': typeof AuthenticatedProfilRoute
   '/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/tri': typeof AuthenticatedTriRoute
@@ -311,6 +320,7 @@ export interface FileRoutesById {
   '/_authenticated/dossier-juridique': typeof AuthenticatedDossierJuridiqueRoute
   '/_authenticated/espace-client': typeof AuthenticatedEspaceClientRoute
   '/_authenticated/fiches-clients': typeof AuthenticatedFichesClientsRoute
+  '/_authenticated/gouvernance': typeof AuthenticatedGouvernanceRoute
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/suivi-mensuel': typeof AuthenticatedSuiviMensuelRoute
   '/_authenticated/tri': typeof AuthenticatedTriRoute
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/dossier-juridique'
     | '/espace-client'
     | '/fiches-clients'
+    | '/gouvernance'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/dossier-juridique'
     | '/espace-client'
     | '/fiches-clients'
+    | '/gouvernance'
     | '/profil'
     | '/suivi-mensuel'
     | '/tri'
@@ -418,6 +430,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dossier-juridique'
     | '/_authenticated/espace-client'
     | '/_authenticated/fiches-clients'
+    | '/_authenticated/gouvernance'
     | '/_authenticated/profil'
     | '/_authenticated/suivi-mensuel'
     | '/_authenticated/tri'
@@ -616,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFichesClientsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/gouvernance': {
+      id: '/_authenticated/gouvernance'
+      path: '/gouvernance'
+      fullPath: '/gouvernance'
+      preLoaderRoute: typeof AuthenticatedGouvernanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profil': {
       id: '/_authenticated/profil'
       path: '/profil'
@@ -708,6 +728,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDossierJuridiqueRoute: typeof AuthenticatedDossierJuridiqueRoute
   AuthenticatedEspaceClientRoute: typeof AuthenticatedEspaceClientRoute
   AuthenticatedFichesClientsRoute: typeof AuthenticatedFichesClientsRoute
+  AuthenticatedGouvernanceRoute: typeof AuthenticatedGouvernanceRoute
   AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedSuiviMensuelRoute: typeof AuthenticatedSuiviMensuelRoute
   AuthenticatedTriRoute: typeof AuthenticatedTriRoute
@@ -718,6 +739,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDossierJuridiqueRoute: AuthenticatedDossierJuridiqueRoute,
   AuthenticatedEspaceClientRoute: AuthenticatedEspaceClientRoute,
   AuthenticatedFichesClientsRoute: AuthenticatedFichesClientsRoute,
+  AuthenticatedGouvernanceRoute: AuthenticatedGouvernanceRoute,
   AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedSuiviMensuelRoute: AuthenticatedSuiviMensuelRoute,
   AuthenticatedTriRoute: AuthenticatedTriRoute,

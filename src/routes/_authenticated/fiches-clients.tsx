@@ -8,6 +8,8 @@ import { annualMeeting } from "@/lib/legal-file";
 import { firmLegalFilesOptions } from "@/lib/legal-file-queries";
 import { contractDeadline } from "@/lib/contracts";
 import { firmContractsOptions } from "@/lib/contracts-queries";
+import { decisionStatus } from "@/lib/governance";
+import { firmDecisionsOptions } from "@/lib/governance-queries";
 import { openPrivateFile } from "@/lib/open-private-file";
 import { toast } from "sonner";
 
@@ -17,6 +19,7 @@ export const Route = createFileRoute("/_authenticated/fiches-clients")({
     Promise.all([
       context.queryClient.ensureQueryData(firmLegalFilesOptions()),
       context.queryClient.ensureQueryData(firmContractsOptions()),
+      context.queryClient.ensureQueryData(firmDecisionsOptions()),
     ]),
   head: () => ({
     ...pageHead(
@@ -50,6 +53,7 @@ const day = (d: Date) =>
 function FirmLegalFiles() {
   const { data } = useSuspenseQuery(firmLegalFilesOptions());
   const { data: contracts } = useSuspenseQuery(firmContractsOptions());
+  const { data: decisions } = useSuspenseQuery(firmDecisionsOptions());
   if (!data.allowed) {
     return (
       <SiteShell>
@@ -153,6 +157,24 @@ function FirmLegalFiles() {
                 </article>
               );
             })
+          )}
+          <h2 className="mt-10 text-lg font-medium">Décisions des clients sans procès-verbal</h2>
+          <p className="page-intro">
+            Réunions à venir et décisions dont le procès-verbal reste à établir, d’après les saisies des clients.
+          </p>
+          {decisions.length === 0 ? (
+            <p className="mt-4 text-sm text-muted-foreground">Aucune décision en attente pour le moment.</p>
+          ) : (
+            decisions.map((d) => (
+              <article className="border-b border-border py-4" key={d.id} data-testid="firm-decision">
+                <h3 className="text-sm font-medium">
+                  {d.title} · {d.kind} · {decisionStatus(d.decision_date, d.minutes_done, new Date())}
+                </h3>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {d.company || "Entreprise non renseignée"} · {day(new Date(`${d.decision_date}T00:00:00Z`))}
+                </p>
+              </article>
+            ))
           )}
         </div>
       </section>
