@@ -7,5 +7,6 @@ export const ecosystem = [
   { name: "E-DFE", text: "Identité fiscale numérique.", to: null, href: EDFE_URL },
   // FISCALIS 360 is a module of this site: the client's tax calendar and documents in their own space.
   { name: "FISCALIS 360", text: "Conformité fiscale : échéances, pièces et suivi par le cabinet dans votre espace client.", to: "/fiscalis-360", href: null },
-  { name: "DJELI IA", text: "Assistance intelligente.", to: null, href: null },
+  // DJELI IA is the name of this site's orientation assistant (signed-in clients only).
+  { name: "DJELI IA", text: "Assistance intelligente.", to: "/assistant", href: null },
 ] as const;

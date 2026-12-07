@@ -16,7 +16,6 @@ import {
   FileText,
   UserRound,
   LockKeyhole,
-  MessageCircle,
   UsersRound,
   ClipboardCheck,
 } from "lucide-react";
@@ -88,11 +87,6 @@ export function Home() {
             <Button variant="gold" size="lg" asChild>
               <Link to="/contact">
                 <CalendarDays /> {t("Demander une consultation")}</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link to="/assistant">
-                <MessageCircle /> {t("Être orienté")}
-              </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <Link to="/diagnostic">

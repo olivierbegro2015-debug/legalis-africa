@@ -22,6 +22,16 @@ export function CatalogPage({ expertise = false }: { expertise?: boolean }) {
       />
       <section className="section">
         <div className="container-main">
+          <div className="dual-note" aria-label={t("Deux façons de travailler avec le cabinet")}>
+            <div>
+              <h2>{t("Missions professionnelles")}</h2>
+              <p>{t("Consultations, actes, déclarations et contrôles réalisés et validés par les professionnels du cabinet, sur devis.")}</p>
+            </div>
+            <div>
+              <h2>{t("Services numériques")}</h2>
+              <p>{t("Les outils de votre espace client : suivi des demandes, dépôt de pièces, échéances et registres. Ils préparent et suivent le travail ; ils ne remplacent pas la validation professionnelle.")}</p>
+            </div>
+          </div>
           <label className="flex items-center gap-3">
             <Search size={19} />
             <input

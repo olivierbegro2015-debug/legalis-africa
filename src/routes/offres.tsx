@@ -70,6 +70,14 @@ function Offers() {
               </article>
             ))}
           </div>
+          <div className="offer-conditions">
+            <h2>{t("Conditions des offres")}</h2>
+            <ul>
+              <li>{t("Les montants affichés sont des prix de départ ; le prix définitif figure dans le devis.")}</li>
+              <li>{t("Le devis précise le périmètre, les volumes, la fréquence, la durée et les exclusions.")}</li>
+              <li>{t("Les frais officiels éventuels sont indiqués dans le devis, en plus des honoraires.")}</li>
+            </ul>
+          </div>
           <p className="price-note">
             {t("Hypothèses tarifaires du cahier des charges, non offres contractuelles définitives. Volumes, fréquence, exclusions, durée et frais à valider dans le devis.")}</p>
         </div>

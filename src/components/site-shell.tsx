@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, Linkedin, LockKeyhole, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUpRight, Linkedin, LockKeyhole, Mail, Menu, MessageCircle, Phone, X, Sparkles } from "lucide-react";
 import { COMPANY } from "@/lib/legal";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/legalis-logo-rond.png.asset.json";
@@ -50,6 +50,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
       >
         <MessageCircle />
       </a>
+      {path !== "/assistant" && (
+        <Link
+          className="djeli-float"
+          to="/assistant"
+          aria-label={t("Ouvrir DJELI IA, l’assistant d’orientation")}
+          title={t("Ouvrir DJELI IA, l’assistant d’orientation")}
+        >
+          <Sparkles aria-hidden="true" />
+          <span>DJELI IA</span>
+        </Link>
+      )}
       <header className="bg-background">
         <div className="container-main nav-main">
           <Brand />
