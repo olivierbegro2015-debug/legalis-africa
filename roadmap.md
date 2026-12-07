@@ -105,4 +105,5 @@
 - [ ] Document « Améliorations prioritaires 3.1 » : P1 = accueil et appels à l'action simplifiés, distinction services numériques / missions sur Expertises, conditions des tarifs. 3.3 (portail) et 3.4 (back-office : prospects, affectation, délais, relances, rentabilité, impayés, rapport mensuel) à planifier ; paiement sécurisé non construit.
 - [x] Essai réel du formulaire de contact (7 déc. 2026) : demande enregistrée, une seule alerte e-mail, pas de doublon ; demande d'essai supprimée.
 - [x] Document « Améliorations prioritaires » : vidéo des tutoriels déjà chargée à la demande (rien à changer) ; contrôle des délais ajouté à la page de tri.
-- [ ] Back-office (3.4), lots suivants : suivi des prospects, affectation des missions, relances documentaires, rentabilité, impayés, rapport mensuel intégré. Paiement sécurisé : attend le choix du propriétaire.
+- [ ] Back-office (3.4), lots suivants : suivi des prospects, affectation des missions, relances documentaires, rentabilité, impayés, rapport mensuel intégré.
+- [ ] Paiement sécurisé : attend le choix d'un prestataire local par le propriétaire et ses accès marchands.
