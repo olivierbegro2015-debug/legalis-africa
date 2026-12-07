@@ -13,6 +13,7 @@ import { triageOptions } from "@/lib/triage-queries";
 import { confirmSummary, regenerateSummary } from "@/lib/triage.functions";
 import { startMonthlyFollowup } from "@/lib/monthly-control.functions";
 import { MONTHLY_CONTROL_SLUG } from "@/lib/portal-dashboard";
+import { delayOverview, waitingDays, waitingLabel, WAITING_STATUS } from "@/lib/triage-delays";
 
 export const Route = createFileRoute("/_authenticated/tri")({
   loader: ({ context }) => context.queryClient.ensureQueryData(triageOptions()),
@@ -80,6 +81,7 @@ function Triage() {
     );
   }
   const pending = data.missions.filter((m) => m.mission_summaries?.status !== "confirmé").length;
+  const delays = delayOverview(data.missions, new Date());
   return (
     <SiteShell>
       <section className="section">
@@ -108,6 +110,14 @@ function Triage() {
             <div className="portal-stat">
               <strong>{data.missions.length - pending}</strong>
               <span>Résumés confirmés</span>
+            </div>
+            <div className="portal-stat" data-testid="triage-waiting">
+              <strong>{delays.waiting}</strong>
+              <span>Demandes à qualifier</span>
+            </div>
+            <div className="portal-stat" data-testid="triage-oldest">
+              <strong>{delays.oldestDays === null ? "—" : `${delays.oldestDays} j`}</strong>
+              <span>Plus longue attente</span>
             </div>
           </div>
           {data.missions.length === 0 ? (
@@ -172,6 +182,9 @@ function TriageRow({ mission }: { mission: TriageMission }) {
             {mission.reference} · {mission.company || "Entreprise non précisée"} ·{" "}
             {mission.service_slug} ·{" "}
             {new Intl.DateTimeFormat("fr-FR").format(new Date(mission.created_at))}
+            {mission.status === WAITING_STATUS
+              ? ` · ${waitingLabel(waitingDays(mission.created_at, new Date()))}`
+              : ` · ${mission.status}`}
           </p>
         </div>
         <span className="status-tag shrink-0">Résumé : {status}</span>

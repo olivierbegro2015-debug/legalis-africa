@@ -8,3 +8,4 @@
 - FISCALIS 360: obligations are owner-written; deadlines come from the pure `fiscalDeadlines` (`fiscalis.ts`), labelled indicative; documents reuse one `fiscalis-360` request folder (`open_fiscal_folder`); only `review_fiscal_filing` (reviewer) marks a filing verified, once.
 - Indexable pages are listed once in `src/lib/public-pages.ts`; the root head (canonical, hreflang, og:url, noindex) and the sitemap both read it, always on the firm's domain, so a new public page is added there and anything unlisted is noindex.
 - `createMission` returns the already-saved request when the same one is sent again within `DUPLICATE_WINDOW_MINUTES` (`isRepeatedRequest`), so a double send never opens a second folder or alert.
+- Triage delay figures (`triage-delays.ts`) are pure and computed from the listed requests; no waiting threshold is hard-coded, since the firm has not set one.
