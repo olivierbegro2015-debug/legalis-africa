@@ -3,12 +3,15 @@ services:
     image: legalisafrica/legalis-africa:latest
     container_name: legalis-africa
     restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
     labels:
       - traefik.enable=true
       - traefik.http.routers.legalis-africa.rule=Host(`legalisafrica1.com`)
       - traefik.http.routers.legalis-africa.entrypoints=websecure
       - traefik.http.routers.legalis-africa.tls.certresolver=letsencrypt
-      - traefik.http.services.legalis-africa.loadbalancer.server.port=80
+      - traefik.http.services.legalis-africa.loadbalancer.server.port=3000
     networks:
       - traefik-proxy
 
