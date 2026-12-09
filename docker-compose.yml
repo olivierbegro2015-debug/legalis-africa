@@ -1,0 +1,7 @@
+services:
+  legalis-africa:
+    build: .
+    container_name: legalis-africa
+    restart: unless-stopped
+    ports:
+      - "8082:80"
