@@ -1,6 +1,6 @@
 services:
   legalis-africa:
-    build: .
+    image: ghcr.io/olivierbegro2015-debug/legalis-africa:latest
     container_name: legalis-africa
     restart: unless-stopped
     ports:
